@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Vp Buntsandstein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: laboratorium fisika batuan virtual untuk dosen; bahasa ilmiah luwes, presisi meja grafis koran
+   IDEA meja lab inti batuan Buntsandstein: lembar uji Vp–porositas, log sumur, alat ultrasonik, uji Monte Carlo, lalu argumen kelompok
+   PICTURE grafik Vp–φ 133 sampel dengan kurva model bergerak; plug inti dan layar osiloskop; batang bukti di ruang analisis
+   COLOUR putih / malam coklat tua, pita merah batupasir, Han oranye, Wyllie abu dan biru batu, Gardner hijau, fosfor osiloskop
+   TYPE Overpass 800 judul dan angka kunci, Overpass 400 teks, Overpass Mono pembacaan alat, persamaan LaTeX lewat MathJax SVG
+   LAYOUT tiga tingkat: pita judul + angka kunci, pembuka tiap ruang (judul 30px + paragraf), kartu isi (judul 19px + keterangan 14px) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1714,#f1e9e4);--mut:light-dark(#655a54,#b5a79f);--line:light-dark(#e4dcd7,#3a2f2a);--pan:light-dark(#faf6f3,#201915);--band:light-dark(#8f2f22,#6e2419);--han:#e8590c;--wq:light-dark(#8d939a,#9ea4ab);--wm:light-dark(#3d5a80,#8fb0d8);--gd:light-dark(#2b7a5f,#5cc39c);--fit:light-dark(#1f6fb2,#6fb2ee);--ep:light-dark(#6a4c93,#b39ddb);--neg:light-dark(#2b7a5f,#5cc39c);--sand:light-dark(#c98b6b,#a86c50);--scr:#0f1a16;--ph:#6fe39b;--fact:light-dark(#2b7a5f,#5cc39c);--idea:#e8590c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.4vw,44px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;padding-bottom:0!important}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.find{margin:0;max-width:62ch;font-size:clamp(17px,1.6vw,20px);line-height:1.45;color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 18px;margin:22px 0 6px}
+.kpi>div{border-top:2px solid rgba(255,255,255,.35);padding-top:8px}
+.kpi b{display:block;font-weight:800;font-size:clamp(22px,2.3vw,30px);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b span{white-space:nowrap}
+.kpi>div>span{font-size:14px;color:#f6d9d1;line-height:1.35;display:block;margin-top:2px}
+.sub{margin:0 0 18px;max-width:72ch;font-size:clamp(16px,1.5vw,19px);line-height:1.45;color:#fbe9e4}
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ps>div{background:rgba(0,0,0,.2);border-radius:10px;padding:16px 18px}
+.ps .k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f3cfc6;margin-bottom:6px}
+.ps p{margin:0;font-size:15.5px;line-height:1.55;color:#fff}
+.key{margin:16px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.45;font-weight:600;color:#fff;max-width:80ch}
+mark{background:color-mix(in srgb,var(--han) 24%,transparent);color:inherit;border-radius:3px;padding:0 .2em;font-weight:600}
+header mark{background:rgba(255,226,160,.25);color:#fff}
+details.more{margin-top:10px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
+details.more[open]>summary::before{transform:rotate(45deg)}
+details.more>summary:hover{color:var(--han)}
+details.more>:not(summary){margin-top:4px}
+details.more p{margin:0 0 10px}
+.lead details.more p{font-size:16px}
+.tip{position:absolute;display:none;pointer-events:none;z-index:5;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 10px;border-radius:6px;max-width:280px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tip b{font-weight:800}
+i.gt{text-decoration:underline dotted color-mix(in srgb,currentColor 50%,transparent);text-underline-offset:3px;cursor:help}
+.fig.xl{min-height:900px}
+.wctl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 28px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.guide div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45}
+.guide b{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.gl td{white-space:normal;text-align:left;vertical-align:top;font-size:15px;line-height:1.45}
+.gl td:nth-child(2){font-style:italic;white-space:nowrap}
+.gl td:first-child{font-weight:600}
+input[type=search]{font:16px Overpass,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(420px,100%);margin:4px 0 12px}
+.fh{font-weight:800;font-size:22px;color:var(--ink);margin:0 0 6px}
+ol.refs{margin:10px 0 14px;padding-left:28px;color:var(--ink);font-size:15px;line-height:1.55}
+ol.refs li{margin:0 0 8px;padding-left:4px;max-width:110ch}
+ol.refs a{color:var(--wm);word-break:break-all}
+header small{display:block;margin-top:10px;color:#f3cfc6;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px}
+nav a{color:#fbe9e4;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px 8px 0 0;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current=page]:hover{background:var(--bg)}
+nav button{margin-left:auto;align-self:center;background:#fff;color:var(--band);border:0;margin-bottom:6px}
+.view{display:none}.view.on{display:block}
+.lead{margin-bottom:22px;max-width:80ch}
+.lead h2{font-weight:800;font-size:clamp(26px,3vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px;text-wrap:balance}
+.lead p{margin:0;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sp{margin-top:24px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3,.h3{font-weight:800;font-size:19px;line-height:1.25;margin:0 0 4px}
+.cap{color:var(--mut);font-size:14px;line-height:1.5;margin:0}
+.lbl{font-size:13px;font-weight:600;color:var(--mut);margin:16px 0 6px}
+.fig{position:relative;min-height:440px}.fig.sm{min-height:320px}.fig.lg{min-height:620px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+svg text{font:13px Overpass,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--pan);stroke-width:4px}
+mjx-container{color:inherit}
+.eqc{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--c,var(--ink));border-radius:8px;padding:12px 14px}
+.eqc .h3{font-size:16px}
+.eqc .disp{overflow-x:auto;padding:6px 0;font-size:17px}
+.m{white-space:nowrap}
+.pbig{font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);margin-left:8px;vertical-align:middle;font-weight:600}
+.chip.ex{background:var(--han);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px;color:#fff;vertical-align:2px;margin-right:6px}
+.tag.f{background:var(--fact)}.tag.i{background:var(--idea)}
+input[type=range]{width:100%;height:44px;accent-color:var(--han);cursor:pointer}
+:focus-visible{outline:3px solid var(--han);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px Overpass,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--han);color:#fff;border-color:var(--han)}
+select{font:16px Overpass,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+label{font-size:14px;color:var(--mut)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 20px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+output{color:var(--ink);font-weight:600;white-space:nowrap}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--han)}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) 4.4em 4.4em;gap:4px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.mod .trk{grid-column:1/-1}
+.mod.hd{border-top:0;font-size:13px;color:var(--mut);padding:0 0 4px}
+.mod b{font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trk{position:relative;height:14px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:3px}
+.trk i{position:absolute;top:0;bottom:0;border-radius:3px}
+.trk .z{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.stk{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:8px 0 6px;background:var(--line)}
+.stk div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.eq{font-size:20px;margin:10px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mut);font-size:13px}
+.scroll{overflow-x:auto}
+.tour{display:none;margin-bottom:0!important;background:var(--ink);color:var(--bg);border-radius:10px;padding:16px 18px;margin-bottom:22px;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}
+.tour.on{display:grid}
+.tour .h3{color:var(--bg);font-size:20px}
+.tour p{margin:4px 0 0;max-width:80ch}
+.tour button{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.tour button.go{background:var(--han);border-color:var(--han);color:#fff}
+.pips{display:flex;gap:6px;margin-top:10px}.pips i{width:22px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--bg) 30%,transparent)}.pips i.on{background:var(--han)}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:10px 0;font-size:15px}
+.insp dt{color:var(--mut)}.insp dd{margin:0;font-variant-numeric:tabular-nums}
+.minbar{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:6px 0}
+.minbar span{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.scope{background:var(--scr);border-radius:10px;padding:10px;color:var(--ph);font-family:'Overpass Mono',ui-monospace,monospace}
+.scope svg text{font:12px 'Overpass Mono',ui-monospace,monospace;fill:var(--ph);stroke:var(--scr)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.read div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.read b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read span{font-size:13px;color:var(--mut)}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.hist .fig{min-height:170px}
+.res{font-size:17px;margin:8px 0 0;padding-left:18px}
+.res li{margin:6px 0}
+.arg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.arg:first-of-type{border-top:0;padding-top:4px}
+.arg h3{font-weight:800;font-size:clamp(20px,2.2vw,24px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+.arg p{margin:0 0 10px;max-width:66ch}
+.arg>.card{align-self:start}
+.bars .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bars .r .n{font-weight:600}
+.bars .t{position:relative;height:18px}
+.bars .t i{position:absolute;top:0;bottom:0;border-radius:3px}
+.bars .t .z{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.45}
+.hatch{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.flow div{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--han);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45}
+.flow b{display:block;font-size:15px;margin-bottom:2px}
+.next{columns:2 320px;column-gap:28px;margin:0;padding-left:18px}
+.next li{break-inside:avoid;margin:0 0 10px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer p{margin:0 0 6px;max-width:110ch}
+@media(max-width:1000px){.two,.wctl{grid-template-columns:minmax(0,1fr)}.guide{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.grid,.arg,.ps{grid-template-columns:minmax(0,1fr)}.fig.xl{min-height:820px}.fig{min-height:360px}.fig.lg{min-height:560px}.tour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mod{font-size:14px}.fig{min-height:320px}th,td{padding:6px 4px}table{font-size:13px}nav a{padding:10px 10px}nav button{margin-left:0}.flow{grid-template-columns:minmax(0,1fr)}.bars .r{grid-template-columns:6.5em minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:no-preference){.trk i{transition:left .25s,width .25s}.stk div{transition:flex-basis .25s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Lab Vp Buntsandstein</h1>
+<p class="sub">Simulator interaktif Kelompok 3 untuk menguji model kecepatan gelombang P (<i>P-wave velocity</i>, V<sub>p</sub>) pada batupasir reservoir panas bumi Soultz-sous-Forêts, Prancis.</p>
+<div class="ps">
+<div><span class="k">Masalah</span><p>Heap dkk. (2017) mengukur V<sub>p</sub> 133 sampel batupasir Buntsandstein dan mendapati persamaan empiris Han dkk. (1986) <mark>menaksir V<sub>p</sub> terlalu tinggi</mark> (<i>overestimation</i>). Dua penyebab diajukan secara kualitatif, yaitu perbedaan kondisi tegangan (<i>stress condition</i>) dan lempung pengisi pori (<i>pore-filling clay</i>), tetapi besar kontribusi masing-masing belum pernah dihitung.</p></div>
+<div><span class="k">Pendekatan kami</span><p>Kami merekonstruksi data dan regresi kedua paper, menguji lima model V<sub>p</sub>, <mark>memisahkan galat Han menurut tekanan</mark>, membalik persamaan untuk mencari tekanan setara (<i>equivalent pressure</i>), lalu menguji ketahanan hasil dengan simulasi Monte Carlo. Simulator ini adalah alat kerja kelompok untuk menelusuri setiap langkah tersebut.</p></div>
+</div>
+<p class="key">Temuan utama: galat Han hampir seluruhnya merupakan <mark>efek tegangan</mark> (<i>stress effect</i>), bukan efek lempung pengisi pori.</p>
+<div class="kpi">
+<div><b id="k1">–</b><span>bias Han pada 40 MPa → setelah koefisien dibawa ke 2 MPa</span></div>
+<div><b id="k5">–</b><span>bias Eberhart-Phillips (1989) pada 1 MPa, tanpa ekstrapolasi</span></div>
+<div><b id="k2">–</b><span>koefisien lempung Buntsandstein dibanding Han</span></div>
+<div><b id="k3">–</b><span>RMSE persamaan lokal (Han 5 MPa: <span id="k3b"></span>)</span></div>
+<div><b id="k4">–</b><span>realisasi Monte Carlo yang mempertahankan ketiga kesimpulan</span></div>
+</div>
+<small>133 sampel Heap dkk. (2017) · koefisien Han dkk. (1986) diregresi ulang dari Lampiran A · Kelompok 3 Fisika Batuan, Teknik Geofisika ITS</small>
+<nav aria-label="Ruang lab"><a href="#model">Uji model</a><a href="#analisis">Analisis kelompok</a><a href="#tekanan">Tekanan setara</a><a href="#pori">Mekanisme pori</a><a href="#sumur">Sumur EPS-1</a><a href="#lab">Lab ultrasonik</a><a href="#mc">Ketidakpastian</a><a href="#glosarium">Glosarium</a><button type="button" id="tourBtn">Mulai tur presentasi</button></nav>
+</div></header>
+
+<main>
+<div class="band" style="padding-bottom:0"><div class="wrap"><div class="tour" id="tour" aria-live="polite"> <div><div class="h3" id="tT"></div><p id="tX"></p><div class="pips" id="tPip"></div></div> <div class="row"><button type="button" id="tPrev">Kembali</button><button type="button" class="go" id="tNext">Lanjut</button><button type="button" id="tEnd">Tutup</button></div> </div> </div></div>
+<!-- ============ UJI MODEL ============ -->
+<section class="view band" id="v-model"><div class="wrap">
+<div class="lead"><h2>Lima model V<sub>p</sub> terhadap 133 sampel terukur</h2>
+<p>Geser tekanan diferensial (<i>differential pressure</i>) dan amati: <mark>bias Han menyusut seiring tekanan diturunkan</mark> ke kondisi laboratorium Heap.</p>
+<details class="more"><summary>Apa yang dibandingkan di sini</summary><p>Model teoretis Wyllie, relasi empiris Gardner, regresi empiris Han, dan relasi bertekanan Eberhart-Phillips dibandingkan dengan V<sub>p</sub> jenuh air (<i>water-saturated</i>) hasil pengukuran laboratorium Heap dkk. (2017). Bias adalah galat relatif rata-rata (<i>mean relative error</i>); RMSE (<i>root-mean-square error</i>) mengukur sebaran galat dalam km/s. Kurva Han dan Eberhart-Phillips dihitung pada tekanan yang dipilih; di bawah 5 MPa koefisien Han merupakan ekstrapolasi (<i>extrapolation</i>).</p></details></div>
+<div class="grid">
+<div class="card">
+<h3>V<sub>p</sub> jenuh terhadap porositas terhubung (<i>connected porosity</i>)</h3>
+<p class="cap" id="cSub"></p>
+<div class="fig" id="f1"><svg id="s1" role="img" aria-label="Grafik Vp basah terhadap porositas dengan kurva model; klik titik untuk memeriksa sampel"></svg></div>
+<div class="ctl">
+<div><label for="cC">Fraksi lempung C pada kurva Han: <output id="oC"></output></label><input type="range" id="cC" min="0" max="0.15" step="0.005" value="0.04"></div>
+<div><label for="cVf">Kecepatan fluida pori V<sub>f</sub>: <output id="oVf"></output></label><input type="range" id="cVf" min="1.45" max="1.52" step="0.001" value="1.482"></div>
+<div><label for="cG">Kelompok sampel</label><br><select id="cG"><option value="all">Semua (133)</option><option value="t">Sumur, tegak lurus perlapisan (94)</option><option value="s">Sumur, sejajar perlapisan (24)</option><option value="k">Kuari (15)</option></select></div>
+<div><label class="chk"><input type="checkbox" id="cH"> Tampilkan data Han</label><label class="chk"><input type="checkbox" id="cD"> Tampilkan Vp kering Heap</label></div>
+</div>
+</div>
+<div class="card">
+<label for="cP">Tekanan untuk Han dan Eberhart-Phillips</label>
+<div><span class="pbig" id="oP"></span><span class="chip" id="oPs"></span></div>
+<input type="range" id="cP" min="0" max="1000" step="1" value="1000">
+<div class="row" id="presets"></div>
+<div class="lbl">Kinerja model (batang = bias, <i>mean relative error</i>)</div>
+<div class="mod hd"><span>Model</span><span class="n">Bias</span><span class="n">RMSE</span></div>
+<div id="mods"></div>
+<div class="lbl">Dekomposisi galat Han 40 MPa</div>
+<div class="stk" id="stk"></div>
+<p class="cap" id="stkT"></p>
+</div>
+</div>
+
+<div class="three sp">
+<div class="eqc" style="--c:var(--wm)"><div class="h3">Wyllie, rata-rata waktu tempuh (<i>time-average</i>)</div><div class="disp"><span class="m" data-d data-tex="\frac{1}{V_p}=\frac{\phi}{V_f}+\frac{1-\phi}{V_m},\qquad \frac{1}{V_m}=\sum_i\frac{x_i}{V_{p,i}}">1/Vp = φ/Vf + (1−φ)/Vm</span></div><p class="cap">Heuristik; V<sub>m</sub> kuarsa 6,05 km/s atau campuran mineral hasil XRD per kedalaman.</p></div>
+<div class="eqc" style="--c:var(--gd)"><div class="h3">Gardner, densitas–kecepatan</div><div class="disp"><span class="m" data-d data-tex="V_p=\left(\frac{\rho_b}{1{,}741}\right)^{4},\qquad \rho_b=(1-\phi)\,\rho_g+\phi\,\rho_f">Vp = (ρb/1,741)^4</span></div><p class="cap">Empiris, rata-rata batuan sedimen jenuh; ρ<sub>g</sub> dari mineralogi.</p></div>
+<div class="eqc" style="--c:var(--ep)"><div class="h3">Eberhart-Phillips, bertekanan</div><div class="disp"><span class="m" data-d data-tex="V_p=5{,}77-6{,}94\phi-1{,}73\sqrt{C}+0{,}446\left(P_e-e^{-16{,}7P_e}\right)">Vp = 5,77 − 6,94φ − 1,73√C + 0,446(Pe − exp(−16,7Pe))</span></div><p class="cap">64 batupasir Han pada P<sub>e</sub> 2–49 MPa; P<sub>e</sub> dalam kbar. Suku eksponensial mewakili penutupan rekahan mikro.</p></div>
+<div class="eqc" style="--c:var(--han)"><div class="h3">Han, porositas–lempung</div><div class="disp"><span class="m" data-d data-tex="V_p=A_0-A_1\phi-A_2C,\qquad A_j(P)=a_j+b_j\ln P">Vp = A0 − A1φ − A2C</span></div><p class="cap">Regresi 70 batupasir pada 5–40 MPa; di bawah 5 MPa koefisien diekstrapolasi (<i>extrapolated</i>) dari tren ln P.</p></div>
+</div>
+
+<div class="card sp">
+<h3>Dekomposisi galat Han terhadap tekanan (<i>waterfall chart</i>)</h3>
+<p class="cap" id="wfT"></p>
+<div class="fig" style="min-height:330px"><svg id="s9" role="img" aria-label="Grafik air terjun dekomposisi galat Han terhadap tekanan"></svg></div>
+<div class="leg"><span style="color:var(--han)">■ galat total Han</span><span style="color:var(--gd)">■ galat yang hilang karena tekanan diturunkan</span><span style="color:var(--ep)">■ Eberhart-Phillips 1 MPa</span><span>bergaris = ekstrapolasi di bawah 5 MPa</span></div>
+</div>
+
+<div class="two sp">
+<div class="card insp" id="insp1"></div>
+<div class="card">
+<h3>Prediksi terhadap pengukuran</h3>
+<p class="cap">Titik pada garis 1:1 berarti prediksi tepat; titik di atas garis berarti model menaksir terlalu tinggi (<i>overestimation</i>).</p>
+<div class="row" id="pick" style="margin:10px 0"></div>
+<div class="fig sm"><svg id="s2" role="img" aria-label="Vp prediksi terhadap Vp terukur"></svg></div>
+</div>
+</div>
+
+<div class="card sp" id="regCard">
+<div class="two">
+<div>
+<h3>Persamaan Han versi Buntsandstein</h3>
+<p class="cap">Regresi linear berganda (<i>multiple linear regression</i>) bentuk Han langsung pada data Heap untuk kelompok yang dipilih, lalu dibandingkan dengan koefisien Han pada tekanan aktif.</p>
+<div class="eq" id="eqH"></div>
+<label for="cK">Faktor lempung setara-Han k<sub>C</sub>: <output id="oK"></output></label>
+<input type="range" id="cK" min="1" max="2.5" step="0.01" value="1">
+<p class="cap" id="kT"></p>
+</div>
+<div>
+<div class="scroll"><table><thead><tr><th>Koefisien</th><th>Heap</th><th>Selang kepercayaan 95%</th><th id="thHan">Han</th><th>Heap/Han</th></tr></thead><tbody id="tReg"></tbody></table></div>
+<p class="cap" id="regT" style="margin-top:10px"></p>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ============ ANALISIS KELOMPOK ============ -->
+<section class="view band" id="v-analisis"><div class="wrap">
+<div class="lead"><h2>Analisis kelompok: galat Han adalah efek tegangan</h2>
+<p>Setiap argumen dibuka dengan <span class="tag f">fakta</span> hasil hitungan yang dapat diulang di workbook kelompok. Tafsiran kami sendiri diberi label <span class="tag i">pendapat kelompok</span> dan dapat dibuka atau ditutup.</p></div>
+
+<div class="arg">
+<div>
+<h3>1. Galat Han terutama berasal dari perbedaan tegangan</h3>
+<p><span class="tag f">fakta</span>Bias Han turun teratur dari <mark id="a1a"></mark> pada 40 MPa ke <span id="a1b"></span> pada 5 MPa. Dengan koefisien yang diperpanjang mengikuti tren <span class="m" data-tex="A_j(P)=a_j+b_j\ln P">Aj(P) = aj + bj ln P</span>, bias menjadi <mark id="a1c"></mark> pada 2 MPa. Relasi Eberhart-Phillips dkk. (1989), yang memuat suku tekanan efektif (<i>effective pressure</i>) sejak awal, memberi bias <mark id="a1d"></mark> pada 1 MPa tanpa ekstrapolasi.</p>
+<details class="more"><summary>Tafsiran kelompok</summary><p><span class="tag i">pendapat kelompok</span>Pada tegangan efektif rendah (<i>low effective stress</i>), rekahan mikro (<i>microcracks</i>) dan kontak antarbutir (<i>grain contacts</i>) belum tertutup rapat sehingga kerangka batuan (<i>rock frame</i>) lebih lunak. Koefisien Han pada 40 MPa berasal dari kerangka yang sudah terkompaksi, sehingga wajar menaksir V<sub>p</sub> terlalu tinggi untuk sampel yang diukur pada sekitar 1 MPa. Pola ini sejalan dengan ketergantungan V<sub>p</sub> terhadap tekanan pada batuan berpori yang dibahas Mavko dkk. (2009).</p></details>
+</div>
+<div class="card"><div class="h3">Bias terhadap tekanan: dua jalan, satu jawaban</div><p class="cap">Oranye = Han (bergaris = ekstrapolasi di bawah 5 MPa); ungu = Eberhart-Phillips.</p><div class="bars" id="b1" style="margin-top:10px"></div></div>
+</div>
+
+<div class="arg">
+<div>
+<h3>2. Lempung tidak netral: pengaruhnya justru lebih kuat pada tegangan rendah</h3>
+<p><span class="tag f">fakta</span>Regresi pada data Heap memberi <span class="m" id="a2eq" data-tex="A_2=3{,}86">A2 = 3,86</span> (selang kepercayaan 95%: <span id="a2ci"></span>), sekitar <mark><span id="a2r"></span> kali</mark> koefisien Han 40 MPa. Koefisien porositas juga lebih besar, <span id="a2a1"></span>.</p>
+<details class="more"><summary>Tafsiran kelompok</summary><p><span class="tag i">pendapat kelompok</span>Heap dkk. (2017) menduga lempung pengisi pori membuat V<sub>p</sub> lebih tinggi daripada prediksi Han. Data tidak mendukung dugaan itu. Kami menafsirkan bahwa ilit–smektit yang melapisi pori (<i>pore-lining clay</i>) ikut menempati kontak antarbutir dan melunakkan kontak (<i>contact softening</i>). Efek ini paling terasa ketika kontak belum terkunci oleh tegangan.</p></details>
+<details class="more"><summary>Penjelasan lain yang belum dapat disingkirkan</summary><p>Definisi lempung berbeda (persen berat XRD pada Heap, <i>point counting</i> pada Han yang ikut menghitung hematit), data lempung Heap hanya tersedia per kedalaman, dan korelasi φ–C sebesar <span id="a2c"></span>.</p></details>
+</div>
+<div class="card"><div class="h3">Koefisien regresi: Heap vs Han</div><p class="cap">Semakin panjang batang, semakin kuat parameter itu menurunkan V<sub>p</sub>.</p><div class="bars" id="b2" style="margin-top:10px"></div></div>
+</div>
+
+<div class="arg">
+<div>
+<h3>3. Kalibrasi lokal lebih tepat daripada model universal</h3>
+<p><span class="tag f">fakta</span>Persamaan lokal <span class="m" id="a3eq" data-tex="V_p=5{,}49-9{,}28\phi-3{,}86C">Vp = 5,49 − 9,28φ − 3,86C</span> menghasilkan RMSE <mark id="a3r"></mark>, terkecil di antara semua model yang diuji.</p>
+<details class="more"><summary>Tafsiran kelompok</summary><p><span class="tag i">pendapat kelompok</span>Untuk interpretasi V<sub>p</sub> reservoir panas bumi Buntsandstein di <i>Upper Rhine Graben</i>, kami menyarankan kalibrasi lokal ini daripada Wyllie, Gardner, atau Han. Rentang berlakunya perlu dinyatakan: φ 0,03–0,26, C 0,01–0,12, dan tegangan sekitar 1 MPa. Di luar rentang itu persamaan belum teruji.</p></details>
+</div>
+<div class="card"><div class="h3">RMSE seluruh sampel (km/s)</div><p class="cap">Diurutkan dari yang paling akurat.</p><div class="bars" id="b3" style="margin-top:10px"></div></div>
+</div>
+
+<div class="arg" style="grid-template-columns:minmax(0,1fr)">
+<div>
+<h3>4. Usulan kami: koreksi tegangan sebelum memakai relasi empiris</h3>
+<p><span class="tag i">pendapat kelompok</span>Galat terbesar dalam kasus ini muncul dari <mark>ketidaksesuaian kondisi tegangan</mark>, bukan dari mineralogi. Kami mengusulkan urutan kerja berikut setiap kali relasi empiris dari literatur diterapkan pada data laboratorium atau reservoir dangkal:</p>
+<div class="flow">
+<div><b>1. Tentukan tegangan</b>Catat tegangan efektif data target, uniaksial (<i>uniaxial</i>) atau hidrostatik (<i>hydrostatic</i>).</div>
+<div><b>2. Sesuaikan koefisien</b>Hitung <span class="m" data-tex="A_j(P_t)">Aj(Pt)</span> pada tegangan target dari tren tekanan data sumber.</div>
+<div><b>3. Uji dengan data lokal</b>Hitung bias dan RMSE; bila |bias| &gt; 3%, lakukan kalibrasi ulang.</div>
+<div><b>4. Baru tafsirkan</b>Setelah tegangan terkendali, bahas pengaruh lempung dan porositas.</div>
+</div>
+<p class="cap"><span class="tag f">fakta</span><span id="a4"></span></p>
+</div>
+</div>
+
+<div class="arg">
+<div>
+<h3>5. Tekanan setara hasil inversi berkumpul di tegangan laboratorium</h3>
+<p><span class="tag f">fakta</span>Bila persamaan dibalik untuk mencari tekanan yang membuat prediksi sama dengan V<sub>p</sub> terukur, median tekanan setara adalah <mark id="a5a"></mark> menurut Eberhart-Phillips dan <mark id="a5b"></mark> menurut Han, dekat dengan tegangan sekitar 1 MPa pada pengukuran Heap. Sebanyak <span id="a5c"></span> sampel lebih lunak daripada prediksi Eberhart-Phillips bahkan pada 0 MPa.</p>
+<details class="more"><summary>Tafsiran kelompok</summary><p><span class="tag i">pendapat kelompok</span>Inversi ini menguji argumen kami dari arah sebaliknya: tanpa diberi tahu tekanannya, data Buntsandstein sendiri mengarah ke tekanan rendah. Sampel dengan tekanan setara jauh lebih tinggi, misalnya Annweiler 1376 m, kami tafsirkan sebagai batuan berkerangka lebih kaku karena sementasi (<i>cementation</i>). Sampel kuari yang terlalu lunak kami duga dipengaruhi pelapukan (<i>weathering</i>) dan pelepasan beban (<i>stress relief</i>) di permukaan.</p></details>
+<div class="row" style="margin-top:8px"><button type="button" data-go="tekanan">Buka ruang Tekanan setara</button></div>
+</div>
+<div class="card"><div class="h3">Mengapa inversi ini penting</div><p class="cap" style="font-size:15px">Eberhart-Phillips dkk. (1989) mengusulkan inversi tekanan dari V<sub>p</sub> untuk menaksir tekanan pori dari data lapangan. Kami memakainya sebagai uji konsistensi: bila galat Han memang efek tegangan, tekanan setara harus berkumpul di sekitar kondisi pengukuran, bukan di 40 MPa.</p></div>
+</div>
+
+<div class="card">
+<div class="h3">Gagasan uji lanjutan</div>
+<ul class="next" style="margin-top:10px">
+<li>Mengukur V<sub>p</sub> sampel Buntsandstein pada beberapa tekanan pengurung (<i>confining pressure</i>) 1–40 MPa untuk menguji langsung ekstrapolasi koefisien Han dan kurva tekanan Eberhart-Phillips, termasuk sampel Annweiler yang tampak paling kaku.</li>
+<li>Melakukan <i>point counting</i> pada sayatan tipis yang sama dengan XRD agar definisi lempung kedua studi setara.</li>
+<li>Mengukur V<sub>s</sub> agar substitusi fluida Gassmann (<i>Gassmann fluid substitution</i>) dan modulus geser (<i>shear modulus</i>) dapat diuji, sehingga dugaan pelunakan kontak dapat dibuktikan.</li>
+<li>Mengukur kandungan lempung per sampel, bukan per kedalaman, untuk memperkecil ketidakpastian koefisien A<sub>2</sub>.</li>
+</ul>
+</div>
+</div></section>
+
+<!-- ============ TEKANAN SETARA ============ -->
+<section class="view band" id="v-tekanan"><div class="wrap">
+<div class="lead"><h2>Tekanan setara: inversi V<sub>p</sub> terukur menjadi tekanan</h2>
+<p>Untuk setiap sampel kami mencari tekanan yang membuat prediksi model sama persis dengan V<sub>p</sub> jenuh terukur. <mark>Bila galat Han memang efek tegangan, tekanan setara harus berkumpul di sekitar 1 MPa</mark>, bukan di 40 MPa.</p>
+<details class="more"><summary>Cara inversi dilakukan</summary><p>Eberhart-Phillips: P<sub>e</sub> diselesaikan dari 0,446(P<sub>e</sub> − e<sup>−16,7P<sub>e</sub></sup>) = V<sub>p</sub> − (5,77 − 6,94φ − 1,73√C) dengan metode bagi dua (<i>bisection method</i>), P<sub>e</sub> dalam kbar. Han: tekanan dicari pada tren koefisien A<sub>j</sub>(P) = a<sub>j</sub> + b<sub>j</sub> ln P antara 0,1 dan 40 MPa. Sampel yang lebih lunak daripada prediksi pada tekanan nol diberi nilai P<sub>e</sub> = 0 dan ditampilkan di kolom "lunak".</p></details></div>
+<div class="grid">
+<div class="card">
+<h3>Sebaran tekanan setara</h3>
+<p class="cap" id="peT"></p>
+<div class="fig" style="min-height:460px"><svg id="s6" role="img" aria-label="Histogram tekanan setara dua metode; arahkan kursor ke batang untuk melihat jumlah sampel"></svg></div>
+<div class="leg"><span style="color:var(--ep)">■ Eberhart-Phillips</span><span style="color:var(--han)">■ Han</span><span>Arahkan kursor atau ketuk batang untuk melihat jumlah sampel.</span></div>
+</div>
+<div class="card">
+<h3>Median per kelompok (MPa)</h3>
+<div class="scroll"><table><thead><tr><th>Kelompok</th><th>n</th><th>E-P</th><th>Han</th><th>E-P lunak</th></tr></thead><tbody id="peTab"></tbody></table></div>
+<p class="cap" style="margin-top:10px">Median dihitung dengan sampel lunak bernilai 0 MPa. E-P = Eberhart-Phillips. Simulator memakai metode bagi dua; workbook memakai grid 600 titik (resolusi ≈ 1,5%), sehingga median dapat berbeda sedikit, misalnya Han 2,21 MPa di sini dan 2,19 MPa di workbook.</p>
+</div>
+</div>
+<div class="grid sp">
+<div class="card">
+<h3>Tekanan setara per kedalaman, sumur EPS-1</h3>
+<p class="cap">Baris atas tiap kedalaman = arah tegak lurus perlapisan (titik penuh); baris bawah = sejajar perlapisan (titik kosong). Garis hitam pendek = median kedalaman itu. Klik titik untuk memeriksa sampel.</p>
+<div class="row" style="margin:10px 0;gap:14px">
+<div class="seg" id="peM" role="group" aria-label="Metode inversi"><button type="button" data-v="ep" aria-pressed="true">Eberhart-Phillips</button><button type="button" data-v="han" aria-pressed="false">Han</button></div>
+<div class="seg" id="peR" role="group" aria-label="Rentang sumbu"><button type="button" data-v="fokus" aria-pressed="true">Fokus 0,1–5 MPa</button><button type="button" data-v="full" aria-pressed="false">Rentang penuh</button></div>
+</div>
+<div class="fig" style="min-height:620px"><svg id="s7" role="img" aria-label="Tekanan setara per kedalaman"></svg></div>
+</div>
+<div class="card insp" id="insp3"></div>
+</div>
+</div></section>
+
+<!-- ============ MEKANISME PORI ============ -->
+<section class="view band" id="v-pori"><div class="wrap">
+<div class="lead"><h2>Mekanisme pori: mengapa tekanan dan lempung mengubah Vp</h2>
+<p>Naikkan tekanan efektif: <mark>rekahan mikro menutup dan muka gelombang P menyusul</mark> muka gelombang pada 40 MPa.</p>
+<details class="more"><summary>Apa yang digambarkan</summary><p>Penampang skematik sampel terpilih: butir kuarsa–feldspar, air di pori, lempung, dan rekahan mikro di kontak antarbutir. Muka gelombang (<i>wavefront</i>) ungu bergerak dengan V<sub>p</sub> dari relasi Eberhart-Phillips pada tekanan yang dipilih; muka gelombang oranye memakai V<sub>p</sub> pada 40 MPa.</p></details></div>
+<div class="grid">
+<div class="card">
+<div class="fig" style="min-height:460px"><svg id="s8" role="img" aria-label="Animasi penampang pori dengan rekahan mikro dan muka gelombang"></svg></div>
+<p class="cap" style="margin-top:8px">Skema konseptual, bukan citra mikroskop. Kerapatan butir mengikuti porositas sampel dan jumlah lempung mengikuti C; kecepatan muka gelombang dihitung dari Vp Eberhart-Phillips untuk sampel ini.</p>
+</div>
+<div class="card">
+<label for="cPo">Tekanan efektif</label>
+<div><span class="pbig" id="poP"></span></div>
+<input type="range" id="cPo" min="0" max="1000" step="1" value="0">
+<div class="read">
+<div><span>Vp pada tekanan ini</span><b id="poV">–</b></div>
+<div><span>Vp pada 40 MPa</span><b id="poV40">–</b></div>
+<div><span>Rekahan terbuka</span><b id="poC">–</b></div>
+<div><span>Keterlambatan per 40 mm</span><b id="poD">–</b></div>
+</div>
+<div class="lbl">Letak lempung</div>
+<div class="row" id="poMode"><button type="button" data-m="lining" aria-pressed="true">Pelapis pori dan kontak</button><button type="button" data-m="fill" aria-pressed="false">Pengisi pori</button></div>
+<p class="cap" id="poTxt" style="margin-top:10px;font-size:15px"><span class="tag i">pendapat kelompok</span>Lempung melapisi butir dan ikut menempati kontak. Hipotesis kami: kontak yang dilapisi lempung lebih lunak (<i>contact softening</i>), terutama saat tegangan rendah, sehingga lempung tetap menurunkan Vp.</p>
+<p class="cap"><span class="tag f">fakta</span>Rekahan "terbuka" mengikuti suku eksponensial e<sup>−16,7P<sub>e</sub></sup> Eberhart-Phillips dkk. (1989), relatif terhadap 1 MPa. Relasi itu tidak membedakan letak lempung, jadi kedua mode memakai Vp yang sama; perbedaan letak lempung adalah tafsiran, belum terukur.</p>
+<div class="row"><button type="button" data-go="model">Kembali ke Uji model</button></div>
+</div>
+</div>
+<div class="card insp sp" id="insp4"></div>
+</div></section>
+
+<!-- ============ SUMUR ============ -->
+<section class="view band" id="v-sumur"><div class="wrap">
+<div class="lead"><h2>Log laboratorium sumur EPS-1, 1008–1414 m</h2>
+<p>118 sampel inti sumur disusun seperti log sumur (<i>well log</i>). Setiap pita berwarna adalah satu kedalaman pengambilan sampel; warnanya menunjukkan unit stratigrafi.</p>
+<details class="more"><summary>Catatan metode</summary><p>Kedalaman adalah kedalaman terukur (<i>measured depth</i>) sumur EPS-1. Garis menghubungkan median per kedalaman; batas unit tidak digambar karena tidak dilaporkan per meter. Kurva Han dan Eberhart-Phillips dihitung pada tekanan yang dipilih, sedangkan Wyllie dan Gardner tidak bergantung pada tekanan.</p></details></div>
+<div class="card">
+<div class="wctl">
+<div>
+<label for="cP2">Tekanan untuk kurva Han dan Eberhart-Phillips</label>
+<div><span class="pbig" id="oP2" style="font-size:clamp(30px,3.4vw,40px)"></span><span class="chip" id="oPs2"></span></div>
+<input type="range" id="cP2" min="0" max="1000" step="1" value="1000">
+<p class="cap" id="wT"></p>
+</div>
+<div>
+<label class="chk"><input type="checkbox" id="cIS"> Skenario V<sub>p</sub> <i>in situ</i> (Eberhart-Phillips)</label>
+<label for="cRho">Densitas rata-rata batuan penutup: <output id="oRho"></output></label>
+<input type="range" id="cRho" min="2.2" max="2.6" step="0.01" value="2.4">
+<p class="cap" id="isT"></p>
+<details class="more"><summary>Asumsi skenario in situ</summary><p class="cap">Tegangan efektif = tegangan vertikal (<i>overburden stress</i>) dikurangi tekanan pori hidrostatik (<i>hydrostatic pore pressure</i>). V<sub>p</sub> <i>in situ</i> = V<sub>p</sub> laboratorium + 0,446[ΔP<sub>e</sub> − Δe<sup>−16,7P<sub>e</sub></sup>] relatif terhadap 1 MPa. Ini perkiraan orde besaran, bukan pengukuran.</p></details>
+</div>
+</div>
+<div class="guide">
+<div><b>Titik</b>Satu sampel terukur. Hitam penuh = tegak lurus perlapisan, putih = sejajar perlapisan.</div>
+<div><b>Garis tebal hitam</b>Median V<sub>p</sub> terukur per kedalaman. Garis berwarna = median prediksi model.</div>
+<div><b>Lajur galat</b>Batang ke kanan = model menaksir terlalu tinggi; ke kiri = terlalu rendah.</div>
+</div>
+<div class="leg" id="wLeg"></div>
+<div class="scroll"><div class="fig xl" style="min-width:820px"><svg id="s3" role="img" aria-label="Log porositas, Vp, galat model, dan permeabilitas terhadap kedalaman sumur EPS-1; arahkan kursor untuk membaca nilai per kedalaman"></svg></div></div>
+</div>
+<div class="card insp sp" id="insp2"></div>
+</div></section>
+
+<!-- ============ LAB ULTRASONIK ============ -->
+<section class="view band" id="v-lab"><div class="wrap">
+<div class="lead"><h2>Mengukur ulang Vp dengan transmisi pulsa</h2>
+<p>Kirim pulsa, lalu tentukan waktu tiba pertama (<i>first-arrival picking</i>) di layar osiloskop: <mark>V<sub>p</sub> = panjang sampel / waktu tempuh</mark>.</p>
+<details class="more"><summary>Tentang pengukuran</summary><p>Sampel silinder (<i>core plug</i>) 20 × 40 mm dengan transduser piezoelektrik (<i>piezoelectric transducer</i>) 700 kHz, mengikuti metode transmisi pulsa (<i>pulse transmission</i>) Heap dkk. (2017). Slider tekanan uji adalah skenario Eberhart-Phillips untuk kondisi jenuh.</p></details></div>
+<div class="grid">
+<div class="card">
+<div class="row" style="margin-bottom:12px">
+<select id="lS" aria-label="Pilih sampel"></select>
+<button type="button" id="lDry" aria-pressed="false">Kering</button><button type="button" id="lWet" aria-pressed="true">Basah</button>
+<button type="button" class="go" id="lGo">Kirim pulsa</button><button type="button" id="lAuto">Tentukan otomatis</button>
+</div>
+<label for="cLP">Tekanan uji (skenario Eberhart-Phillips, kondisi jenuh): <output id="oLP"></output></label>
+<input type="range" id="cLP" min="0" max="1000" step="1" value="0">
+<div style="display:grid;grid-template-columns:minmax(110px,0.32fr) minmax(0,1fr);gap:14px;align-items:stretch">
+<div class="fig" style="min-height:360px"><svg id="s4" role="img" aria-label="Plug inti batuan dengan transduser dan muka gelombang"></svg></div>
+<div class="scope"><div style="display:flex;justify-content:space-between;font-size:12px"><span>CH1 penerima · 700 kHz</span><span id="scR">SIAP</span></div><div class="fig" style="min-height:330px"><svg id="s5" role="img" aria-label="Layar osiloskop sinyal penerima; klik untuk memilih waktu tiba"></svg></div></div>
+</div>
+<p class="cap" style="margin-top:10px">Sinyal sintetis (<i>synthetic waveform</i>): waktu tiba dibuat dari Vp terukur Heap dengan wavelet 700 kHz dan derau acak, bukan rekaman asli.</p>
+</div>
+<div class="card">
+<h3 id="lTitle">Hasil pengukuran</h3>
+<div class="disp" style="font-size:17px"><span class="m" data-d data-tex="V_p=\frac{L}{t},\qquad L=40\ \text{mm}">Vp = L / t, L = 40 mm</span></div>
+<div class="read">
+<div><span>Waktu tiba pick</span><b id="rT">–</b></div>
+<div><span>Vp dari pick</span><b id="rV">–</b></div>
+<div><span id="rMl">Vp terukur Heap</span><b id="rM">–</b></div>
+<div><span>Selisih</span><b id="rE">–</b></div>
+</div>
+<div class="lbl">Waktu tiba menurut model (garis putus-putus, Han pada <span id="lP"></span>)</div>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Vp (km/s)</th><th>t (µs)</th><th>Δt (µs)</th></tr></thead><tbody id="lTab"></tbody></table></div>
+<p class="cap" id="lNote" style="margin-top:10px"></p>
+</div>
+</div>
+</div></section>
+
+<!-- ============ MONTE CARLO ============ -->
+<section class="view band" id="v-mc"><div class="wrap">
+<div class="lead"><h2>Apakah kesimpulan bertahan bila asumsi digoyang?</h2>
+<p>Asumsi yang tidak pasti digoyang ribuan kali; <mark>kesimpulan dianggap kuat bila bertahan di hampir semua realisasi</mark>.</p>
+<details class="more"><summary>Apa yang divariasikan</summary><p>Simulasi Monte Carlo (<i>Monte Carlo simulation</i>) mengubah sekaligus suhu air, densitas dan V<sub>p</sub> mineral pengganti (<i>proxy minerals</i>), serta faktor lempung setara-Han. Setiap realisasi (<i>realization</i>) menghitung ulang densitas butir (<i>grain density</i>), kecepatan matriks (<i>matrix velocity</i>) V<sub>m</sub>, C, kelima model, dan regresi Heap.</p></details></div>
+<div class="grid">
+<div class="card">
+<h3>Ringkasan hasil</h3>
+<ul class="res" id="mcRes"></ul>
+<div class="hist sp" id="mcH"></div>
+</div>
+<div class="card">
+<h3>Sumber ketidakpastian</h3>
+<div class="scroll"><table><thead><tr><th>Parameter</th><th>Sebaran</th></tr></thead><tbody>
+<tr><td>Suhu air (Batzle–Wang)</td><td>seragam <output id="oT"></output></td></tr>
+<tr><td>ρ mineral pengganti</td><td>normal, σ = <output id="oSr"></output></td></tr>
+<tr><td>Vp mineral pengganti</td><td>normal, σ = <output id="oSv"></output></td></tr>
+<tr><td>Faktor lempung k<sub>C</sub></td><td>seragam <output id="oKc"></output></td></tr>
+</tbody></table></div>
+<p class="cap" style="margin-top:8px">Mineral pengganti: ortoklas, mikroklin, ilit, kaolinit, dan klorit, karena tidak tercantum langsung pada Mavko dkk. (2009).</p>
+<label for="mT">Batas atas suhu air (°C)</label><input type="range" id="mT" min="20" max="60" step="1" value="35">
+<label for="mS">σ Vp mineral pengganti (%)</label><input type="range" id="mS" min="0" max="25" step="1" value="10">
+<label for="mK">Batas atas k<sub>C</sub></label><input type="range" id="mK" min="1" max="2.5" step="0.05" value="1.5">
+<div class="row" style="margin-top:8px"><select id="mN" aria-label="Jumlah realisasi"><option value="500">500 realisasi</option><option value="2000" selected>2000 realisasi</option><option value="5000">5000 realisasi</option></select><button type="button" class="go" id="mGo">Jalankan ulang</button></div>
+<p class="cap" id="mTime"></p>
+</div>
+</div>
+</div></section>
+
+<!-- ============ GLOSARIUM ============ -->
+<section class="view band" id="v-glosarium"><div class="wrap">
+<div class="lead"><h2>Glosarium</h2>
+<p>Istilah ilmiah yang dipakai di simulator, dengan padanan bahasa Inggris (cetak miring) dan definisi singkat. Di ruang lain, arahkan kursor ke istilah bercetak miring bergaris titik untuk melihat definisinya.</p></div>
+<div class="card">
+<label for="gQ">Cari istilah</label><br>
+<input type="search" id="gQ" placeholder="mis. tekanan, lempung, velocity">
+<div class="scroll"><table class="gl"><thead><tr><th>Istilah</th><th>Padanan Inggris</th><th>Definisi</th></tr></thead><tbody id="gT"></tbody></table></div>
+<p class="cap" id="gN" style="margin-top:10px"></p>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<h2 class="fh">Daftar rujukan</h2>
+<p class="cap">Simulator ini memakai 6 rujukan. Data sampel berasal dari rujukan [4]; koefisien regresi Han diulang dari Lampiran A rujukan [3].</p>
+<ol class="refs">
+<li>Eberhart-Phillips, D., Han, D.-H., &amp; Zoback, M. D. (1989). Empirical relationships among seismic velocity, effective pressure, porosity, and clay content in sandstone. <i>Geophysics, 54</i>(1), 82–89. <a href="https://doi.org/10.1190/1.1442580">https://doi.org/10.1190/1.1442580</a></li>
+<li>Gardner, G. H. F., Gardner, L. W., &amp; Gregory, A. R. (1974). Formation velocity and density—The diagnostic basics for stratigraphic traps. <i>Geophysics, 39</i>(6), 770–780. <a href="https://doi.org/10.1190/1.1440465">https://doi.org/10.1190/1.1440465</a></li>
+<li>Han, D., Nur, A., &amp; Morgan, D. (1986). Effects of porosity and clay content on wave velocities in sandstones. <i>Geophysics, 51</i>(11), 2093–2107. <a href="https://doi.org/10.1190/1.1442062">https://doi.org/10.1190/1.1442062</a></li>
+<li>Heap, M. J., Kushnir, A. R. L., Gilg, H. A., Wadsworth, F. B., Reuschlé, T., &amp; Baud, P. (2017). Microstructural and petrophysical properties of the Permo-Triassic sandstones (Buntsandstein) from the Soultz-sous-Forêts geothermal site (France). <i>Geothermal Energy, 5</i>, 26. <a href="https://doi.org/10.1186/s40517-017-0085-9">https://doi.org/10.1186/s40517-017-0085-9</a></li>
+<li>Mavko, G., Mukerji, T., &amp; Dvorkin, J. (2009). <i>The rock physics handbook</i> (2nd ed.). Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511626753">https://doi.org/10.1017/CBO9780511626753</a></li>
+<li>Wyllie, M. R. J., Gregory, A. R., &amp; Gardner, L. W. (1956). Elastic wave velocities in heterogeneous and porous media. <i>Geophysics, 21</i>(1), 41–70. <a href="https://doi.org/10.1190/1.1438217">https://doi.org/10.1190/1.1438217</a></li>
+</ol>
+<p class="cap">Kecepatan air pori dihitung dengan koefisien Batzle dan Wang (1992) yang dicetak ulang dalam rujukan [5]. Data Heap dkk. (2017) berlisensi CC BY 4.0.</p>
+<p class="cap" style="margin-top:6px">Kelompok 3 · Fisika Batuan · Teknik Geofisika ITS · 2026</p>
+</div></footer>
+
+<script id="data" type="application/json">{"heap":[["84-1 (tegak)","t","84",0.097,4.38,3.66,2.6693843,0.05178593,5.89718038,1008,"Voltzia",1.91e-18],["84-2 (tegak)","t","84",0.096,4.43,3.69,2.6693843,0.05184328,5.89718038,1008,"Voltzia",2.69e-18],["84-3 (tegak)","t","84",0.097,4.39,3.62,2.6693843,0.05178593,5.89718038,1008,"Voltzia",3.3e-18],["84-4 (tegak)","t","84",0.093,4.46,3.79,2.6693843,0.05201533,5.89718038,1008,"Voltzia",2.64e-18],["84-5 (tegak)","t","84",0.097,4.39,3.71,2.6693843,0.05178593,5.89718038,1008,"Voltzia",3.66e-18],["84-6 (tegak)","t","84",0.094,4.47,3.79,2.6693843,0.05195798,5.89718038,1008,"Voltzia",1.59e-18],["84-7 (tegak)","t","84",0.098,4.44,3.78,2.6693843,0.05172859,5.89718038,1008,"Voltzia",4.26e-18],["84-8 (tegak)","t","84",0.094,4.51,3.8,2.6693843,0.05195798,5.89718038,1008,"Voltzia",2.46e-18],["100-1 (tegak)","t","100",0.065,4.61,3.59,2.6411685,0.0441678,5.8646351,1022,"Intermédiaires",7.91e-18],["100-2 (tegak)","t","100",0.066,4.59,3.56,2.6411685,0.04412056,5.8646351,1022,"Intermédiaires",7.53e-18],["100-3 (tegak)","t","100",0.07,4.55,3.6,2.6411685,0.04393161,5.8646351,1022,"Intermédiaires",5.49e-18],["100-4 (tegak)","t","100",0.064,4.66,3.72,2.6411685,0.04421504,5.8646351,1022,"Intermédiaires",4.83e-18],["100-5 (tegak)","t","100",0.066,4.61,3.64,2.6411685,0.04412056,5.8646351,1022,"Intermédiaires",6.98e-18],["100-6 (tegak)","t","100",0.063,4.65,3.71,2.6411685,0.04426228,5.8646351,1022,"Intermédiaires",5.92e-18],["100-7 (tegak)","t","100",0.07,4.53,3.49,2.6411685,0.04393161,5.8646351,1022,"Intermédiaires",7.53e-18],["100-8 (tegak)","t","100",0.061,4.71,3.78,2.6411685,0.04435676,5.8646351,1022,"Intermédiaires",5.38e-18],["157-1 (tegak)","t","157",0.117,4.18,3.43,2.64321351,0.01673088,5.958673,1069,"Karlstal",1.24e-16],["157-2 (tegak)","t","157",0.12,4.11,3.35,2.64321351,0.01667404,5.958673,1069,"Karlstal",1.56e-16],["157-3 (tegak)","t","157",0.12,4.26,3.4,2.64321351,0.01667404,5.958673,1069,"Karlstal",1.83e-16],["157-4 (tegak)","t","157",0.117,4.3,3.39,2.64321351,0.01673088,5.958673,1069,"Karlstal",1.41e-16],["157-5 (tegak)","t","157",0.114,4.4,3.43,2.64321351,0.01678772,5.958673,1069,"Karlstal",1.04e-16],["157-6 (tegak)","t","157",0.118,4.28,3.33,2.64321351,0.01671193,5.958673,1069,"Karlstal",1.68e-16],["157-7 (tegak)","t","157",0.113,4.33,3.43,2.64321351,0.01680667,5.958673,1069,"Karlstal",1.13e-16],["157-8 (tegak)","t","157",0.108,4.27,3.41,2.64321351,0.01690141,5.958673,1069,"Karlstal",7.64e-17],["198-1 (tegak)","t","198",0.099,4.39,3.25,2.64531193,0.02733679,5.93446416,1107,"Karlstal",1.44e-16],["198-2 (tegak)","t","198",0.096,4.43,3.23,2.64531193,0.02742781,5.93446416,1107,"Karlstal",1.18e-16],["198-3 (tegak)","t","198",0.096,4.36,3.18,2.64531193,0.02742781,5.93446416,1107,"Karlstal",5e-17],["198-4 (tegak)","t","198",0.097,4.35,3.2,2.64531193,0.02739747,5.93446416,1107,"Karlstal",4.39e-17],["198-5 (tegak)","t","198",0.097,4.4,3.21,2.64531193,0.02739747,5.93446416,1107,"Karlstal",7.69e-17],["198-6 (tegak)","t","198",0.099,4.36,3.24,2.64531193,0.02733679,5.93446416,1107,"Karlstal",4.53e-17],["198-7 (tegak)","t","198",0.095,4.31,3.27,2.64531193,0.02745815,5.93446416,1107,"Karlstal",7.81e-17],["248-1 (tegak)","t","248",0.143,4.1,3.13,2.64899945,0.02276053,5.95143544,1151,"Karlstal",4.15e-15],["248-2 (tegak)","t","248",0.141,4.09,3.1,2.64899945,0.02281365,5.95143544,1151,"Karlstal",3.68e-15],["248-3 (tegak)","t","248",0.143,4.09,3.05,2.64899945,0.02276053,5.95143544,1151,"Karlstal",4.52e-15],["248-4 (tegak)","t","248",0.144,4.14,3.09,2.64899945,0.02273398,5.95143544,1151,"Karlstal",6.79e-15],["248-5 (tegak)","t","248",0.148,4.09,3.14,2.64899945,0.02262774,5.95143544,1151,"Karlstal",8.06e-15],["248-6 (tegak)","t","248",0.143,4.09,3.12,2.64899945,0.02276053,5.95143544,1151,"Karlstal",4.18e-15],["248-7 (tegak)","t","248",0.145,4.06,3.11,2.64899945,0.02270742,5.95143544,1151,"Karlstal",6.08e-15],["248-8 (tegak)","t","248",0.143,4.07,3.07,2.64899945,0.02276053,5.95143544,1151,"Karlstal",4.42e-15],["299-1 (tegak)","t","299",0.13,4.16,3.4,2.65580812,0.06027451,5.83927613,1197,"Rehberg",9.22e-18],["299-2 (tegak)","t","299",0.128,4.15,3.4,2.65580812,0.06041307,5.83927613,1197,"Rehberg",1.44e-17],["299-3 (tegak)","t","299",0.131,4.14,3.33,2.65580812,0.06020523,5.83927613,1197,"Rehberg",1.64e-17],["299-4 (tegak)","t","299",0.128,4.1,3.37,2.65580812,0.06041307,5.83927613,1197,"Rehberg",7.84e-18],["299-5 (tegak)","t","299",0.13,4.14,3.4,2.65580812,0.06027451,5.83927613,1197,"Rehberg",8.42e-18],["299-6 (tegak)","t","299",0.131,4.13,3.34,2.65580812,0.06020523,5.83927613,1197,"Rehberg",1.37e-17],["299-7 (tegak)","t","299",0.127,4.11,3.37,2.65580812,0.06048235,5.83927613,1197,"Rehberg",1.07e-17],["299-8 (tegak)","t","299",0.131,4.08,3.3,2.65580812,0.06020523,5.83927613,1197,"Rehberg",1.15e-17],["347-1 (tegak)","t","347",0.184,3.88,2.87,2.64945833,0.02938725,5.91927637,1239,"Rehberg",3.04e-15],["347-2 (tegak)","t","347",0.181,3.85,2.86,2.64945833,0.02949529,5.91927637,1239,"Rehberg",3.43e-15],["347-3 (tegak)","t","347",0.185,3.81,2.94,2.64945833,0.02935123,5.91927637,1239,"Rehberg",4.51e-15],["347-4 (tegak)","t","347",0.192,3.81,3.07,2.64945833,0.02909914,5.91927637,1239,"Rehberg",5.3e-15],["347-5 (tegak)","t","347",0.185,3.88,2.86,2.64945833,0.02935123,5.91927637,1239,"Rehberg",5.74e-15],["347-6 (tegak)","t","347",0.185,3.85,2.76,2.64945833,0.02935123,5.91927637,1239,"Rehberg",3.88e-15],["347-7 (tegak)","t","347",0.182,3.82,2.86,2.64945833,0.02945928,5.91927637,1239,"Rehberg",6.7e-15],["402-1 (tegak)","t","402",0.13,4.06,3.1,2.64757094,0.02886667,5.91877287,1290,"Trifels",2.72e-16],["402-2 (tegak)","t","402",0.131,4.08,3.11,2.64757094,0.02883349,5.91877287,1290,"Trifels",2.72e-16],["402-3 (tegak)","t","402",0.13,4.12,3.07,2.64757094,0.02886667,5.91877287,1290,"Trifels",2.03e-16],["402-4 (tegak)","t","402",0.131,4.07,3.04,2.64757094,0.02883349,5.91877287,1290,"Trifels",2.09e-16],["402-5 (tegak)","t","402",0.133,4.05,3.02,2.64757094,0.02876713,5.91877287,1290,"Trifels",1.97e-16],["402-6 (tegak)","t","402",0.132,4.06,3.05,2.64757094,0.02880031,5.91877287,1290,"Trifels",2.56e-16],["402-7 (tegak)","t","402",0.133,4.07,3.02,2.64757094,0.02876713,5.91877287,1290,"Trifels",2.42e-16],["402-8 (tegak)","t","402",0.131,4.05,3.05,2.64757094,0.02883349,5.91877287,1290,"Trifels",2.43e-16],["453-1 (tegak)","t","453",0.196,3.64,2.63,2.6438417,0.0228336,5.91518385,1336,"Trifels",1.15e-14],["453-2 (tegak)","t","453",0.192,3.64,2.65,2.6438417,0.0229472,5.91518385,1336,"Trifels",9.79e-15],["453-3 (tegak)","t","453",0.188,3.66,2.69,2.6438417,0.0230608,5.91518385,1336,"Trifels",1.36e-14],["453-4 (tegak)","t","453",0.189,3.69,2.68,2.6438417,0.0230324,5.91518385,1336,"Trifels",8.63e-15],["453-5 (tegak)","t","453",0.187,3.68,2.64,2.6438417,0.0230892,5.91518385,1336,"Trifels",8.26e-15],["453-6 (tegak)","t","453",0.189,3.67,2.66,2.6438417,0.0230324,5.91518385,1336,"Trifels",7.9e-15],["453-7 (tegak)","t","453",0.186,3.68,2.66,2.6438417,0.0231176,5.91518385,1336,"Trifels",6.44e-15],["453-8 (tegak)","t","453",0.184,3.71,2.65,2.6438417,0.0231744,5.91518385,1336,"Trifels",6.37e-15],["497-1 (tegak)","t","497",0.034,5.05,4.09,2.65820423,0.07178866,5.8119128,1376,"Annweiler",2.89e-18],["497-2 (tegak)","t","497",0.036,5.15,4.13,2.65820423,0.07164003,5.8119128,1376,"Annweiler",1.95e-18],["497-3 (tegak)","t","497",0.034,5.1,4.12,2.65820423,0.07178866,5.8119128,1376,"Annweiler",2.42e-18],["497-4 (tegak)","t","497",0.032,5.09,4.09,2.65820423,0.07193729,5.8119128,1376,"Annweiler",1.39e-18],["497-5 (tegak)","t","497",0.036,5.1,4.16,2.65820423,0.07164003,5.8119128,1376,"Annweiler",1.62e-18],["497-6 (tegak)","t","497",0.034,5.09,4.18,2.65820423,0.07178866,5.8119128,1376,"Annweiler",1.73e-18],["497-7 (tegak)","t","497",0.034,5.11,4.14,2.65820423,0.07178866,5.8119128,1376,"Annweiler",2.34e-18],["497-8 (tegak)","t","497",0.032,5.08,4.04,2.65820423,0.07193729,5.8119128,1376,"Annweiler",2.31e-18],["508-1 (tegak)","t","508",0.083,4.38,3.39,2.64385042,0.072052,5.75831515,1386,"Annweiler",1.23e-18],["508-2 (tegak)","t","508",0.08,4.41,3.41,2.64385042,0.07228772,5.75831515,1386,"Annweiler",3.53e-18],["508-3 (tegak)","t","508",0.079,4.44,3.41,2.64385042,0.07236629,5.75831515,1386,"Annweiler",2.6e-18],["508-4 (tegak)","t","508",0.084,4.35,3.34,2.64385042,0.07197342,5.75831515,1386,"Annweiler",2.96e-18],["508-5 (tegak)","t","508",0.082,4.4,3.39,2.64385042,0.07213057,5.75831515,1386,"Annweiler",1.54e-18],["508-6 (tegak)","t","508",0.079,4.43,3.44,2.64385042,0.07236629,5.75831515,1386,"Annweiler",2.05e-18],["508-7 (tegak)","t","508",0.084,4.36,3.37,2.64385042,0.07197342,5.75831515,1386,"Annweiler",1.02e-18],["508-8 (tegak)","t","508",0.088,4.34,3.35,2.64385042,0.07165913,5.75831515,1386,"Annweiler",2.07e-18],["540-1 (tegak)","t","540",0.073,4.26,2.86,2.67718186,0.11629391,5.72319558,1414,"Anté-Annweiler",9.81e-18],["540-2 (tegak)","t","540",0.076,4.24,2.84,2.67718186,0.11591756,5.72319558,1414,"Anté-Annweiler",1.06e-17],["540-3 (tegak)","t","540",0.077,4.22,2.92,2.67718186,0.1157921,5.72319558,1414,"Anté-Annweiler",5.62e-18],["540-4 (tegak)","t","540",0.075,4.22,2.88,2.67718186,0.11604301,5.72319558,1414,"Anté-Annweiler",3.07e-18],["540-5 (tegak)","t","540",0.073,4.26,2.87,2.67718186,0.11629391,5.72319558,1414,"Anté-Annweiler",1.06e-17],["540-6 (tegak)","t","540",0.078,4.18,2.83,2.67718186,0.11566665,5.72319558,1414,"Anté-Annweiler",7.69e-18],["540-7 (tegak)","t","540",0.077,4.24,2.88,2.67718186,0.1157921,5.72319558,1414,"Anté-Annweiler",6.5e-18],["540-8 (tegak)","t","540",0.075,4.28,2.84,2.67718186,0.11604301,5.72319558,1414,"Anté-Annweiler",9.31e-18],["84-1 (sejajar)","s","84",0.074,4.92,4.46,2.6693843,0.05310496,5.89718038,1008,"Voltzia",8.58e-18],["84-2 (sejajar)","s","84",0.076,4.9,4.51,2.6693843,0.05299026,5.89718038,1008,"Voltzia",8.61e-18],["100-1 (sejajar)","s","100",0.067,4.59,4.05,2.6411685,0.04407333,5.8646351,1022,"Intermédiaires",6.21e-18],["100-2 (sejajar)","s","100",0.067,4.62,4.01,2.6411685,0.04407333,5.8646351,1022,"Intermédiaires",6.95e-18],["157-1 (sejajar)","s","157",0.133,4.03,3.68,2.64321351,0.01642771,5.958673,1069,"Karlstal",1.86e-16],["157-2 (sejajar)","s","157",0.086,4.81,4.58,2.64321351,0.01731826,5.958673,1069,"Karlstal",6.21e-17],["198-1 (sejajar)","s","198",0.081,4.43,3.86,2.64531193,0.02788292,5.93446416,1107,"Karlstal",5.28e-17],["198-2 (sejajar)","s","198",0.082,4.48,3.84,2.64531193,0.02785257,5.93446416,1107,"Karlstal",2.21e-17],["248-1 (sejajar)","s","248",0.144,4.02,3.6,2.64899945,0.02273398,5.95143544,1151,"Karlstal",6.85e-15],["248-2 (sejajar)","s","248",0.143,4.03,3.59,2.64899945,0.02276053,5.95143544,1151,"Karlstal",7.19e-15],["299-1 (sejajar)","s","299",0.125,4.06,3.91,2.65580812,0.06062091,5.83927613,1197,"Rehberg",6.49e-17],["299-2 (sejajar)","s","299",0.125,4.07,3.85,2.65580812,0.06062091,5.83927613,1197,"Rehberg",6.54e-17],["347-1 (sejajar)","s","347",0.19,3.64,3.16,2.64945833,0.02917117,5.91927637,1239,"Rehberg",1.29e-13],["347-2 (sejajar)","s","347",0.184,3.69,3.19,2.64945833,0.02938725,5.91927637,1239,"Rehberg",7.3e-14],["402-1 (sejajar)","s","402",0.134,3.99,3.52,2.64757094,0.02873395,5.91877287,1290,"Trifels",4.35e-16],["402-2 (sejajar)","s","402",0.134,4.01,3.56,2.64757094,0.02873395,5.91877287,1290,"Trifels",4.59e-16],["453-1 (sejajar)","s","453",0.181,3.54,2.99,2.6438417,0.0232596,5.91518385,1336,"Trifels",3.11e-14],["453-2 (sejajar)","s","453",0.178,3.55,3.05,2.6438417,0.0233448,5.91518385,1336,"Trifels",2.33e-14],["497-1 (sejajar)","s","497",0.033,5.17,4.53,2.65820423,0.07186298,5.8119128,1376,"Annweiler",8.36e-19],["497-2 (sejajar)","s","497",0.034,5.17,4.55,2.65820423,0.07178866,5.8119128,1376,"Annweiler",6.7e-19],["508-1 (sejajar)","s","508",0.075,4.45,3.95,2.64385042,0.07268059,5.75831515,1386,"Annweiler",1.18e-18],["508-2 (sejajar)","s","508",0.074,4.45,3.94,2.64385042,0.07275916,5.75831515,1386,"Annweiler",2.37e-18],["540-1 (sejajar)","s","540",0.085,4.43,3.48,2.67718186,0.11478849,5.72319558,1414,"Anté-Annweiler",3.53e-17],["540-2 (sejajar)","s","540",0.086,4.32,3.58,2.67718186,0.11466304,5.72319558,1414,"Anté-Annweiler",3.84e-17],["Bust-1 (tegak)","k","Bust",0.204,3.21,2.65,2.63182136,0.05966999,5.71663472,"Kuari","Voltzia",8.05e-14],["Bust-2 (tegak)","k","Bust",0.186,3.23,2.72,2.63182136,0.06101931,5.71663472,"Kuari","Voltzia",3.21e-14],["Bust-3 (tegak)","k","Bust",0.184,3.26,2.81,2.63182136,0.06116923,5.71663472,"Kuari","Voltzia",3.3e-14],["Bust-4 (tegak)","k","Bust",0.198,3.27,2.77,2.63182136,0.06011976,5.71663472,"Kuari","Voltzia",5.95e-14],["Bust-5 (tegak)","k","Bust",0.188,3.27,2.8,2.63182136,0.06086938,5.71663472,"Kuari","Voltzia",3.57e-14],["Rothbach-1 (tegak)","k","Rothbach",0.182,3.95,3.5,2.64055735,0.01394928,5.92768021,"Kuari","Karlstal",2.19e-14],["Rothbach-2 (tegak)","k","Rothbach",0.196,3.83,3.38,2.64055735,0.01371054,5.92768021,"Kuari","Karlstal",9.57e-14],["Rothbach-3 (tegak)","k","Rothbach",0.182,3.93,3.47,2.64055735,0.01394928,5.92768021,"Kuari","Karlstal",6.93e-15],["Rothbach-4 (tegak)","k","Rothbach",0.197,3.79,3.35,2.64055735,0.01369348,5.92768021,"Kuari","Karlstal",1.37e-13],["Rothbach-5 (tegak)","k","Rothbach",0.198,3.8,3.44,2.64055735,0.01367643,5.92768021,"Kuari","Karlstal",8.53e-14],["Adamswiller-1 (tegak)","k","Adamswiller",0.253,3.04,2.29,2.64091227,0.03814434,5.81206053,"Kuari","Voltzia",3.51e-13],["Adamswiller-2 (tegak)","k","Adamswiller",0.251,3.08,2.3,2.64091227,0.03824646,5.81206053,"Kuari","Voltzia",3.53e-13],["Adamswiller-3 (tegak)","k","Adamswiller",0.254,3.05,2.35,2.64091227,0.03809327,5.81206053,"Kuari","Voltzia",3.66e-13],["Adamswiller-4 (tegak)","k","Adamswiller",0.256,2.96,2.34,2.64091227,0.03799115,5.81206053,"Kuari","Voltzia",3.7e-13],["Adamswiller-5 (tegak)","k","Adamswiller",0.248,3.06,2.32,2.64091227,0.03839965,5.81206053,"Kuari","Voltzia",2.28e-13]],"han":[[1,0,4.26,4.44,4.58,4.64,4.66,0.1846,0.1838,0.1831,0.1825,0.1821],[2,0,4.08,4.27,4.34,4.4,4.42,0.2006,0.2001,0.1996,0.1992,0.1989],[3,0,5.15,5.27,5.42,5.47,5.52,0.067,0.0661,0.0652,0.0644,0.0646],[4,0,4.61,4.71,4.76,4.78,4.81,0.155,0.1547,0.1544,0.1542,0.1539],[5,0,4.16,4.32,4.4,4.43,4.46,0.1988,0.1984,0.198,0.1976,0.1973],[6,0.1,3.43,3.49,3.58,3.64,3.68,0.2382,0.2377,0.2368,0.2361,0.2355],[7,0.16,3.02,3.15,3.22,3.29,3.36,0.2635,0.2625,0.2615,0.2605,0.2597],[8,0.1,3.35,3.47,3.58,3.64,3.69,0.2432,0.2425,0.2416,0.2409,0.2403],[9,0.28,3.51,3.59,3.71,3.77,3.82,0.164,0.1629,0.1611,0.1599,0.1589],[10,0.06,4.57,4.62,4.66,4.7,4.73,0.1091,0.1082,0.1072,0.1063,0.1056],[11,0.04,3.58,3.74,3.84,3.89,3.92,0.2334,0.2324,0.2314,0.2305,0.2297],[12,0.03,4.4,4.45,4.51,4.55,4.6,0.158,0.1572,0.1562,0.1553,0.1546],[13,0.05,4.37,4.5,4.61,4.68,4.73,0.109,0.1081,0.1071,0.1062,0.1056],[14,0.06,3.56,3.63,3.69,3.72,3.74,0.2575,0.2568,0.2556,0.2546,0.2536],[15,0.07,4.9,4.99,5.09,5.16,5.2,0.0447,0.0439,0.0427,0.0419,0.0412],[16,0.27,3.67,3.79,3.93,4.01,4.06,0.1289,0.128,0.127,0.1262,0.1256],[17,0.06,4.02,4.13,4.22,4.26,4.3,0.1829,0.1823,0.1817,0.1811,0.1807],[18,0.16,3.24,3.34,3.43,3.49,3.54,0.259,0.2583,0.2573,0.2564,0.2557],[19,0.06,4.81,4.83,4.88,4.91,4.94,0.0582,0.0579,0.0575,0.0572,0.0569],[20,0.14,3.85,3.96,4.07,4.17,4.23,0.1339,0.1332,0.1322,0.1315,0.1309],[21,0.06,4.03,4.14,4.23,4.28,4.32,0.1785,0.1777,0.1771,0.1765,0.1761],[22,0.04,3.58,3.73,3.91,3.98,4.03,0.21,0.2092,0.2084,0.2078,0.2072],[23,0.05,3.79,3.94,4.08,4.14,4.18,0.1908,0.19,0.1891,0.1885,0.188],[24,0.08,4.41,4.51,4.6,4.65,4.69,0.0935,0.0928,0.092,0.0916,0.0912],[25,0.08,4.65,4.72,4.8,4.85,4.88,0.094,0.0934,0.0928,0.0924,0.092],[26,0.03,3.58,3.69,3.79,3.84,3.89,0.2397,0.2389,0.238,0.2374,0.2369],[27,0.06,3.71,3.92,4.04,4.11,4.15,0.1928,0.192,0.1913,0.1907,0.1903],[28,0.03,3.66,3.77,3.86,3.91,3.95,0.2194,0.2184,0.2176,0.217,0.2165],[29,0.06,3.7,3.85,3.94,4,4.03,0.2246,0.2236,0.2226,0.2219,0.2213],[30,0.09,3.73,3.86,3.98,4.04,4.08,0.1927,0.1917,0.1905,0.1895,0.1887],[31,0.13,4.18,4.34,4.48,4.58,4.62,0.0902,0.0876,0.0857,0.0848,0.0835],[32,0.13,4.3,4.52,4.57,4.76,4.77,0.0682,0.066,0.0636,0.0624,0.0612],[33,0.12,4.32,4.57,4.72,4.77,4.78,0.0755,0.0735,0.0712,0.07,0.069],[34,0.13,4.45,4.54,4.67,4.72,4.79,0.0689,0.0671,0.0653,0.0638,0.0624],[35,0.12,4.63,4.8,4.95,4.99,5,0.037,0.0348,0.033,0.032,0.0313],[36,0.15,4.92,5.11,5.18,5.22,5.23,0.0314,0.0284,0.0273,0.0268,0.0264],[37,0.07,4.73,4.88,4.97,5.09,5.23,0.0365,0.0345,0.0324,0.0315,0.0312],[38,0.18,4.66,4.82,4.99,5.06,5.13,0.045,0.0425,0.0404,0.0395,0.039],[39,0.15,4.87,5,5.08,5.1,5.11,0.026,0.0245,0.0235,0.0229,0.0225],[40,0.15,4.44,4.53,4.61,4.67,4.68,0.0672,0.0642,0.0627,0.0617,0.0612],[41,0.38,4.11,4.23,4.3,4.33,4.37,0.0683,0.0665,0.0651,0.0641,0.0634],[42,0.4,4.04,4.1,4.16,4.21,4.24,0.0762,0.0747,0.0735,0.0725,0.0719],[43,0.37,3.81,3.91,3.99,4.04,4.08,0.117,0.1153,0.1138,0.1127,0.1118],[44,0.4,3.97,4.06,4.16,4.21,4.24,0.0932,0.0918,0.0903,0.0892,0.0885],[45,0.35,3.89,3.97,4.05,4.12,4.17,0.0983,0.0964,0.0947,0.0935,0.0927],[46,0.45,4.03,4.12,4.22,4.28,4.32,0.0738,0.0713,0.0697,0.0685,0.0677],[47,0.13,3.92,4.1,4.31,4.4,4.47,0.1437,0.1425,0.1413,0.1407,0.1402],[48,0.14,3.98,4.1,4.21,4.28,4.32,0.1668,0.1656,0.1646,0.1637,0.1632],[49,0.1,3.81,3.98,4.1,4.18,4.24,0.1593,0.1582,0.1571,0.1565,0.156],[50,0.11,3.78,3.95,4.11,4.17,4.22,0.1772,0.176,0.1747,0.1741,0.1735],[51,0.16,3.76,3.91,4.03,4.13,4.19,0.1739,0.1728,0.1716,0.1701,0.1698],[52,0.44,3.42,3.52,3.62,3.66,3.71,0.136,0.1322,0.1302,0.1288,0.1278],[53,0.46,3.37,3.44,3.53,3.59,3.64,0.138,0.136,0.1338,0.1323,0.131],[54,0.51,3.33,3.43,3.54,3.63,3.68,0.1246,0.1205,0.1178,0.116,0.1146],[55,0.11,2.86,3.01,3.11,3.16,3.2,0.3061,0.3039,0.3019,0.3005,0.2993],[56,0.12,2.94,2.99,3.08,3.13,3.17,0.3004,0.2987,0.297,0.2956,0.2945],[57,0.27,3.44,3.6,3.78,3.9,3.99,0.1575,0.1551,0.1525,0.1512,0.15],[58,0.27,3.55,3.7,3.83,3.93,4,0.1535,0.1505,0.1479,0.1467,0.1454],[59,0.22,2.93,3.08,3.24,3.31,3.36,0.2492,0.2475,0.2458,0.2446,0.2435],[60,0.12,3.05,3.22,3.41,3.49,3.55,0.259,0.2574,0.2554,0.2541,0.2531],[61,0.37,3.41,3.54,3.65,3.73,3.76,0.1504,0.148,0.1458,0.144,0.143],[62,0.44,3.58,3.64,3.74,3.8,3.84,0.1146,0.1129,0.1113,0.1095,0.1089],[63,0.41,3.63,3.76,3.85,3.92,3.97,0.1035,0.0991,0.0965,0.0947,0.0937],[64,0.27,3.65,3.74,3.88,3.95,3.98,0.1506,0.1493,0.1461,0.1445,0.1434],[65,0.08,3.27,3.42,3.57,3.62,3.67,0.2675,0.2656,0.2641,0.2632,0.2625],[66,0.06,3.15,3.33,3.5,3.56,3.61,0.2724,0.271,0.2696,0.2686,0.2679],[67,0.11,3.12,3.28,3.46,3.52,3.56,0.2835,0.2818,0.2803,0.2793,0.2785],[68,0.07,2.98,3.13,3.33,3.43,3.5,0.2705,0.2692,0.2674,0.2664,0.2655],[69,0.07,3.04,3.23,3.43,3.53,3.58,0.2789,0.2774,0.276,0.275,0.2742],[70,0.11,3.32,3.48,3.69,3.81,3.88,0.2085,0.2052,0.2037,0.2028,0.2021],[71,0.21,3.71,3.9,4.08,4.19,4.25,0.1177,0.1146,0.1118,0.11,0.1089],[72,0.06,3.96,4.17,4.42,4.54,4.61,0.1567,0.1548,0.1529,0.1516,0.1508],[73,0.23,3.91,4.09,4.27,4.35,4.42,0.11,0.1071,0.1047,0.1031,0.1021],[74,0.24,4.1,4.31,4.44,4.56,4.6,0.0651,0.0631,0.0605,0.0594,0.0586],[75,0.18,3.67,3.85,3.93,4.01,4.07,0.1514,0.149,0.1466,0.1452,0.1442]],"coef":{"40":[5.5903590450342,6.926317135514299,2.181291393174317],"30":[5.554553121899659,6.960140404293676,2.181042425170839],"20":[5.487480054379361,6.9389871274975805,2.168721961492256],"10":[5.396044358728293,7.086618782798748,2.1318572489458374],"5":[5.257590461292622,7.0842655161900945,2.0164664695199606]},"trend":[[5.015030910757136,0.15794392084596334],[7.239347692809778,-0.08575681490627901],[1.9219743203170332,0.07640525246694718]],"const":{"vf":1.482433188030286,"vq":6.05,"ga":1.741,"gb":0.25,"rw":1,"T":20,"P":0.1},"wt":{"84":[74.5,3.7,9.3,6,0,0,4.7,1.9,0],"100":[78.9,5.6,9.7,5,0,0,1,0,0],"157":[89.2,4.6,4,2,0,0,0.2,0,0],"198":[89,3.2,4.6,3.2,0,0,0,0,0],"248":[90.7,1.9,4.5,2.8,0,0,0,0,0.2],"299":[83.4,1.7,7.4,7.3,0,0,0,0,0.5],"347":[87.8,2.4,5.9,3.8,0,0,0,0,0.3],"402":[86.7,3,6.6,3.5,0,0,0,0,0.3],"453":[82.3,4.3,9.4,3,0,0,0.8,0,0.3],"497":[73.3,4.8,11.1,7.8,0,0,2.1,0,0.9],"508":[70.6,6.9,13.8,8.3,0,0,0,0,0.5],"540":[66.4,4.4,10.7,13.1,0,0,4.2,0,1.4],"Rothbach":[82.8,7.8,7.1,1.8,0,0,0,0,0.4],"Adamswiller":[71.8,10.4,11.8,3.7,0,1.7,0,0,0.7],"Bust":[67.4,10.4,13.5,4,3.6,0,0.5,0,0.5]},"chk":{"84":[2.669384296533696,5.897180379920281,0.05734876513881164],"100":[2.64116849884686,5.864635097107411,0.04723829221211447],"157":[2.6432135093628064,5.958672998237586,0.018947767092206497],"198":[2.6453119306103723,5.934464160688692,0.03034049526148097],"248":[2.6489994509324912,5.951435438516625,0.02655838234386035],"299":[2.6558081215604905,5.8392761260084525,0.06928104320512148],"347":[2.64945833192589,5.919276368089257,0.036013784836486096],"402":[2.647570943623617,5.918772869398016,0.033180075489681146],"453":[2.6438416985373,5.915183852955716,0.028400005355260872],"497":[2.6582042313073515,5.811912800799533,0.07431538711181844],"508":[2.6438504241678653,5.758315153077798,0.07857360746992537],"540":[2.677181855263722,5.723195578684946,0.12545190015651406],"Rothbach":[2.640557348782006,5.927680209839566,0.0170529067698796],"Adamswiller":[2.6409122748660865,5.812060533959814,0.05106336775868169],"Bust":[2.6318213574852023,5.716634722163305,0.0749622931821138]},"mins":[["Kuarsa",2.65,6.05],["Ortoklas",2.54,5.55],["Mikroklin",2.54,5.55],["Muskovit/ilit–smektit",2.79,4.32],["Kaolinit",2.55,3.81],["Klorit",2.79,4.32],["Dolomit",2.87,7.34],["Siderit",3.96,6.96],["Hematit",5.24,6.58]],"bw":[[1402.85,1.524,0.003437,-1.197e-05],[4.871,-0.0111,0.0001739,-1.628e-06],[-0.04783,0.0002747,-2.135e-06,1.237e-08],[0.0001487,-6.503e-07,-1.455e-08,1.327e-10],[-2.197e-07,7.987e-10,5.23e-11,-4.614e-13]]}</script>
+<script>
+{
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const C0=D.const,PS=[5,10,20,30,40];
+const H=D.heap.map((r,i)=>({i,id:r[0],g:r[1],k:r[2],phi:r[3],vw:r[4],vd:r[5],rg:r[6],c:r[7],vm:r[8],z:r[9],u:r[10],perm:r[11]}));
+const HAN=D.han.map(r=>({n:r[0],c:r[1],vp:r.slice(2,7),phi:r.slice(7,12)}));
+const MODELS=[{k:'wq',n:'Wyllie kuarsa'},{k:'wm',n:'Wyllie campuran'},{k:'gd',n:'Gardner'},{k:'han',n:'Han'},{k:'ep',n:'Eberhart-Phillips'},{k:'fit',n:'Fit Heap'}];
+const MINC=['#e9d8a6','#ee9b00','#ca6702','#6a994e','#94d2bd','#386641','#8d99ae','#5f0f40','#9b2226'];
+const GN={t:'Sumur tegak lurus',s:'Sumur sejajar',k:'Kuari'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d)=>(x<0?'−':'')+Math.abs(x).toFixed(d).replace('.',',');
+const sgn=(x,d)=>(x>0?'+':'')+fmt(x,d);
+const sci=x=>{const e=Math.floor(Math.log10(x)),m=x/10**e;return fmt(m,2)+' × 10<sup>'+(e<0?'−':'')+Math.abs(e)+'</sup>'};
+const st={P:40,C:0.04,vf:C0.vf,g:'all',showHan:false,showDry:false,pick:'han',vis:{wq:1,wm:1,gd:1,han:1,ep:1},sel:0,kc:1,dry:false,labP:1,insitu:false,rho:2.4,peM:'ep',peR:'fokus',wz:null};
+const sl2P=v=>0.5*Math.pow(80,v/1000),P2sl=p=>1000*Math.log(p/0.5)/Math.log(80);
+const fmtP=p=>(p<10?fmt(p,1):fmt(p,0))+' MPa';
+const texn=(x,d)=>(x<0?'-':'')+Math.abs(x).toFixed(d).replace('.','{,}');
+let MJ=false,mt=0;const mq=new Set();
+function tset(el,tex,fb,disp){el.dataset.tex=tex;if(MJ){el.textContent=(disp?'\\[':'\\(')+tex+(disp?'\\]':'\\)');mq.add(el);clearTimeout(mt);mt=setTimeout(()=>{const a=[...mq].filter(e=>e.isConnected);mq.clear();if(MathJax.typesetClear)MathJax.typesetClear(a);MathJax.typesetPromise(a).catch(()=>{})},140)}else el.innerHTML=fb}
+
+function coefAt(P){
+  if(P>=5){let i=0;while(i<3&&P>PS[i+1])i++;
+    const a=D.coef[PS[i]],b=D.coef[PS[i+1]],t=(Math.log(P)-Math.log(PS[i]))/(Math.log(PS[i+1])-Math.log(PS[i]));
+    return a.map((v,j)=>v+(b[j]-v)*t)}
+  return D.trend.map(([a,b])=>a+b*Math.log(P));
+}
+const wy=(phi,vm,vf)=>1/(phi/vf+(1-phi)/vm);
+const gard=(phi,rg)=>Math.pow((rg*(1-phi)+phi*C0.rw)/C0.ga,1/C0.gb);
+/* Eberhart-Phillips dkk. (1989), pers. 5; Pe masuk dalam MPa, diubah ke kbar */
+const EPc={a0:5.77,a1:6.94,a2:1.73,a3:0.446,k:16.7};
+const epf=P=>{const p=P/100;return p-Math.exp(-EPc.k*p)};
+const ep=(phi,c,P)=>EPc.a0-EPc.a1*phi-EPc.a2*Math.sqrt(Math.max(0,c))+EPc.a3*epf(P);
+const mname=m=>m.k==='han'?'Han '+fmtP(st.P):m.k==='ep'?'Eberhart-Phillips '+fmtP(st.P):m.n;
+/* inversi tekanan setara: Pe yang membuat prediksi sama dengan Vp terukur */
+function invEP(r){const t=(r.vw-(EPc.a0-EPc.a1*r.phi-EPc.a2*Math.sqrt(r.c)))/EPc.a3;let lo=0,hi=0.6;const f=p=>p-Math.exp(-EPc.k*p);
+  if(t<=f(lo))return {p:0,flag:'lunak'};if(t>=f(hi))return {p:60,flag:'kaku'};for(let i=0;i<60;i++){const m=(lo+hi)/2;if(f(m)<t)lo=m;else hi=m}return {p:lo*100,flag:''}}
+function invHan(r){let lo=Math.log(0.1),hi=Math.log(40);const g=lp=>{const c=coefAt(Math.exp(lp));return c[0]-c[1]*r.phi-c[2]*r.c-r.vw};
+  if(g(lo)>=0)return {p:0.1,flag:'lunak'};if(g(hi)<=0)return {p:40,flag:'kaku'};for(let i=0;i<60;i++){const m=(lo+hi)/2;if(g(m)<0)lo=m;else hi=m}return {p:Math.exp(lo),flag:''}}
+const insituPe=z=>(st.rho-1)*9.81*z/1000;
+const insituV=r=>r.vw+EPc.a3*(epf(insituPe(r.z))-epf(1));
+function inv3(m){const [a,b,c]=m[0],[d,e,f]=m[1],[g,h,i]=m[2];const A=e*i-f*h,B=-(d*i-f*g),Cc=d*h-e*g,det=a*A+b*B+c*Cc;
+  return [[A/det,-(b*i-c*h)/det,(b*f-c*e)/det],[B/det,(a*i-c*g)/det,-(a*f-c*d)/det],[Cc/det,-(a*h-b*g)/det,(a*e-b*d)/det]]}
+function fitOLS(rows,cf,kc){
+  cf=cf||(r=>r.c);kc=kc||1;const n=rows.length,A=[[0,0,0],[0,0,0],[0,0,0]],b=[0,0,0];let my=0;
+  const X=rows.map(r=>[1,r.phi,cf(r)*kc]),y=rows.map(r=>r.vw);
+  X.forEach((x,i)=>{my+=y[i];for(let p=0;p<3;p++){b[p]+=x[p]*y[i];for(let q=0;q<3;q++)A[p][q]+=x[p]*x[q]}});my/=n;
+  const inv=inv3(A),be=inv.map(r=>r[0]*b[0]+r[1]*b[1]+r[2]*b[2]);let sse=0,sst=0;
+  X.forEach((x,i)=>{const e=y[i]-(be[0]+be[1]*x[1]+be[2]*x[2]);sse+=e*e;sst+=(y[i]-my)**2});
+  const df=n-3,s2=sse/df,se=[0,1,2].map(j=>Math.sqrt(s2*inv[j][j])),z=1.959964;
+  return {a0:be[0],a1:-be[1],a2:-be[2],se,tc:z+(z**3+z)/(4*df)+(5*z**5+16*z**3+3*z)/(96*df*df),r:Math.sqrt(1-sse/sst),n};
+}
+const rowsSel=()=>st.g==='all'?H:H.filter(r=>r.g===st.g);
+function preds(r,co,fit,P){P=P||st.P;return {wq:wy(r.phi,C0.vq,st.vf),wm:wy(r.phi,r.vm,st.vf),gd:gard(r.phi,r.rg),han:co[0]-co[1]*r.phi-co[2]*r.c*st.kc,ep:ep(r.phi,r.c*st.kc,P),fit:fit.a0-fit.a1*r.phi-fit.a2*r.c*st.kc}}
+function stats(rows,co,fit){const o={};MODELS.forEach(m=>o[m.k]={b:0,s:0});
+  rows.forEach(r=>{const p=preds(r,co,fit);MODELS.forEach(m=>{const e=p[m.k]-r.vw;o[m.k].b+=e/r.vw;o[m.k].s+=e*e})});
+  MODELS.forEach(m=>{o[m.k].b/=rows.length;o[m.k].s=Math.sqrt(o[m.k].s/rows.length)});return o}
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const curFit=()=>fitOLS(rowsSel(),null,st.kc);
+
+function axes(W,Hh,m,x0,x1,y0,y1,xl,yl,xt,yt,xf){
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>Hh-m.b-(v-y0)/(y1-y0)*(Hh-m.t-m.b);let s='';
+  xt.forEach((v,i)=>{if(W<520&&i%2)return;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${Hh-m.b+18}" text-anchor="middle">${xf?xf(v):fmt(v,v<1&&v>0?2:1)}</text>`});
+  yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v,1)}</text>`});
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${Hh-6}" text-anchor="middle" style="fill:var(--mut)">${xl}</text><text transform="translate(14 ${(m.t+Hh-m.b)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mut)">${yl}</text>`;
+  return {s,X,Y};
+}
+const marks={s1:[],s3:[],s7:[]};
+function showTip(svg,x,y,html){const f=svg.parentElement;let t=f.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.setAttribute('role','status');f.appendChild(t)}
+  t.innerHTML=html;t.style.display='block';const fw=f.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;let lx=x+16,ly=y-th-12;if(lx+tw>fw-4)lx=x-tw-16;if(lx<4)lx=4;if(ly<4)ly=y+18;t.style.left=lx+'px';t.style.top=ly+'px'}
+function hideTip(svg){const t=svg.parentElement.querySelector('.tip');if(t)t.style.display='none'}
+const ptr=(svg,e)=>{const b=svg.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+function mark(r,x,y,on,key){marks[key].push([x,y,r.i]);const sel=r.i===st.sel;
+  let o=r.g==='k'?`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="var(--ink)" opacity="${on?.85:.15}"/>`:`<circle cx="${x}" cy="${y}" r="4.2" fill="${r.g==='t'?'var(--ink)':'var(--pan)'}" stroke="var(--ink)" stroke-width="1.4" opacity="${on?.9:.15}"/>`;
+  if(sel)o+=`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--han)" stroke-width="2.5"/>`;return o}
+function draw1(){
+  const s=$('s1'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;marks.s1=[];
+  const m={l:52,r:W<520?84:118,t:12,b:44},co=coefAt(st.P),rows=rowsSel();
+  const g=axes(W,Hh,m,0,0.28,2.4,6.2,'Porositas terhubung φ','Vp (km/s)',[0,.05,.1,.15,.2,.25],[3,4,5,6]);
+  let o=g.s;const X=g.X,Y=g.Y;
+  if(st.showHan){const j=PS.indexOf(PS.reduce((a,b)=>Math.abs(Math.log(b/st.P))<Math.abs(Math.log(a/st.P))?b:a));
+    HAN.forEach(h=>{o+=`<path d="M${X(h.phi[j])-4},${Y(h.vp[j])}h8M${X(h.phi[j])},${Y(h.vp[j])-4}v8" stroke="var(--mut)" stroke-width="1.5"/>`})}
+  if(st.showDry)H.forEach(r=>{o+=`<circle cx="${X(r.phi)}" cy="${Y(r.vd)}" r="3" fill="none" stroke="var(--mut)" opacity=".6"/>`});
+  const vmM=med(rows.map(r=>r.vm)),rgM=med(rows.map(r=>r.rg)),cur=[],cl=v=>Y(Math.max(2.4,Math.min(6.2,v)));
+  [{k:'wq',fn:p=>wy(p,C0.vq,st.vf),n:'Wyllie kuarsa',d:'6 4'},{k:'wm',fn:p=>wy(p,vmM,st.vf),n:'Wyllie campuran'},{k:'gd',fn:p=>gard(p,rgM),n:'Gardner'},{k:'han',fn:p=>co[0]-co[1]*p-co[2]*st.C*st.kc,n:'Han '+fmtP(st.P),w:3.5},{k:'ep',fn:p=>ep(p,st.C*st.kc,st.P),n:'E-P '+fmtP(st.P),w:3,d:'9 5'}].forEach(c=>{
+    if(!st.vis[c.k])return;let d='';for(let i=0;i<=56;i++){const p=0.005+i*0.0045;d+=(i?'L':'M')+X(p).toFixed(1)+','+cl(c.fn(p)).toFixed(1)}
+    o+=`<path d="${d}" fill="none" stroke="var(--${c.k})" stroke-width="${c.w||2.2}" ${c.d?`stroke-dasharray="${c.d}"`:''} stroke-linecap="round"/>`;cur.push({n:c.n,k:c.k,y:cl(c.fn(0.257))})});
+  H.forEach(r=>{o+=mark(r,X(r.phi),Y(r.vw),st.g==='all'||r.g===st.g,'s1')});
+  cur.sort((a,b)=>a.y-b.y);for(let i=1;i<cur.length;i++)if(cur[i].y-cur[i-1].y<17)cur[i].y=cur[i-1].y+17;
+  cur.forEach(c=>{o+=`<text x="${W-m.r+6}" y="${c.y+4}" style="fill:var(--${c.k});font-weight:600">${W<520?c.n.replace('Wyllie ','W. '):c.n}</text>`});
+  s.innerHTML=o;
+}
+function draw2(){
+  const s=$('s2'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const m={l:52,r:14,t:12,b:44},co=coefAt(st.P),rows=rowsSel(),fit=curFit(),mm=MODELS.find(x=>x.k===st.pick);
+  const g=axes(W,Hh,m,2.6,6.2,2.6,6.2,'Vp basah terukur (km/s)','Vp prediksi (km/s)',[3,4,5,6],[3,4,5,6]);
+  let o=g.s+`<line x1="${g.X(2.6)}" y1="${g.Y(2.6)}" x2="${g.X(6.2)}" y2="${g.Y(6.2)}" stroke="var(--ink)" stroke-dasharray="5 4" opacity=".6"/>`;
+  rows.forEach(r=>{const v=preds(r,co,fit)[st.pick];o+=`<circle cx="${g.X(r.vw)}" cy="${g.Y(Math.max(2.6,Math.min(6.2,v)))}" r="${r.i===st.sel?6:3.6}" fill="var(--${st.pick})" opacity="${r.i===st.sel?1:.75}" ${r.i===st.sel?'stroke="var(--ink)" stroke-width="2"':''}/>`});
+  o+=`<text x="${W-m.r-6}" y="${g.Y(6.0)}" text-anchor="end" style="fill:var(--mut)">garis 1:1</text><text x="${m.l+10}" y="${m.t+16}" style="fill:var(--${st.pick});font-weight:600">${mname(mm)}</text>`;
+  s.innerHTML=o;
+}
+function panel(){
+  const co=coefAt(st.P),rows=rowsSel(),fit=curFit(),S=stats(rows,co,fit);
+  [['oP','oPs'],['oP2','oPs2']].forEach(([a,b])=>{$(a).textContent=fmtP(st.P);const ex=st.P<5;$(b).textContent=ex?'ekstrapolasi':'data Han';$(b).className='chip'+(ex?' ex':'')});
+  $('cP').value=$('cP2').value=P2sl(st.P);
+  const sc=v=>(v+15)/40*100;
+  $('mods').innerHTML=MODELS.map(m=>{const b=S[m.k].b*100,l=Math.min(sc(0),sc(b)),w=Math.abs(sc(b)-sc(0));
+    return `<div class="mod"><span><span class="dot" style="background:var(--${m.k})"></span><b>${mname(m)}</b></span><span class="n">${sgn(b,1)}%</span><span class="n">${fmt(S[m.k].s,3)}</span><span class="trk"><i style="left:${Math.max(0,l)}%;width:${Math.min(w,100)}%;background:var(--${m.k})"></i><span class="z" style="left:${sc(0)}%"></span></span></div>`}).join('');
+  const c40=coefAt(40),mean=c=>rows.reduce((s,r)=>s+(c[0]-c[1]*r.phi-c[2]*r.c*st.kc-r.vw),0)/rows.length,e40=mean(c40),eP=mean(co),pr=e40-eP;
+  const pa=Math.max(0,Math.min(1,pr/e40))*100,ra=100-pa;
+  $('stk').innerHTML=`<div style="flex-basis:${pa}%;background:var(--han)">${pa>18?(pr>=e40?'tekanan ≥ 100%':'tekanan '+fmt(pa,0)+'%'):''}</div><div style="flex-basis:${ra}%;background:${eP<0?'var(--neg)':'var(--wq)'}">${ra>18?'sisa '+fmt(ra,0)+'%':''}</div>`;
+  $('stkT').textContent=`Galat rata-rata Han 40 MPa ${sgn(e40,3)} km/s. Menurunkan tekanan ke ${fmtP(st.P)} menghapus ${fmt(pr,3)} km/s; sisa ${sgn(eP,3)} km/s${eP<0?' (Han kini sedikit menaksir terlalu rendah)':''}.`;
+  $('cSub').textContent=`● sumur tegak lurus · ○ sumur sejajar · ■ kuari${st.showHan?' · + data Han':''}. Klik titik untuk memeriksa sampel. Kurva Han dihitung pada ${fmtP(st.P)} dengan C = ${fmt(st.C,3)}.`;
+  tset($('eqH'),`V_p=${texn(fit.a0,2)}-${texn(fit.a1,2)}\\,\\phi-${texn(fit.a2,2)}\\,C`,`<b>Vp = ${fmt(fit.a0,2)} − ${fmt(fit.a1,2)}φ − ${fmt(fit.a2,2)}C</b>`,true);
+  $('thHan').textContent='Han '+fmtP(st.P);
+  const hv=co,fv=[fit.a0,fit.a1,fit.a2];
+  $('tReg').innerHTML=['A₀ (konstanta)','A₁ (porositas)','A₂ (lempung)'].map((n,i)=>`<tr><td>${n}</td><td>${fmt(fv[i],2)}</td><td>${fmt(fv[i]-fit.tc*fit.se[i],2)} – ${fmt(fv[i]+fit.tc*fit.se[i],2)}</td><td>${fmt(hv[i],2)}</td><td>${fmt(fv[i]/hv[i],2)}×</td></tr>`).join('');
+  const lo=fit.a2-fit.tc*fit.se[2],hi=fit.a2+fit.tc*fit.se[2];
+  $('regT').textContent=`n = ${fit.n}, R = ${fmt(fit.r,3)}. `+(lo>hv[2]?'Koefisien lempung Buntsandstein lebih besar daripada Han, dan selang kepercayaan 95%-nya tidak memuat nilai Han. Dugaan bahwa lempung pengisi pori berpengaruh lebih lemah tidak didukung data.':hi<hv[2]?'Koefisien lempung Buntsandstein lebih kecil daripada Han pada selang 95%.':'Selang 95% koefisien lempung memuat nilai Han: tidak berbeda nyata.')+' Catatan: kandungan lempung Heap hanya tersedia per kedalaman.';
+  $('oK').textContent=fmt(st.kc,2);
+  $('kT').innerHTML=st.kc===1?'Pada k<sub>C</sub> = 1, lempung Heap (% berat XRD yang dikonversi ke fraksi volume) dipakai apa adanya. Geser untuk melihat seberapa besar perbedaan definisi lempung yang diperlukan agar kedua koefisien setara.':`Bila lempung setara-Han ${fmt(st.kc,2)} kali lempung Heap (<i>point counting</i> Han ikut menghitung hematit dan butir halus), A<sub>2</sub> Heap menjadi ${fmt(fit.a2,2)}, atau ${fmt(fit.a2/hv[2],2)} kali Han.`;
+  $('oC').textContent=fmt(st.C,3);$('oVf').textContent=fmt(st.vf,3)+' km/s';
+}
+function inspector(el){
+  const r=H[st.sel],co=coefAt(st.P),fit=curFit(),p=preds(r,co,fit),w=D.wt[r.k],sw=w.reduce((a,b)=>a+b,0);
+  el.innerHTML=`<h3>Sampel ${esc(r.id)}</h3><p class="cap">${GN[r.g]}${r.g==='k'?' · batuan '+esc(r.k):' · '+r.z+' m · unit '+esc(r.u)}</p>
+  <dl><dt>Porositas φ</dt><dd>${fmt(r.phi,3)}</dd><dt>Permeabilitas</dt><dd>${sci(r.perm)} m²</dd><dt>Vp kering / basah</dt><dd>${fmt(r.vd,2)} / ${fmt(r.vw,2)} km/s (${sgn((r.vw/r.vd-1)*100,0)}% saat jenuh)</dd><dt>ρ butir, V<sub>m</sub></dt><dd>${fmt(r.rg,3)} g/cm³, ${fmt(r.vm,2)} km/s</dd><dt>Lempung C</dt><dd>${fmt(r.c,3)} (fraksi volume batuan)</dd></dl>
+  <div class="lbl">Komposisi mineral ${esc(r.k)} (% berat, XRD)</div><div class="minbar">${w.map((v,i)=>v>0?`<span style="width:${v/sw*100}%;background:${MINC[i]}" title="${esc(D.mins[i][0])} ${fmt(v,1)}%"></span>`:'').join('')}</div>
+  <div class="leg">${w.map((v,i)=>v>0?`<span><span class="dot" style="background:${MINC[i]}"></span>${esc(D.mins[i][0])} ${fmt(v,1)}</span>`:'').join('')}</div>
+  <div class="scroll" style="margin-top:8px"><table><thead><tr><th>Model</th><th>Vp prediksi</th><th>Galat</th></tr></thead><tbody>${MODELS.map(m=>`<tr><td><span class="dot" style="background:var(--${m.k})"></span>${mname(m)}</td><td>${fmt(p[m.k],2)}</td><td>${sgn((p[m.k]/r.vw-1)*100,1)}%</td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:10px"><button type="button" data-go="lab">Ukur di lab ultrasonik</button>${r.g!=='k'?'<button type="button" data-go="sumur">Lihat di log sumur</button>':''}</div>`;
+}
+const UC={Voltzia:'#c9a227',Intermédiaires:'#b56576',Karlstal:'#e07a5f',Rehberg:'#81b29a',Trifels:'#3d5a80',Annweiler:'#6d597a','Anté-Annweiler':'#355070'};
+let w3=null;
+function draw3(){
+  const s=$('s3'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;marks.s3=[];
+  const z0=985,z1=1435,t=66,b=46,Y=z=>t+(z-z0)/(z1-z0)*(Hh-t-b),co=coefAt(st.P),L=64,avail=W-L-8;
+  const tr=[{w:.15,n:'Unit',u:'stratigrafi'},{w:.17,n:'Porositas φ',u:'fraksi volume',a:0,b:.25,tk:[0,.1,.2]},{w:.31,n:'Vp (km/s)',u:'jenuh air',a:2.5,b:6,tk:[3,4,5,6]},{w:.17,n:'Galat model',u:'% terhadap terukur',a:-20,b:30,tk:[-20,0,20],err:1},{w:.20,n:'Permeabilitas',u:'log₁₀ k (m²)',a:-19,b:-12,tk:[-18,-16,-14,-12],log:1}];
+  let x=L;tr.forEach(q=>{q.x0=x+4;q.ww=q.w*avail-8;x+=q.w*avail});
+  const W1=H.filter(r=>r.g!=='k'),depths=[...new Set(W1.map(r=>r.z))].sort((a,b)=>a-b),pxm=(Hh-t-b)/(z1-z0),hb=Math.max(6,4.6*pxm);
+  w3={t,b,z0,z1,Hh,depths,Y};
+  const px=(q,v)=>q.x0+(Math.max(q.a,Math.min(q.b,v))-q.a)/(q.b-q.a)*q.ww,jit=r=>((r.i*37)%9-4)*Math.min(1.1,hb/5.5);
+  const at=z=>W1.filter(r=>r.z===z),mz=(z,f)=>med(at(z).map(f));
+  const fH=r=>co[0]-co[1]*r.phi-co[2]*r.c*st.kc,fE=r=>ep(r.phi,r.c*st.kc,st.P),fW=r=>wy(r.phi,r.vm,st.vf),fG=r=>gard(r.phi,r.rg);
+  let o='';
+  for(let z=1000;z<=1400;z+=50)o+=`<line x1="${L-4}" x2="${W-6}" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--line)" ${z%100?'stroke-dasharray="2 4"':''}/>`+(z%100?'':`<text x="${L-8}" y="${Y(z)+4}" text-anchor="end">${z}</text>`);
+  o+=`<text transform="translate(16 ${(t+Hh-b)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mut)">Kedalaman terukur (m)</text>`;
+  depths.forEach(z=>{const c=UC[at(z)[0].u]||'#888';o+=`<rect x="${tr[0].x0}" y="${Y(z)-hb}" width="${W-6-tr[0].x0}" height="${2*hb}" fill="${c}" opacity="${st.wz===z?.30:.12}"/>`});
+  tr.forEach(q=>{o+=`<rect x="${q.x0}" y="${t}" width="${q.ww}" height="${Hh-t-b}" fill="none" stroke="var(--line)"/><text x="${q.x0+q.ww/2}" y="${t-32}" text-anchor="middle" style="font-weight:700;font-size:14px">${q.n}</text><text x="${q.x0+q.ww/2}" y="${t-14}" text-anchor="middle" style="fill:var(--mut);font-size:12px">${q.u}</text>`;
+    if(q.tk)q.tk.forEach(v=>{const X=px(q,v),zl=q.err&&v===0;o+=`<line x1="${X}" x2="${X}" y1="${t}" y2="${Hh-b}" stroke="${zl?'var(--ink)':'var(--line)'}" ${zl?'stroke-width="1.4" opacity=".6"':'stroke-dasharray="2 3"'}/><text x="${X}" y="${Hh-b+16}" text-anchor="middle">${q.err?sgn(v,0):q.log?fmt(v,0):fmt(v,v<1?1:0)}</text>`})});
+  o+=`<text x="${px(tr[3],-18)}" y="${Hh-b+34}" style="fill:var(--mut);font-size:12px">← rendah</text><text x="${px(tr[3],28)}" y="${Hh-b+34}" text-anchor="end" style="fill:var(--mut);font-size:12px">tinggi →</text>`;
+  depths.forEach(z=>{const r=at(z)[0],q=tr[0],c=UC[r.u]||'#888';o+=`<rect x="${q.x0+6}" y="${Y(z)-hb+2}" width="8" height="${2*hb-4}" fill="${c}" rx="2"/><text x="${q.x0+20}" y="${Y(z)+4}" style="font-weight:600">${esc(r.u)}</text>`});
+  const line=(q,f,col,w,dash)=>{let d='';depths.forEach((z,i)=>{d+=(i?'L':'M')+px(q,mz(z,f)).toFixed(1)+','+Y(z).toFixed(1)});return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="7 5"':''} stroke-linejoin="round"/>`};
+  W1.forEach(r=>{o+=`<circle cx="${px(tr[2],r.vd)}" cy="${Y(r.z)+jit(r)}" r="3" fill="none" stroke="var(--mut)" opacity=".7"/>`});
+  o+=line(tr[2],fW,'var(--wm)',2.4)+line(tr[2],fG,'var(--gd)',2.4)+line(tr[2],fH,'var(--han)',3)+line(tr[2],fE,'var(--ep)',2.6,1);
+  if(st.insitu){o+=line(tr[2],insituV,'var(--ep)',2.2);W1.forEach(r=>{const y=Y(r.z)+jit(r);o+=`<path d="M${px(tr[2],insituV(r))-4},${y}l4,-4l4,4l-4,4z" fill="none" stroke="var(--ep)" stroke-width="1.3"/>`})}
+  W1.forEach(r=>{const y=Y(r.z)+jit(r);o+=mark(r,px(tr[1],r.phi),y,1,'s3');o+=mark(r,px(tr[2],r.vw),y,1,'s3');o+=mark(r,px(tr[4],Math.log10(r.perm)),y,1,'s3')});
+  o+=line(tr[1],r=>r.phi,'var(--ink)',2)+line(tr[2],r=>r.vw,'var(--ink)',3.4)+line(tr[4],r=>Math.log10(r.perm),'var(--ink)',2);
+  const z0x=px(tr[3],0);depths.forEach(z=>{const eh=mz(z,r=>(fH(r)/r.vw-1)*100),ee=mz(z,r=>(fE(r)/r.vw-1)*100),bh=Math.max(4,hb*0.62);
+    [[eh,'var(--han)',-bh-1],[ee,'var(--ep)',1]].forEach(([v,c,dy])=>{const xv=px(tr[3],v);o+=`<rect x="${Math.min(z0x,xv)}" y="${Y(z)+dy}" width="${Math.max(1.5,Math.abs(xv-z0x))}" height="${bh}" fill="${c}" rx="1.5"/>`})});
+  if(st.wz!=null)o+=`<line x1="${tr[0].x0}" x2="${W-6}" y1="${Y(st.wz)}" y2="${Y(st.wz)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>`;
+  s.innerHTML=o;
+  const fitAll=W1.map(r=>fH(r)/r.vw-1).reduce((a,b)=>a+b,0)/W1.length*100,epAll=W1.map(r=>fE(r)/r.vw-1).reduce((a,b)=>a+b,0)/W1.length*100;
+  $('wT').innerHTML=`Bias 118 sampel sumur pada ${fmtP(st.P)}: Han <b style="color:var(--han)">${sgn(fitAll,1)}%</b>, Eberhart-Phillips <b style="color:var(--ep)">${sgn(epAll,1)}%</b>. Unit Annweiler menonjol: porositas rendah, V<sub>p</sub> tinggi, permeabilitas terkecil.`;
+  const zA=1008,zB=1414,dv=W1.map(r=>insituV(r)/r.vw-1).reduce((a,b)=>a+b,0)/W1.length*100;
+  $('isT').innerHTML=st.insitu?`Tegangan efektif vertikal ${fmt(insituPe(zA),1)} MPa (1008 m) hingga ${fmt(insituPe(zB),1)} MPa (1414 m) dengan ρ beban ${fmt(st.rho,2)} g/cm³. V<sub>p</sub> <i>in situ</i> rata-rata <mark>${sgn(dv,1)}%</mark> lebih tinggi daripada V<sub>p</sub> laboratorium.`:'Aktifkan untuk memperkirakan V<sub>p</sub> pada tegangan reservoir.';
+}
+function tip3(z){const rr=H.filter(r=>r.g!=='k'&&r.z===z),co=coefAt(st.P),vm=med(rr.map(r=>r.vw)),p=f=>med(rr.map(f)),e=v=>sgn((v/vm-1)*100,1)+'%';
+  const vh=p(r=>co[0]-co[1]*r.phi-co[2]*r.c*st.kc),ve=p(r=>ep(r.phi,r.c*st.kc,st.P)),vw=p(r=>wy(r.phi,r.vm,st.vf)),vg=p(r=>gard(r.phi,r.rg));
+  return `<b>${z} m · ${esc(rr[0].u)}</b> (${rr.length} sampel)<br>φ ${fmt(p(r=>r.phi),3)} · log₁₀ k ${fmt(p(r=>Math.log10(r.perm)),1)}<br>V<sub>p</sub> terukur <b>${fmt(vm,2)}</b> km/s<br>Han ${fmt(vh,2)} (${e(vh)}) · E-P ${fmt(ve,2)} (${e(ve)})<br>Wyllie ${fmt(vw,2)} (${e(vw)}) · Gardner ${fmt(vg,2)} (${e(vg)})`}
+$('wLeg').innerHTML=[['var(--ink)','● ○ Vp jenuh terukur'],['var(--ink)','━ median terukur'],['var(--mut)','○ Vp kering'],['var(--han)','━ Han'],['var(--wm)','━ Wyllie campuran'],['var(--gd)','━ Gardner'],['var(--ep)','╍ Eberhart-Phillips'],['var(--ep)','◇ Vp in situ (skenario)']].map(([c,t])=>`<span style="color:${c}">${t}</span>`).join('');
+
+/* ---------- lab ultrasonik ---------- */
+const L=40,FQ=0.7;let lab={t0:null,pick:null,anim:0,seed:7,shown:0};
+function rnd(s){let x=s;return()=>(x=x*16807%2147483647)/2147483647}
+function signal(t,t0,amp,noise,r){let w=0;const tau=t-t0;if(tau>0){const e=Math.exp(-(((tau*FQ-1.1)/0.75)**2));w=amp*Math.sin(2*Math.PI*FQ*tau)*e;
+  const t2=tau-2*t0*0.12;if(t2>0)w+=0.25*amp*Math.sin(2*Math.PI*FQ*t2)*Math.exp(-(((t2*FQ-1.6)/1.1)**2))}
+  return w+noise*(r()*2-1)}
+const labV=()=>{const r=H[st.sel];return st.dry?r.vd:r.vw+EPc.a3*(epf(st.labP)-epf(1))};
+const crackOpen=()=>Math.exp(-EPc.k*st.labP/100)/Math.exp(-EPc.k*0.01);
+function drawPlug(prog){
+  const s=$('s4'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const pw=Math.min(W*0.62,90),ph=Math.min(Hh-90,pw*2),cx=W/2,y0=(Hh-ph)/2,r=rnd(11+st.sel);
+  let o=`<defs><clipPath id="pc"><rect x="${cx-pw/2}" y="${y0}" width="${pw}" height="${ph}"/></clipPath><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="var(--sand)" stop-opacity=".75"/><stop offset=".45" stop-color="var(--sand)"/><stop offset="1" stop-color="var(--sand)" stop-opacity=".6"/></linearGradient></defs>`;
+  o+=`<rect x="${cx-pw/2-10}" y="${y0-24}" width="${pw+20}" height="18" rx="3" fill="var(--wq)"/><rect x="${cx-pw/2-10}" y="${y0+ph+6}" width="${pw+20}" height="18" rx="3" fill="var(--wq)"/>`;
+  o+=`<rect x="${cx-pw/2}" y="${y0}" width="${pw}" height="${ph}" fill="url(#pg)"/><g clip-path="url(#pc)">`;
+  const phi=H[st.sel].phi;for(let i=0;i<220;i++){const gx=cx-pw/2+r()*pw,gy=y0+r()*ph,gr=1.5+r()*2.6;o+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="${gr.toFixed(1)}" fill="${r()<phi*2.2?(st.dry?'var(--pan)':'#5aa9e6'):'#00000022'}"/>`}
+  if(!st.dry){const op=crackOpen(),rc=rnd(77+st.sel);for(let i=0;i<16;i++){const x1=cx-pw/2+rc()*pw,y1=y0+rc()*ph,ln=(8+rc()*16)*(0.25+0.75*op),a=(rc()-0.5)*0.9;
+    o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x1+ln*Math.cos(a)).toFixed(1)}" y2="${(y1+ln*Math.sin(a)).toFixed(1)}" stroke="var(--ink)" stroke-width="1.4" opacity="${(0.15+0.85*op).toFixed(2)}"/>`}}
+  if(prog!=null&&prog<=1){const yy=y0+prog*ph;o+=`<rect x="${cx-pw/2}" y="${y0}" width="${pw}" height="${yy-y0}" fill="var(--han)" opacity=".18"/><rect x="${cx-pw/2}" y="${yy-3}" width="${pw}" height="6" fill="var(--han)"/>`}
+  o+=`</g><text x="${cx}" y="${y0-30}" text-anchor="middle">pemancar</text><text x="${cx}" y="${y0+ph+40}" text-anchor="middle">penerima</text><line x1="${cx-pw/2-10}" x2="${cx-pw/2-10}" y1="${y0}" y2="${y0+ph}" stroke="var(--mut)"/><text transform="translate(${cx-pw/2-16} ${y0+ph/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mut)">40 mm</text>`;
+  s.innerHTML=o;
+}
+function drawScope(upTo){
+  const s=$('s5'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const tmax=24,X=t=>36+t/tmax*(W-46),Y=v=>Hh/2-v*(Hh/2-26),r=rnd(lab.seed),amp=st.dry?0.45:0.9,noise=st.dry?0.06:0.035;
+  let o='';for(let t=0;t<=tmax;t+=2)o+=`<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="${Hh-24}" stroke="#1f3a30"/>${t%4===0?`<text x="${X(t)}" y="${Hh-6}" text-anchor="middle">${t}</text>`:''}`;
+  [-1,-.5,0,.5,1].forEach(v=>o+=`<line x1="36" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#1f3a30':'#2f5a48'}"/>`);
+  o+=`<text x="${W-12}" y="${Hh-6}" text-anchor="end">µs</text>`;
+  if(lab.t0!=null){let d='';const n=900;for(let i=0;i<=n;i++){const t=i/n*tmax;if(t>upTo)break;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(signal(t,lab.t0,amp,noise,r)).toFixed(1)}
+    o+=`<path d="${d}" fill="none" stroke="var(--ph)" stroke-width="1.6"/>`;
+    if(upTo>=tmax){const rr=H[st.sel],pm=modelArr(rr);pm.forEach(m=>{const t=L/m.v;if(t<tmax)o+=`<line x1="${X(t)}" x2="${X(t)}" y1="14" y2="${Hh-24}" stroke="var(--${m.k})" stroke-dasharray="4 3" stroke-width="1.6"/>`})}
+    if(lab.pick!=null)o+=`<line x1="${X(lab.pick)}" x2="${X(lab.pick)}" y1="10" y2="${Hh-24}" stroke="#fff" stroke-width="2"/><text x="${X(lab.pick)+5}" y="24" style="fill:#fff">pick ${fmt(lab.pick,2)} µs</text>`}
+  else o+=`<text x="${W/2}" y="${Hh/2-12}" text-anchor="middle">Tekan "Kirim pulsa"</text>`;
+  s.innerHTML=o;s.dataset.tmax=tmax;
+}
+function modelArr(r){const fit=curFit();if(st.dry)return [];const co=coefAt(st.labP),p=preds(r,co,fit,st.labP);return [{k:'wm',n:'Wyllie campuran',v:p.wm},{k:'gd',n:'Gardner',v:p.gd},{k:'han',n:'Han '+fmtP(st.labP),v:p.han},{k:'ep',n:'Eberhart-Phillips '+fmtP(st.labP),v:p.ep}]}
+function labRead(){
+  const r=H[st.sel],v=labV(),tm=L/v;
+  $('lTitle').textContent='Sampel '+r.id+(st.dry?' · kering':' · basah');
+  $('rM').textContent=fmt(v,2)+' km/s';$('rMl').textContent=st.dry?'Vp kering terukur Heap':st.labP===1?'Vp jenuh terukur Heap':'Vp jenuh pada '+fmtP(st.labP)+' (skenario)';$('lP').textContent=fmtP(st.labP);$('oLP').textContent=fmtP(st.labP);
+  if(lab.pick!=null){const vp=L/lab.pick;$('rT').textContent=fmt(lab.pick,2)+' µs';$('rV').textContent=fmt(vp,2)+' km/s';$('rE').textContent=sgn((vp/v-1)*100,1)+'%'}
+  else ['rT','rV','rE'].forEach(k=>$(k).textContent='–');
+  const pm=modelArr(r);
+  $('lTab').innerHTML=`<tr><td><b>${st.dry||st.labP===1?'Terukur (Heap)':'Acuan skenario'}</b></td><td>${fmt(v,2)}</td><td>${fmt(tm,2)}</td><td>0,00</td></tr>`+pm.map(m=>`<tr><td><span class="dot" style="background:var(--${m.k})"></span>${m.n}</td><td>${fmt(m.v,2)}</td><td>${fmt(L/m.v,2)}</td><td>${sgn(L/m.v-tm,2)}</td></tr>`).join('');
+  $('lNote').textContent=st.dry?'Kondisi kering: Wyllie, Gardner, dan Han dirumuskan untuk batuan jenuh, sehingga tidak dibandingkan. Amplitudo sinyal kering lebih kecil karena atenuasi oleh udara di pori.':`Pada plug 40 mm, selisih 1 µs setara dengan selisih Vp sekitar ${fmt(v*v/L,2)} km/s. Rekahan mikro yang digambar memudar mengikuti suku eksponensial Eberhart-Phillips (terbuka ${fmt(crackOpen()*100,0)}% dibanding 1 MPa); Vp pada tekanan lain adalah skenario berdasarkan kepekaan tekanan relasi tersebut.`;
+}
+function fire(){
+  const r=rnd(Date.now()%2147483647);lab.seed=1+Math.floor(r()*1e6);lab.t0=L/labV()+ (r()-0.5)*0.06;lab.pick=null;
+  const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1800;cancelAnimationFrame(lab.anim);$('scR').textContent='MEREKAM';
+  const step=now=>{const f=Math.min(1,(now-t0)/dur),tt=f*24;drawPlug(Math.min(1.05,tt/lab.t0));drawScope(tt);if(f<1)lab.anim=requestAnimationFrame(step);else{$('scR').textContent='TERSIMPAN';drawPlug(null);drawScope(99);labRead()}};
+  lab.anim=requestAnimationFrame(step);
+}
+function autoPick(){if(lab.t0==null)return;const r=rnd(lab.seed),amp=st.dry?0.45:0.9,noise=st.dry?0.06:0.035;const n=2400,thr=noise*2.2;
+  for(let i=0;i<n;i++){const t=i/n*24;if(Math.abs(signal(t,lab.t0,amp,noise,r))>thr){lab.pick=Math.max(0,t-0.18);break}}drawScope(99);labRead()}
+function scopePick(e){if(lab.t0==null)return;const s=$('s5'),b=s.getBoundingClientRect(),W=b.width,x=e.clientX-b.left;lab.pick=Math.max(0,Math.min(24,(x-36)/(W-46)*24));drawScope(99);labRead()}
+$('s5').addEventListener('pointerdown',e=>{scopePick(e);$('s5').setPointerCapture(e.pointerId)});
+$('s5').addEventListener('pointermove',e=>{if(e.buttons)scopePick(e)});
+$('lGo').addEventListener('click',fire);$('lAuto').addEventListener('click',autoPick);
+const setDry=d=>{st.dry=d;$('lDry').setAttribute('aria-pressed',d);$('lWet').setAttribute('aria-pressed',!d);lab.t0=null;lab.pick=null;$('scR').textContent='SIAP';drawPlug(null);drawScope(99);labRead()};
+$('lDry').addEventListener('click',()=>setDry(true));$('lWet').addEventListener('click',()=>setDry(false));
+$('lS').innerHTML=['t','s','k'].map(g=>`<optgroup label="${GN[g]}">${H.filter(r=>r.g===g).map(r=>`<option value="${r.i}">${esc(r.id)}${r.g!=='k'?' · '+r.z+' m':''}</option>`).join('')}</optgroup>`).join('');
+$('lS').addEventListener('change',e=>{select(+e.target.value);lab.t0=null;lab.pick=null;$('scR').textContent='SIAP'});
+
+/* ---------- tekanan setara ---------- */
+const PEI=H.map(r=>({ep:invEP(r),han:invHan(r)}));
+const pe={hov:null,g:null};
+function drawPe(){drawPeH();drawPeS();
+  const rows=rowsSel().map(r=>PEI[r.i]),med2=k=>med(rows.map(q=>q[k].p)),cnt=(k,f)=>rows.filter(q=>q[k].flag===f).length;
+  $('peTab').innerHTML=['t','s','k','all'].map(g=>{const rr=(g==='all'?H:H.filter(r=>r.g===g)).map(r=>PEI[r.i]);
+    return `<tr><td>${g==='all'?'Semua':GN[g]}</td><td>${rr.length}</td><td>${fmt(med(rr.map(q=>q.ep.p)),2)}</td><td>${fmt(med(rr.map(q=>q.han.p)),2)}</td><td>${rr.filter(q=>q.ep.flag==='lunak').length}</td></tr>`}).join('');
+  $('peT').innerHTML=`Kelompok terpilih (${rows.length} sampel): median <mark style="color:var(--ep)">${fmt(med2('ep'),2)} MPa</mark> menurut Eberhart-Phillips dan <mark style="color:var(--han)">${fmt(med2('han'),2)} MPa</mark> menurut Han. ${cnt('ep','lunak')} sampel lebih lunak daripada prediksi Eberhart-Phillips pada 0 MPa.`;
+  document.querySelectorAll('#peM button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.peM)));
+  document.querySelectorAll('#peR button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.peR)))}
+function drawPeH(){
+  const s=$('s6'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const rows=rowsSel().map(r=>PEI[r.i]),N=rows.length,nb=16,l0=-1,l1=Math.log10(60);
+  const m={l:46,r:14,t:34,b:52},gx=W<560?48:66,x0=m.l+gx+16,X=p=>x0+(Math.log10(p)-l0)/(l1-l0)*(W-x0-m.r),edge=i=>10**(l0+i*(l1-l0)/nb);
+  const bin=p=>Math.min(nb-1,Math.max(0,Math.floor((Math.log10(Math.max(0.1,p))-l0)/(l1-l0)*nb)));
+  const ce=Array(nb).fill(0),ch=Array(nb).fill(0);let le=0,lh=0;
+  rows.forEach(q=>{if(q.ep.flag==='lunak')le++;else ce[bin(q.ep.p)]++;if(q.han.flag==='lunak')lh++;else ch[bin(q.han.p)]++});
+  const mx=Math.max(4,...ce,...ch),top=Math.ceil((mx+1)/5)*5,Y=c=>Hh-m.b-Math.min(c,top)/top*(Hh-m.t-m.b);
+  pe.g={x0,X,nb,edge,ce,ch,le,lh,N,m,gx,W};
+  let o='';const hv=pe.hov;
+  if(hv!=null){const xa=hv<0?m.l:X(edge(hv)),xb=hv<0?m.l+gx:X(edge(hv+1));o+=`<rect x="${xa}" y="${m.t-8}" width="${xb-xa}" height="${Hh-m.b-m.t+8}" fill="var(--line)" opacity=".8" rx="4"/>`}
+  for(let v=0;v<=top;v+=5)o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  [0.1,0.3,1,3,10,30].forEach(p=>{o+=`<text x="${X(p)}" y="${Hh-m.b+18}" text-anchor="middle">${fmt(p,p<1?1:0)}</text>`});
+  const bar=(xa,w,c,col,lab)=>{const y=Y(c);let r=`<rect x="${xa}" y="${y}" width="${Math.max(1,w)}" height="${Hh-m.b-y}" fill="${col}" opacity=".88" rx="2"/>`;
+    if(c>top)r+=`<path d="M${xa-1},${Y(top)+16}l${w+2},-8M${xa-1},${Y(top)+22}l${w+2},-8" stroke="var(--pan)" stroke-width="3"/>`;
+    if(lab&&c)r+=`<text x="${xa+w/2}" y="${y-6}" text-anchor="middle" style="font-weight:700;font-size:12px">${c}</text>`;return r};
+  const lw=(gx-10)/2;o+=bar(m.l+4,lw,le,'var(--ep)',1)+bar(m.l+6+lw,lw,lh,'var(--han)',1);
+  o+=`<text x="${m.l+gx/2}" y="${Hh-m.b+18}" text-anchor="middle" style="fill:var(--mut)">lunak</text><line x1="${x0-8}" x2="${x0-8}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--mut)" stroke-dasharray="2 3"/>`;
+  for(let i=0;i<nb;i++){const xa=X(edge(i)),w=X(edge(i+1))-xa,g=w*0.1,bw_=(w-2*g)/2;o+=bar(xa+g,bw_,ce[i],'var(--ep)',hv===i)+bar(xa+g+bw_,bw_,ch[i],'var(--han)',hv===i)}
+  o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Hh-m.b}" y2="${Hh-m.b}" stroke="var(--ink)" opacity=".6"/>`;
+  o+=`<line x1="${X(1)}" x2="${X(1)}" y1="${m.t-14}" y2="${Hh-m.b}" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4"/><text x="${X(1)+6}" y="${m.t-18}">≈ 1 MPa (Heap)</text>`;
+  o+=`<line x1="${X(40)}" x2="${X(40)}" y1="${m.t-14}" y2="${Hh-m.b}" stroke="var(--han)" stroke-width="1.8" stroke-dasharray="5 4"/><text x="${X(40)-6}" y="${m.t-18}" text-anchor="end" style="fill:var(--han)">40 MPa (Han)</text>`;
+  [['ep','var(--ep)'],['han','var(--han)']].forEach(([k,c])=>{const md=med(rows.map(q=>q[k].p)),xm=md<0.1?m.l+gx/2:X(md);o+=`<path d="M${xm},${Hh-m.b+2}l-6,9h12z" fill="${c}" stroke="var(--pan)" stroke-width="1"/>`});
+  o+=`<text x="${(x0+W-m.r)/2}" y="${Hh-8}" text-anchor="middle" style="fill:var(--mut)">Tekanan setara (MPa, skala log) · ▲ = median</text><text transform="translate(14 ${(m.t+Hh-m.b)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mut)">Jumlah sampel</text>`;
+  s.innerHTML=o}
+function peTip(h){const g=pe.g,pc=c=>fmt(c/g.N*100,0)+'%';
+  if(h<0)return `<b>Lebih lunak daripada prediksi pada tekanan nol</b><br><span style="color:var(--ep)">■</span> E-P: ${g.le} sampel (${pc(g.le)})<br><span style="color:var(--han)">■</span> Han (&lt; 0,1 MPa): ${g.lh} sampel (${pc(g.lh)})`;
+  const a=g.edge(h),b=g.edge(h+1),f=p=>fmt(p,p<1?2:p<10?1:0);
+  return `<b>${f(a)}–${f(b)} MPa</b><br><span style="color:var(--ep)">■</span> E-P: ${g.ce[h]} sampel (${pc(g.ce[h])})<br><span style="color:var(--han)">■</span> Han: ${g.ch[h]} sampel (${pc(g.ch[h])})`}
+function drawPeS(){
+  const s=$('s7'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;marks.s7=[];
+  const k=st.peM,full=st.peR==='full',pmax=full?60:5,lmin=-1,lmax=Math.log10(pmax),col=k==='ep'?'var(--ep)':'var(--han)';
+  const W1=H.filter(r=>r.g!=='k'),dep=[...new Set(W1.map(r=>r.z))].sort((a,b)=>a-b),nr=W<560;
+  const mm={l:nr?70:176,r:full?16:(nr?40:58),t:10,b:48},gx=nr?36:50,x0=mm.l+gx+12,xr=W-mm.r;
+  const X=p=>x0+(Math.log10(p)-lmin)/(lmax-lmin)*(xr-x0),rh=(Hh-mm.t-mm.b)/dep.length,Yd=i=>mm.t+i*rh;
+  let o='';
+  dep.forEach((z,i)=>{if(i%2===0)o+=`<rect x="0" y="${Yd(i)}" width="${W}" height="${rh}" fill="var(--line)" opacity=".35"/>`});
+  o+=`<rect x="${mm.l}" y="${mm.t}" width="${gx}" height="${Hh-mm.t-mm.b}" fill="var(--line)" opacity=".5" rx="4"/><text x="${mm.l+gx/2}" y="${Hh-mm.b+18}" text-anchor="middle" style="fill:var(--mut)">lunak</text>`;
+  if(!full)o+=`<rect x="${xr+8}" y="${mm.t}" width="${mm.r-12}" height="${Hh-mm.t-mm.b}" fill="var(--line)" opacity=".5" rx="4"/><text x="${xr+8+(mm.r-12)/2}" y="${Hh-mm.b+18}" text-anchor="middle" style="fill:var(--mut)">&gt; 5</text>`;
+  (full?[0.1,0.3,1,3,10,30]:[0.1,0.2,0.5,1,2,5]).forEach(p=>{o+=`<line x1="${X(p)}" x2="${X(p)}" y1="${mm.t}" y2="${Hh-mm.b}" stroke="var(--line)"/><text x="${X(p)}" y="${Hh-mm.b+18}" text-anchor="middle">${fmt(p,p<1?1:0)}</text>`});
+  o+=`<line x1="${X(1)}" x2="${X(1)}" y1="${mm.t}" y2="${Hh-mm.b}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  dep.forEach((z,i)=>{const rr=W1.filter(q=>q.z===z),yc=Yd(i)+rh/2;
+    o+=`<text x="${mm.l-8}" y="${yc+4}" text-anchor="end">${z} m${nr?'':' · '+esc(rr[0].u)}</text>`;
+    const md=med(rr.map(r=>{const q=PEI[r.i][k];return q.flag==='lunak'?0:q.p})),xm=md<0.1?mm.l+gx/2:md>pmax?xr+8+(mm.r-12)/2:X(md);
+    o+=`<line x1="${xm}" x2="${xm}" y1="${Yd(i)+rh*0.1}" y2="${Yd(i)+rh*0.9}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
+    rr.forEach(r=>{const q=PEI[r.i][k],tg=r.g==='t',y=yc+(tg?-rh*0.22:rh*0.22)+(((r.i*7)%3)-1)*2;let x;
+      if(q.flag==='lunak')x=mm.l+7+((r.i*13)%Math.max(1,gx-14));else if(q.p>pmax)x=xr+12+((r.i*11)%Math.max(1,mm.r-20));else x=X(Math.max(0.1,q.p));
+      marks.s7.push([x,y,r.i]);const sel=r.i===st.sel;
+      o+=`<circle cx="${x}" cy="${y}" r="${sel?6.5:4.6}" fill="${tg?col:'var(--pan)'}" stroke="${sel?'var(--ink)':col}" stroke-width="${sel?3:1.6}" opacity=".92"/>`})});
+  o+=`<text x="${(x0+xr)/2}" y="${Hh-10}" text-anchor="middle" style="fill:var(--mut)">Tekanan setara ${k==='ep'?(nr?'E-P':'Eberhart-Phillips'):'Han'} (MPa, ${nr?'log':'skala log'})</text>`;
+  s.innerHTML=o}
+function tip7(i){const r=H[i],q=PEI[i],f=v=>v.flag==='lunak'?'lunak (0)':fmt(v.p,2)+' MPa';
+  return `<b>Sampel ${esc(r.id)}</b><br>${r.z} m · ${esc(r.u)} · ${r.g==='t'?'tegak lurus':'sejajar'} perlapisan<br>E-P: ${f(q.ep)} · Han: ${q.han.flag==='lunak'?'&lt; 0,1 MPa':fmt(q.han.p,2)+' MPa'}<br>V<sub>p</sub> terukur ${fmt(r.vw,2)} km/s · φ ${fmt(r.phi,3)}`}
+
+/* ---------- air terjun galat Han ---------- */
+function drawWF(){
+  const s=$('s9'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const rows=rowsSel(),me=c=>rows.reduce((a,r)=>a+(c[0]-c[1]*r.phi-c[2]*r.c*st.kc-r.vw),0)/rows.length;
+  const Ps=[40,20,10,5,2,1],E=Ps.map(p=>me(coefAt(p))),eEP=rows.reduce((a,r)=>a+(ep(r.phi,r.c*st.kc,1)-r.vw),0)/rows.length;
+  const bars=[{n:'Han 40 MPa',a:0,b:E[0],k:'tot'}];
+  for(let i=1;i<Ps.length;i++)bars.push({n:Ps[i-1]+'→'+Ps[i]+(Ps[i]<5?' (e)':''),a:E[i-1],b:E[i],k:'step',ex:Ps[i]<5});
+  bars.push({n:'Han 1 MPa (e)',a:0,b:E[E.length-1],k:'tot'},{n:'E-P 1 MPa',a:0,b:eEP,k:'ep'});
+  const m={l:56,r:12,t:26,b:W<620?74:52},lo=Math.min(-0.2,...E,eEP)-0.03,hi=Math.max(...E)+0.08,Y=v=>m.t+(hi-v)/(hi-lo)*(Hh-m.t-m.b),bw=(W-m.l-m.r)/bars.length;
+  let o='';[-0.2,0,0.2,0.4].forEach(v=>{if(v<lo||v>hi)return;o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--line)':'var(--ink)'}" ${v?'':'stroke-width="1.5"'}/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${sgn(v,1)}</text>`});
+  bars.forEach((q,i)=>{const x=m.l+i*bw+bw*0.16,w=bw*0.68,y1=Y(Math.max(q.a,q.b)),y2=Y(Math.min(q.a,q.b)),col=q.k==='ep'?'var(--ep)':q.k==='tot'?'var(--han)':'var(--gd)';
+    o+=`<rect x="${x}" y="${y1}" width="${w}" height="${Math.max(1.5,y2-y1)}" fill="${col}" ${q.ex?'fill-opacity=".55" stroke="'+col+'" stroke-dasharray="4 3"':''} rx="2"/>`;
+    if(i<bars.length-1&&q.k!=='ep'&&bars[i+1].k==='step')o+=`<line x1="${x+w}" x2="${x+bw}" y1="${Y(q.b)}" y2="${Y(q.b)}" stroke="var(--mut)" stroke-dasharray="2 2"/>`;
+    const v=q.k==='step'?q.b-q.a:q.b;o+=`<text x="${x+w/2}" y="${(q.b>=q.a?y1:y2)+(q.b>=q.a?-6:16)}" text-anchor="middle" style="font-weight:600">${sgn(v,3)}</text>`;
+    o+=W<620?`<text transform="translate(${x+w/2} ${Hh-m.b+12}) rotate(35)" style="fill:var(--mut)">${q.n}</text>`:`<text x="${x+w/2}" y="${Hh-m.b+18}" text-anchor="middle" style="fill:var(--mut)">${q.n}</text>`});
+  o+=`<text transform="translate(14 ${(m.t+Hh-m.b)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mut)">Rata-rata galat (km/s)</text>`;
+  s.innerHTML=o;
+  const p5=(E[0]-E[3])/E[0]*100;$('wfT').innerHTML=`Dari galat ${sgn(E[0],3)} km/s, langkah 40→5 MPa menghapus ${fmt(p5,0)}%; sisanya hilang pada 2–1 MPa (batang bergaris = ekstrapolasi). Relasi Eberhart-Phillips pada 1 MPa, tanpa ekstrapolasi, menyisakan ${sgn(eEP,3)} km/s.`;
+}
+
+/* ---------- mekanisme pori ---------- */
+const pore={P:1,mode:'lining',t0:0,raf:0,geo:null,key:''};
+function poreGeo(W,Hh,r0){
+  const key=W+'x'+Hh+':'+r0.i;if(pore.key===key)return pore.geo;
+  const rnd2=rnd(1000+r0.i),R=Math.max(14,Math.min(W,Hh)/14),gr=[];let area=0;const target=W*Hh*(1-Math.min(0.42,0.12+r0.phi*1.4));
+  for(let k=0;k<6000&&area<target;k++){const r=R*(0.7+rnd2()*0.55),x=r*0.6+rnd2()*(W-r*1.2),y=r*0.6+rnd2()*(Hh-r*1.2);
+    if(gr.every(g=>Math.hypot(g.x-x,g.y-y)>=(g.r+r)*0.9)){gr.push({x,y,r});area+=Math.PI*r*r}}
+  const ct=[];for(let i=0;i<gr.length;i++)for(let j=i+1;j<gr.length;j++){const a=gr[i],b=gr[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<(a.r+b.r)*1.04){const f=a.r/(a.r+b.r);ct.push({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,ang:Math.atan2(b.y-a.y,b.x-a.x)+Math.PI/2})}}
+  const fl=[];const nf=Math.round(40+r0.c*1400);for(let k=0;k<nf*20&&fl.length<nf;k++){const x=rnd2()*W,y=rnd2()*Hh;if(gr.every(g=>Math.hypot(g.x-x,g.y-y)>g.r+2))fl.push({x,y,a:rnd2()*180})}
+  pore.geo={gr,ct,fl,R};pore.key=key;return pore.geo}
+function drawPore(now){
+  const s=$('s8'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const r0=H[st.sel],g=poreGeo(W,Hh,r0),op=Math.exp(-EPc.k*pore.P/100)/Math.exp(-EPc.k*0.01),vP=ep(r0.phi,r0.c,pore.P),v40=ep(r0.phi,r0.c,40);
+  let o=`<rect width="${W}" height="${Hh}" fill="#cfe6f5"/>`;
+  g.gr.forEach(q=>{o+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.r.toFixed(1)}" fill="#e7cfa9" stroke="#b9925e" stroke-width="1.2"/>`});
+  if(pore.mode==='lining'){g.gr.forEach(q=>{o+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(q.r+1.5).toFixed(1)}" fill="none" stroke="#7c8f4e" stroke-width="${(2+r0.c*30).toFixed(1)}" opacity=".75"/>`});
+    g.ct.forEach(c=>{o+=`<ellipse cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" rx="${(g.R*0.35).toFixed(1)}" ry="${(g.R*0.16).toFixed(1)}" transform="rotate(${(c.ang*180/Math.PI).toFixed(0)} ${c.x.toFixed(1)} ${c.y.toFixed(1)})" fill="#6b7d3f" opacity=".85"/>`})}
+  else g.fl.forEach(f=>{o+=`<ellipse cx="${f.x.toFixed(1)}" cy="${f.y.toFixed(1)}" rx="${(g.R*0.22).toFixed(1)}" ry="${(g.R*0.07).toFixed(1)}" transform="rotate(${f.a.toFixed(0)} ${f.x.toFixed(1)} ${f.y.toFixed(1)})" fill="#6b7d3f" opacity=".85"/>`});
+  g.ct.forEach(c=>{const L=g.R*0.75*(0.15+0.85*op),dx=Math.cos(c.ang)*L/2,dy=Math.sin(c.ang)*L/2;o+=`<line x1="${(c.x-dx).toFixed(1)}" y1="${(c.y-dy).toFixed(1)}" x2="${(c.x+dx).toFixed(1)}" y2="${(c.y+dy).toFixed(1)}" stroke="#1d1714" stroke-width="${(0.6+2.6*op).toFixed(2)}" opacity="${(0.25+0.75*op).toFixed(2)}"/>`});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,T=3200,tt=still?0.62*T:((now||0)-pore.t0)%(T*1.15),x40=Math.min(W,tt/T*W),xP=Math.min(W,tt/T*W*vP/v40);
+  o+=`<rect x="${Math.max(0,xP-26)}" y="0" width="26" height="${Hh}" fill="var(--ep)" opacity=".28"/><line x1="${xP}" x2="${xP}" y1="0" y2="${Hh}" stroke="var(--ep)" stroke-width="3"/>`;
+  o+=`<line x1="${x40}" x2="${x40}" y1="0" y2="${Hh}" stroke="var(--han)" stroke-width="3" stroke-dasharray="8 6"/>`;
+  o+=`<text x="10" y="22" style="fill:#1d1714;stroke:#cfe6f5;font-weight:600">muka gelombang P: ${fmtP(pore.P)} (ungu) vs 40 MPa (oranye)</text>`;
+  s.innerHTML=o;
+  $('poP').textContent=fmtP(pore.P);$('poV').textContent=fmt(vP,2)+' km/s';$('poV40').textContent=fmt(v40,2)+' km/s';$('poC').textContent=fmt(op*100,0)+'%';
+  $('poD').textContent=sgn((40/vP-40/v40),2)+' µs';
+}
+function poreLoop(now){if(cur!=='pori'){pore.raf=0;return}drawPore(now);pore.raf=requestAnimationFrame(poreLoop)}
+$('cPo').addEventListener('input',e=>{let p=sl2P(+e.target.value);pore.P=p<10?Math.round(p*10)/10:Math.round(p);drawPore(performance.now())});
+$('poMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pore.mode=b.dataset.m;document.querySelectorAll('#poMode button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('poTxt').innerHTML=pore.mode==='lining'?'<span class="tag i">pendapat kelompok</span>Lempung melapisi butir dan ikut menempati kontak. Hipotesis kami: kontak yang dilapisi lempung lebih lunak (<i>contact softening</i>), terutama saat tegangan rendah, sehingga lempung tetap menurunkan Vp.':'<span class="tag f">dugaan Heap dkk. (2017)</span>Lempung mengisi ruang pori tanpa menyangga beban, sehingga diduga hanya sedikit memengaruhi kekakuan kerangka. Regresi kami tidak mendukung dugaan ini (A<sub>2</sub> Heap ≈ 1,8 kali Han).';drawPore(performance.now())});
+$('cPo').value=P2sl(1);
+
+/* ---------- Monte Carlo ---------- */
+const PROXY=[1,2,3,4,5];
+function bw(T,P){let v=0;for(let i=0;i<5;i++)for(let j=0;j<4;j++)v+=D.bw[i][j]*T**i*P**j;return v/1000}
+function rockProps(mins){const o={};for(const k in D.wt){const w=D.wt[k],sw=w.reduce((a,b)=>a+b,0);let sv=0;const v=w.map((x,i)=>{const q=x/sw/mins[i][1];sv+=q;return q});
+  const x=v.map(q=>q/sv);o[k]={rg:1/sv,vm:1/x.reduce((s,q,i)=>s+q/mins[i][2],0),xc:x[3]+x[4]+x[5]}}return o}
+function mc(){
+  const N=+$('mN').value,Tmax=+$('mT').value,sv=+$('mS').value/100,sr=0.05,kmax=+$('mK').value,t0=performance.now();
+  $('oT').textContent=`10–${Tmax} °C`;$('oSr').textContent='5%';$('oSv').textContent=sv*100+'%';$('oKc').textContent=`1,00–${fmt(kmax,2)}`;
+  const out=mcCore(N,Tmax,sv,kmax,12345);
+  const ms=Math.round(performance.now()-t0);$('mTime').textContent=`${N} realisasi dihitung dalam ${ms} ms di peramban ini.`;
+  const pct=(a,f)=>{const v=a.filter(f).length/a.length*100;return Number.isInteger(v)?String(v):fmt(v,1)},q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(p*(s.length-1))]};
+  $('mcRes').innerHTML=[`Han 40 MPa menaksir terlalu tinggi di <b>${pct(out.h40,v=>v>0)}%</b> realisasi (bias 90%: ${sgn(q(out.h40,.05),1)} sampai ${sgn(q(out.h40,.95),1)}%).`,
+    `Han yang dibawa ke 2 MPa (ekstrapolasi) berada dalam ±3% di <b>${pct(out.h2,v=>Math.abs(v)<3)}%</b> realisasi.`,
+    `Koefisien lempung Heap lebih besar daripada Han 40 MPa di <b>${pct(out.ratio,v=>v>1)}%</b> realisasi (rasio 90%: ${fmt(q(out.ratio,.05),2)}–${fmt(q(out.ratio,.95),2)}).`,
+    `Gardner menaksir terlalu rendah di <b>${pct(out.gd,v=>v<0)}%</b> realisasi; Wyllie campuran terlalu tinggi di <b>${pct(out.wm,v=>v>0)}%</b>.`,`Eberhart-Phillips dengan tekanan setara acak 0,5–3 MPa berada dalam ±3% di <b>${pct(out.ep,v=>Math.abs(v)<3)}%</b> realisasi (bias 90%: ${sgn(q(out.ep,.05),1)} sampai ${sgn(q(out.ep,.95),1)}%).`].map(t=>`<li>${t}</li>`).join('');
+  const H2=[['h40','Han 40 MPa','han','%'],['h5','Han 5 MPa','han','%'],['h2','Han 2 MPa (ekstrapolasi)','han','%'],['wm','Wyllie campuran','wm','%'],['gd','Gardner','gd','%'],['ep','Eberhart-Phillips 0,5–3 MPa','ep','%'],['ratio','A₂ Heap / A₂ Han 40 MPa','fit','×']];
+  $('mcH').innerHTML=H2.map(([k,n])=>`<div><b style="font-size:15px">${n}</b><div class="fig"><svg id="h-${k}"></svg></div></div>`).join('');
+  H2.forEach(([k,n,col,u])=>histo($('h-'+k),out[k],col,u));
+}
+function histo(s,a,col,u){
+  const W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
+  const ref0=u==='×'?1:0,mn=Math.min(ref0,...a),mx0=Math.max(ref0,...a),pd=(mx0-mn)*0.12||1,lo=mn-pd,hi=mx0+pd,nb=36,bins=new Array(nb).fill(0);
+  a.forEach(v=>bins[Math.min(nb-1,Math.floor((v-lo)/(hi-lo)*nb))]++);const mx=Math.max(...bins),X=v=>10+(v-lo)/(hi-lo)*(W-20),bw_=(W-20)/nb;
+  let o=bins.map((c,i)=>`<rect x="${10+i*bw_}" y="${Hh-24-c/mx*(Hh-40)}" width="${bw_-1}" height="${c/mx*(Hh-40)}" fill="var(--${col})"/>`).join('');
+  const ref=u==='×'?1:0;o+=`<line x1="${X(ref)}" x2="${X(ref)}" y1="8" y2="${Hh-22}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${X(ref)+4}" y="18">${u==='×'?'1× (sama)':'0%'}</text>`;
+  o+=`<text x="10" y="${Hh-6}">${u==='×'?fmt(lo,2)+'×':fmt(lo,1)+'%'}</text><text x="${W-10}" y="${Hh-6}" text-anchor="end">${u==='×'?fmt(hi,2)+'×':fmt(hi,1)+'%'}</text>`;
+  s.innerHTML=o;
+}
+$('mGo').addEventListener('click',mc);['mT','mS','mK'].forEach(id=>$(id).addEventListener('change',mc));
+
+/* ---------- tur ---------- */
+const go=h=>{if(location.hash!=='#'+h)location.hash=h};
+const TOUR=[
+ ['133 sampel, satu pertanyaan','Vp jenuh batupasir Buntsandstein (Heap dkk., 2017) terhadap porositas terhubung. Seberapa baik model Vp klasik menjelaskan titik-titik ini?',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:0,ep:0};setP(40)}],
+ ['Wyllie: rata-rata waktu tempuh','Dengan matriks kuarsa murni bias +6,8%. Memakai mineralogi XRD per kedalaman (<i>mixed-mineral matrix</i>) menurunkannya menjadi +4,6%.',()=>{go('model');st.vis={wq:1,wm:1,gd:0,han:0,ep:0};st.pick='wm'}],
+ ['Gardner: dari densitas','Relasi rata-rata batuan sedimen ini justru menaksir terlalu rendah (<i>underestimation</i>), −5,7%, paling jauh pada sampel kuari.',()=>{go('model');st.vis={wq:1,wm:1,gd:1,han:0,ep:0};st.pick='gd'}],
+ ['Han pada 40 MPa','Regresi porositas–lempung Han dibangun dari batupasir bertekanan tinggi. Terhadap Buntsandstein biasnya +11,7%.',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:1,ep:0};st.pick='han';setP(40)}],
+ ['Turunkan tekanannya','Heap mengukur pada tegangan uniaksial sekitar 1 MPa. Bila koefisien Han dibawa ke tekanan rendah, bias turun ke +3,3% pada 5 MPa dan hampir nol pada 2 MPa.',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:1,ep:0};animP(40,2)}],
+ ['Bukti kedua: Eberhart-Phillips','Relasi bertekanan Eberhart-Phillips dkk. (1989), yang dibangun dari batupasir Han dengan suku tekanan efektif, memberi bias hanya +0,8% pada 1 MPa, tanpa ekstrapolasi kami.',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:1,ep:1};st.pick='ep';animP(40,1)}],
+ ['Mengapa tekanan begitu penting?','Pada tegangan rendah, rekahan mikro dan kontak antarbutir belum menutup sehingga gelombang P melambat. Geser tekanan di ruang Mekanisme pori dan lihat muka gelombang 1 MPa tertinggal dari 40 MPa.',()=>{go('pori')}],
+ ['Tekanan setara hasil inversi','Balik persamaannya: tekanan berapa yang membuat prediksi sama dengan Vp terukur? Median 0,7 MPa (Eberhart-Phillips) dan 2,2 MPa (Han), sesuai dengan kondisi laboratorium Heap.',()=>{go('tekanan')}],
+ ['Lalu bagaimana dengan lempung?','Regresi bentuk Han langsung pada data Heap memberi koefisien lempung 3,86, sekitar 1,8 kali Han. Lempung pengisi pori tidak terbukti berpengaruh lebih lemah.',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:1,ep:1};setTimeout(()=>$('regCard').scrollIntoView({behavior:'smooth',block:'center'}),120)}],
+ ['Implikasi: Vp di reservoir','Pada tegangan efektif reservoir 14–19 MPa, relasi Eberhart-Phillips memperkirakan Vp in situ sekitar 10% lebih tinggi daripada Vp laboratorium. Ini perlu diingat saat data lab dipakai untuk interpretasi seismik.',()=>{st.insitu=true;$('cIS').checked=true;go('sumur')}]
+];
+let ti=-1,pa=0;
+function animP(a,b){cancelAnimationFrame(pa);const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:2600;
+  const f=now=>{const k=Math.min(1,(now-t0)/dur),e=1-(1-k)**3;st.P=Math.round(Math.exp(Math.log(a)+(Math.log(b)-Math.log(a))*e)*10)/10;all();if(k<1)pa=requestAnimationFrame(f)};pa=requestAnimationFrame(f)}
+function tour(i){ti=Math.max(0,Math.min(TOUR.length-1,i));$('tour').classList.add('on');
+  const [t,x,fn]=TOUR[ti];$('tT').textContent=`${ti+1}/${TOUR.length} · ${t}`;$('tX').innerHTML=x;$('tPip').innerHTML=TOUR.map((_,j)=>`<i class="${j<=ti?'on':''}"></i>`).join('');
+  $('tPrev').disabled=ti===0;$('tNext').textContent=ti===TOUR.length-1?'Selesai':'Lanjut';fn();all();$('tour').scrollIntoView({behavior:'smooth',block:'start'})}
+$('tourBtn').addEventListener('click',()=>tour(0));$('tPrev').addEventListener('click',()=>tour(ti-1));
+$('tNext').addEventListener('click',()=>ti===TOUR.length-1?endTour():tour(ti+1));$('tEnd').addEventListener('click',endTour);
+function endTour(){ti=-1;$('tour').classList.remove('on');st.vis={wq:1,wm:1,gd:1,han:1,ep:1};all()}
+document.addEventListener('keydown',e=>{if(ti<0||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')ti===TOUR.length-1?endTour():tour(ti+1);if(e.key==='ArrowLeft')tour(ti-1);if(e.key==='Escape')endTour()});
+
+/* ---------- umum ---------- */
+function all(){panel();draw1();draw2();drawWF();if(cur==='pori'){pore.geo=null;pore.key='';drawPore(performance.now())}inspector($('insp1'));if(cur==='sumur'){draw3();inspector($('insp2'))}if(cur==='lab'){drawPlug(null);drawScope(99);labRead()};if(cur==='tekanan'){drawPe();inspector($('insp3'))}if(cur==='pori')inspector($('insp4'))
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===st.P)));document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===st.pick)))}
+function select(i){st.sel=i;$('lS').value=i;all()}
+const setP=p=>{st.P=p;all()};
+const pre=[[40,'Kondisi Han (40 MPa)'],[5,'5 MPa'],[2,'2 MPa'],[1,'≈ Heap (1 MPa)']];
+$('presets').innerHTML=pre.map(([p,n])=>`<button type="button" data-p="${p}">${n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setP(+b.dataset.p)});
+const onP=e=>{let p=sl2P(+e.target.value);st.P=p<10?Math.round(p*10)/10:Math.round(p);all()};
+$('cP').addEventListener('input',onP);$('cP2').addEventListener('input',onP);
+$('pick').innerHTML=MODELS.map(m=>`<button type="button" data-k="${m.k}">${m.n}</button>`).join('');
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.pick=b.dataset.k;all()}});
+$('cC').addEventListener('input',e=>{st.C=+e.target.value;all()});
+$('cVf').addEventListener('input',e=>{st.vf=+e.target.value;all()});
+$('cK').addEventListener('input',e=>{st.kc=+e.target.value;all()});
+$('cG').addEventListener('change',e=>{st.g=e.target.value;all()});
+$('cH').addEventListener('change',e=>{st.showHan=e.target.checked;all()});
+$('cD').addEventListener('change',e=>{st.showDry=e.target.checked;draw1()});
+const near=(key,svg,e)=>{const b=svg.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=18*18;marks[key].forEach(([mx,my,i])=>{const d=(mx-x)**2+(my-y)**2;if(d<bd){bd=d;best=i}});return best};
+$('s1').addEventListener('click',e=>{const i=near('s1',$('s1'),e);if(i!=null)select(i)});
+$('s3').addEventListener('click',e=>{const i=near('s3',$('s3'),e);if(i!=null)select(i)});
+$('s7').addEventListener('click',e=>{const i=near('s7',$('s7'),e);if(i!=null)select(i)});
+$('s6').addEventListener('pointermove',e=>{const g=pe.g;if(!g)return;const [x,y]=ptr($('s6'),e);let h=null;
+  if(x>=g.m.l&&x<g.m.l+g.gx)h=-1;else if(x>=g.x0&&x<=g.W-g.m.r)h=Math.min(g.nb-1,Math.floor((x-g.x0)/(g.W-g.m.r-g.x0)*g.nb));
+  if(h!==pe.hov){pe.hov=h;drawPeH()}if(h==null)hideTip($('s6'));else showTip($('s6'),x,y,peTip(h))});
+$('s6').addEventListener('pointerdown',e=>$('s6').dispatchEvent(new PointerEvent('pointermove',e)));
+$('s6').addEventListener('pointerleave',()=>{pe.hov=null;drawPeH();hideTip($('s6'))});
+$('s7').addEventListener('pointermove',e=>{const [x,y]=ptr($('s7'),e),i=near('s7',$('s7'),e);if(i==null)hideTip($('s7'));else showTip($('s7'),x,y,tip7(i))});
+$('s7').addEventListener('pointerleave',()=>hideTip($('s7')));
+$('s3').addEventListener('pointermove',e=>{if(!w3)return;const [x,y]=ptr($('s3'),e),z=w3.z0+(y-w3.t)/(w3.Hh-w3.t-w3.b)*(w3.z1-w3.z0);let best=null,bd=14;w3.depths.forEach(d=>{if(Math.abs(d-z)<bd){bd=Math.abs(d-z);best=d}});
+  if(best!==st.wz){st.wz=best;draw3()}if(best==null)hideTip($('s3'));else showTip($('s3'),x,w3.Y(best),tip3(best))});
+$('s3').addEventListener('pointerleave',()=>{st.wz=null;draw3();hideTip($('s3'))});
+$('peM').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.peM=b.dataset.v;drawPe()}});
+$('peR').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.peR=b.dataset.v;drawPe()}});
+const GLOS=[
+['Anisotropi','anisotropy','Perbedaan sifat fisis batuan menurut arah pengukuran, misalnya V<sub>p</sub> sejajar dan tegak lurus perlapisan.'],
+['Bias','mean relative error','Rata-rata galat relatif (prediksi − terukur)/terukur; nilai positif berarti model menaksir terlalu tinggi.'],
+['Densitas butir','grain density','Densitas padatan mineral tanpa pori, ρ<sub>g</sub>; di sini dihitung dari komposisi mineral XRD.'],
+['Densitas ruah','bulk density','Densitas batuan beserta fluida porinya, ρ<sub>b</sub> = (1 − φ)ρ<sub>g</sub> + φρ<sub>f</sub>.'],
+['Difraksi sinar-X','X-ray diffraction (XRD)','Metode penentuan jenis dan proporsi mineral dari pola difraksi sinar-X; Heap dkk. (2017) melaporkannya dalam persen berat.'],
+['Efek tegangan','stress effect','Perubahan sifat batuan, terutama V<sub>p</sub>, akibat tegangan efektif yang menutup rekahan dan merapatkan kontak antarbutir.'],
+['Ekstrapolasi','extrapolation|extrapolated','Perkiraan nilai di luar rentang data asal; di sini koefisien Han di bawah 5 MPa.'],
+['Galat akar kuadrat rata-rata','root-mean-square error (RMSE)|root-mean-square error','Akar rata-rata kuadrat selisih prediksi dan pengukuran, dalam km/s; mengukur besar sebaran galat.'],
+['Grafik air terjun','waterfall chart','Grafik batang yang menguraikan nilai total menjadi sumbangan bertahap.'],
+['In situ','in situ','Kondisi di tempat asal batuan di bawah permukaan, termasuk tegangan dan suhunya.'],
+['Inversi','inversion','Membalik persamaan model untuk mencari parameter masukan (di sini tekanan) dari nilai terukur.'],
+['Jenuh air','water-saturated','Kondisi seluruh pori terisi air.'],
+['Kalibrasi lokal','local calibration','Penyesuaian koefisien relasi empiris dengan data dari formasi yang diteliti.'],
+['Kecepatan gelombang P','P-wave velocity','Laju rambat gelombang kompresional (gelombang P), V<sub>p</sub>, dalam km/s; gelombang badan tercepat di batuan.'],
+['Kecepatan matriks','matrix velocity','V<sub>p</sub> padatan mineral tanpa pori, V<sub>m</sub>; dipakai pada persamaan Wyllie.'],
+['Kedalaman terukur','measured depth','Panjang lintasan lubang sumur dari permukaan, bukan kedalaman vertikal.'],
+['Kerangka batuan','rock frame','Susunan butir dan semen yang menahan beban; kekakuannya mengendalikan V<sub>p</sub>.'],
+['Kondisi tegangan','stress condition','Besar dan geometri tegangan saat batuan diukur, misalnya uniaksial 1 MPa atau hidrostatik 40 MPa.'],
+['Kontak antarbutir','grain contacts','Bidang sentuh antarbutir tempat beban diteruskan; bagian paling lunak dari kerangka batuan.'],
+['Lempung pelapis pori','pore-lining clay','Lempung autigenik yang melapisi permukaan butir dan dinding pori.'],
+['Lempung pengisi pori','pore-filling clay','Lempung yang mengisi ruang pori tanpa menjadi bagian kerangka penahan beban.'],
+['Log sumur','well log','Rekaman sifat fisis batuan terhadap kedalaman sumur.'],
+['Metode bagi dua','bisection method','Metode numerik pencari akar dengan membagi dua selang secara berulang.'],
+['Mineral pengganti','proxy minerals','Mineral yang sifat elastiknya dipakai sebagai pengganti karena data mineral aslinya tidak tersedia.'],
+['Modulus geser','shear modulus','Ketahanan material terhadap deformasi geser; menentukan kecepatan gelombang S.'],
+['Muka gelombang','wavefront','Permukaan yang menghubungkan titik-titik dengan fase gelombang yang sama.'],
+['Pelapukan','weathering','Perusakan batuan dekat permukaan oleh proses fisik dan kimia yang melemahkan kerangka.'],
+['Pelepasan beban','stress relief','Pengenduran batuan setelah beban di atasnya hilang, yang dapat membuka rekahan.'],
+['Pelunakan kontak','contact softening','Penurunan kekakuan kontak antarbutir, misalnya karena lapisan lempung di kontak.'],
+['Penaksiran terlalu rendah','underestimation','Prediksi model lebih kecil daripada nilai terukur.'],
+['Penaksiran terlalu tinggi','overestimation','Prediksi model lebih besar daripada nilai terukur.'],
+['Penentuan waktu tiba pertama','first-arrival picking','Penentuan saat sinyal gelombang pertama kali tiba di penerima.'],
+['Penghitungan titik','point counting','Penentuan proporsi mineral dengan menghitung butir pada titik-titik grid sayatan tipis; hasilnya persen volume.'],
+['Permeabilitas','permeability','Kemampuan batuan mengalirkan fluida, k, dalam m².'],
+['Porositas terhubung','connected porosity','Fraksi volume pori yang saling terhubung dan dapat diisi fluida, φ.'],
+['Rata-rata waktu tempuh','time-average equation|time-average','Persamaan Wyllie: waktu tempuh gelombang dalam batuan sama dengan jumlah waktu tempuh dalam fluida dan matriks sesuai fraksinya.'],
+['Realisasi','realization','Satu kali perhitungan Monte Carlo dengan satu set nilai parameter acak.'],
+['Regresi linear berganda','multiple linear regression','Pencocokan hubungan linear antara satu variabel terikat dan beberapa variabel bebas, misalnya V<sub>p</sub> terhadap φ dan C.'],
+['Rekahan mikro','microcracks','Retakan berukuran mikrometer di butir atau kontak antarbutir yang menutup ketika tekanan naik.'],
+['Sampel silinder','core plug','Potongan inti batuan berbentuk silinder untuk pengukuran laboratorium.'],
+['Selang kepercayaan','confidence interval','Rentang nilai yang memuat parameter sebenarnya dengan peluang tertentu, di sini 95%.'],
+['Sementasi','cementation','Pengendapan mineral semen di antara butir yang mengikat dan mengakukan kerangka.'],
+['Simulasi Monte Carlo','Monte Carlo simulation','Perhitungan berulang dengan masukan acak dari sebaran tertentu untuk menilai ketidakpastian hasil.'],
+['Sinyal sintetis','synthetic waveform','Sinyal yang dibuat dari model, bukan rekaman alat.'],
+['Substitusi fluida Gassmann','Gassmann fluid substitution','Perhitungan perubahan modulus elastik batuan ketika fluida pori diganti, berdasarkan persamaan Gassmann.'],
+['Tegangan efektif','effective stress','Tegangan total dikurangi tekanan pori; bagian tegangan yang benar-benar menekan kerangka batuan.'],
+['Tegangan efektif rendah','low effective stress','Kondisi tegangan efektif kecil, di sini sekitar 1 MPa, ketika rekahan mikro masih terbuka.'],
+['Tegangan uniaksial','uniaxial stress|uniaxial','Tegangan yang bekerja pada satu sumbu; kondisi pengukuran Heap dkk. (2017), sekitar 1 MPa.'],
+['Tegangan vertikal','overburden stress','Tegangan akibat berat batuan di atas suatu kedalaman.'],
+['Tekanan diferensial','differential pressure','Selisih tekanan pengurung dan tekanan pori; pada data Han setara dengan tekanan efektif.'],
+['Tekanan efektif','effective pressure','Tekanan yang ditanggung kerangka batuan, P<sub>e</sub>; pada relasi Eberhart-Phillips dinyatakan dalam kbar.'],
+['Tekanan hidrostatik','hydrostatic','Tekanan yang sama besar ke segala arah; kondisi pengukuran Han dkk. (1986).'],
+['Tekanan pengurung','confining pressure','Tekanan yang diberikan dari segala arah di sekeliling sampel saat pengukuran.'],
+['Tekanan pori hidrostatik','hydrostatic pore pressure','Tekanan fluida pori akibat kolom air dari permukaan hingga kedalaman tertentu.'],
+['Tekanan setara','equivalent pressure','Tekanan yang membuat prediksi model sama dengan V<sub>p</sub> terukur, diperoleh lewat inversi.'],
+['Transduser piezoelektrik','piezoelectric transducer','Sensor yang mengubah tegangan listrik menjadi getaran dan sebaliknya, untuk membangkitkan dan menerima gelombang.'],
+['Transmisi pulsa','pulse transmission','Metode laboratorium yang mengukur waktu tempuh pulsa ultrasonik melewati sampel.'],
+['Upper Rhine Graben','Upper Rhine Graben','Terban di perbatasan Prancis–Jerman tempat situs panas bumi Soultz-sous-Forêts berada.']
+].map(([id,en,def])=>({id,en:en.split('|')[0],al:en.split('|'),def})).sort((a,b)=>a.id.localeCompare(b.id,'id'));
+function glos(){const q=$('gQ').value.trim().toLowerCase(),rs=GLOS.filter(g=>!q||(g.id+' '+g.en+' '+g.def).toLowerCase().includes(q));
+  $('gT').innerHTML=rs.map(g=>`<tr><td>${g.id}</td><td>${g.en}</td><td>${g.def}</td></tr>`).join('');$('gN').textContent=`${rs.length} dari ${GLOS.length} istilah`}
+$('gQ').addEventListener('input',glos);glos();
+{const gm=new Map();GLOS.forEach(g=>g.al.forEach(a=>gm.set(a.toLowerCase(),g)));const strip=s=>s.replace(/<[^>]+>/g,'');
+  document.querySelectorAll('header i, main i').forEach(e=>{const g=gm.get(e.textContent.trim().toLowerCase());if(g){e.classList.add('gt');e.title=g.id+': '+strip(g.def)}})}
+$('cIS').addEventListener('change',e=>{st.insitu=e.target.checked;all()});
+$('cRho').addEventListener('input',e=>{st.rho=+e.target.value;$('oRho').textContent=fmt(st.rho,2)+' g/cm³';all()});
+$('cLP').addEventListener('input',e=>{let p=sl2P(+e.target.value);st.labP=p<10?Math.round(p*10)/10:Math.round(p);lab.t0=null;lab.pick=null;$('scR').textContent='SIAP';drawPlug(null);drawScope(99);labRead()});
+$('cLP').value=P2sl(1);$('oRho').textContent=fmt(st.rho,2)+' g/cm³';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+let cur='model',mcDone=false;
+function route(){const h=location.hash.slice(1);cur=['model','analisis','tekanan','pori','sumur','lab','mc','glosarium'].includes(h)?h:'model';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+cur));
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur?'page':'false'));
+  requestAnimationFrame(()=>{all();if(cur==='mc'&&!mcDone){mcDone=true;mc()}if(cur==='pori'&&!pore.raf){pore.t0=performance.now();pore.raf=requestAnimationFrame(poreLoop)}})}
+addEventListener('hashchange',route);
+$('cVf').value=st.vf;
+const ro=new ResizeObserver(()=>{draw1();draw2();if(cur==='sumur')draw3();if(cur==='lab'){drawPlug(null);drawScope(99)}if(cur==='tekanan')drawPe();drawWF()});
+['s1','s2','s3','s4','s5','s6','s7','s8','s9'].forEach(id=>ro.observe($(id)));
+st.sel=H.findIndex(r=>r.k==='347');$('lS').value=st.sel;route();
+function mcCore(N,Tmax,sv,kmax,seed){const r=rnd(seed),gauss=()=>{let u=0;while(!u)u=r();const v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const out={wm:[],gd:[],h40:[],h5:[],h2:[],ratio:[],ep:[]},c40=coefAt(40),c5=coefAt(5),c2=coefAt(2),r2=rnd(seed+7);
+  for(let n=0;n<N;n++){const T=10+r()*(Tmax-10),vf=bw(T,C0.P),kc=1+r()*(kmax-1),Pe=0.5+r2()*2.5;let be=0;
+    const mins=D.mins.map((m,i)=>PROXY.includes(i)?[m[0],m[1]*(1+0.05*gauss()),m[2]*(1+sv*gauss())]:m);
+    const rp=rockProps(mins),b={wm:0,gd:0,h40:0,h5:0,h2:0},rows=[];
+    H.forEach(h=>{const q=rp[h.k],c=q.xc*(1-h.phi)*kc;rows.push({phi:h.phi,c,vw:h.vw});
+      b.wm+=wy(h.phi,q.vm,vf)/h.vw-1;b.gd+=gard(h.phi,q.rg)/h.vw-1;b.h40+=(c40[0]-c40[1]*h.phi-c40[2]*c)/h.vw-1;b.h5+=(c5[0]-c5[1]*h.phi-c5[2]*c)/h.vw-1;b.h2+=(c2[0]-c2[1]*h.phi-c2[2]*c)/h.vw-1;be+=ep(h.phi,c,Pe)/h.vw-1});
+    for(const k in b)out[k].push(b[k]/H.length*100);out.ep.push(be/H.length*100);out.ratio.push(fitOLS(rows).a2/c40[2])}
+  return out}
+const biasAt=P=>{const c=coefAt(P);return H.reduce((s,r)=>s+(c[0]-c[1]*r.phi-c[2]*r.c)/r.vw-1,0)/H.length*100};
+const rmseOf=f=>Math.sqrt(H.reduce((s,r)=>s+(f(r)-r.vw)**2,0)/H.length);
+function bars(el,rows,lo,hi,dg){const X=v=>(v-lo)/(hi-lo)*100,z=X(0);
+  el.innerHTML=rows.map(([n,v,col,ex,lab])=>`<div class="r"><span>${n}</span><span class="t"><i class="${ex?'hatch':''}" style="left:${Math.min(z,X(v))}%;width:${Math.abs(X(v)-z)}%;background-color:${col}"></i>${lo<0?`<span class="z" style="left:${z}%"></span>`:''}</span><span class="n">${lab||fmt(v,dg)}</span></div>`).join('')}
+function analysis(){
+  const b=[40,20,10,5,3,2,1].map(p=>[p+' MPa'+(p<5?' (e)':''),biasAt(p),'var(--han)',p<5,sgn(biasAt(p),1)+'%']);
+  const b2e=[40,20,10,5,2,1].map(p=>['E-P '+p+' MPa',H.reduce((s,r)=>s+ep(r.phi,r.c,p)/r.vw-1,0)/H.length*100,'var(--ep)',0]);
+  bars($('b1'),b.concat(b2e.map(x=>[x[0],x[1],x[2],0,sgn(x[1],1)+'%'])),-6,16,1);
+  const e1=b2e[5][1];$('a1d').textContent=sgn(e1,1)+'%';$('k5').textContent=sgn(e1,1)+'%';
+  const pe=H.map(r=>PEI[r.i]);$('a5a').textContent=fmt(med(pe.map(q=>q.ep.p)),2)+' MPa';$('a5b').textContent=fmt(med(pe.map(q=>q.han.p)),2)+' MPa';
+  $('a5c').textContent=pe.filter(q=>q.ep.flag==='lunak').length;
+  const f=fitOLS(H),c40=coefAt(40),c5=coefAt(5);
+  bars($('b2'),[['A₁ Heap',f.a1,'var(--fit)'],['A₁ Han 40',c40[1],'var(--han)'],['A₁ Han 5',c5[1],'var(--wq)'],['A₂ Heap',f.a2,'var(--fit)'],['A₂ Han 40',c40[2],'var(--han)'],['A₂ Han 5',c5[2],'var(--wq)']],0,10,2);
+  const c2=coefAt(2),R=[['Fit Heap (lokal)',rmseOf(r=>f.a0-f.a1*r.phi-f.a2*r.c),'var(--fit)'],['Han 2 MPa (e)',rmseOf(r=>c2[0]-c2[1]*r.phi-c2[2]*r.c),'var(--han)',1],['Han 5 MPa',rmseOf(r=>c5[0]-c5[1]*r.phi-c5[2]*r.c),'var(--han)'],['Wyllie campuran',rmseOf(r=>wy(r.phi,r.vm,C0.vf)),'var(--wm)'],['Gardner',rmseOf(r=>gard(r.phi,r.rg)),'var(--gd)'],['Wyllie kuarsa',rmseOf(r=>wy(r.phi,C0.vq,C0.vf)),'var(--wq)'],['Han 40 MPa',rmseOf(r=>c40[0]-c40[1]*r.phi-c40[2]*r.c),'var(--han)']].sort((a,b)=>a[1]-b[1]);
+  bars($('b3'),R.map(x=>[x[0],x[1],x[2],x[3],fmt(x[1],3)]),0,0.55,3);
+  $('a1a').textContent=sgn(biasAt(40),1)+'%';$('a1b').textContent=sgn(biasAt(5),1)+'%';$('a1c').textContent=sgn(biasAt(2),1)+'%';
+  const lo=f.a2-f.tc*f.se[2],hi=f.a2+f.tc*f.se[2];
+  tset($('a2eq'),`A_2=${texn(f.a2,2)}`,`A<sub>2</sub> = ${fmt(f.a2,2)}`);$('a2ci').textContent=fmt(lo,2)+'–'+fmt(hi,2);$('a2r').textContent=fmt(f.a2/c40[2],2);
+  $('a2a1').innerHTML=`A<sub>1</sub> = ${fmt(f.a1,2)} terhadap ${fmt(c40[1],2)}`;
+  let sx=0,sy=0,sxx=0,syy=0,sxy=0;H.forEach(r=>{sx+=r.phi;sy+=r.c;sxx+=r.phi**2;syy+=r.c**2;sxy+=r.phi*r.c});const n=H.length;
+  $('a2c').textContent=fmt((n*sxy-sx*sy)/Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy)),2);
+  tset($('a3eq'),`V_p=${texn(f.a0,2)}-${texn(f.a1,2)}\\,\\phi-${texn(f.a2,2)}\\,C`,`Vp = ${fmt(f.a0,2)} − ${fmt(f.a1,2)}φ − ${fmt(f.a2,2)}C`);
+  const rf=rmseOf(r=>f.a0-f.a1*r.phi-f.a2*r.c),r5=rmseOf(r=>c5[0]-c5[1]*r.phi-c5[2]*r.c);
+  $('a3r').textContent=fmt(rf,3)+' km/s';
+  const M=mcCore(2000,35,0.10,1.5,12345),ok=M.h40.filter((v,i)=>v>0&&Math.abs(M.h2[i])<3&&M.ratio[i]>1).length/M.h40.length*100;
+  $('a4').textContent=`Pada 2000 realisasi Monte Carlo, ketiga kesimpulan (Han 40 MPa terlalu tinggi, Han 2 MPa dalam ±3%, dan A₂ Heap > A₂ Han) bertahan bersamaan di ${fmt(ok,0)}% realisasi.`;
+  $('k1').innerHTML=`<span>${sgn(biasAt(40),1)}%</span> → <span>${sgn(biasAt(2),1)}%</span>`;$('k2').textContent=fmt(f.a2/c40[2],2)+'×';$('k3').textContent=fmt(rf,3)+' km/s';$('k3b').textContent=fmt(r5,3)+' km/s';$('k4').textContent=fmt(ok,0)+'%';
+}
+analysis();
+window.__mjReady=()=>{MJ=true;document.querySelectorAll('.m').forEach(e=>{const d=e.hasAttribute('data-d');e.textContent=(d?'\\[':'\\(')+e.dataset.tex+(d?'\\]':'\\)')});
+  MathJax.typesetPromise().then(()=>panel()).catch(()=>{})};
+if(window.MathJax&&MathJax.typesetPromise)window.__mjReady();
+window.__sim={st,coefAt,stats,fitOLS,H,setP,rockProps,bw,D,curFit,mcCore,biasAt,ep,invEP,invHan,PEI,insituV,insituPe};
+}
+
+}
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:false,ready(){MathJax.startup.defaultReady();if(window.__mjReady)window.__mjReady()}}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</body>
+</html>

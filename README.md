@@ -1,0 +1,20 @@
+# Lab Vp Buntsandstein
+
+Laboratorium fisika batuan virtual untuk menguji model kecepatan gelombang P (Vp) terhadap porositas pada 133 sampel batupasir Buntsandstein, Soultz-sous-Forêts (Prancis).
+
+Kelompok 3 · Fisika Batuan · Teknik Geofisika ITS · 2026
+
+## Isi
+- Uji model: Wyllie, Gardner, Han, dan Eberhart-Phillips
+- Analisis kelompok, tekanan setara, mekanisme pori
+- Sumur EPS-1, lab ultrasonik, uji ketidakpastian Monte Carlo
+- Glosarium dan daftar rujukan
+
+## Cara menjalankan
+Buka `index.html` di peramban modern. Tidak perlu instalasi atau proses build.
+Koneksi internet diperlukan untuk memuat MathJax 3.2.2 (jsDelivr) dan fon Overpass (Google Fonts).
+
+## Data
+Data sampel: Heap, M. J., dkk. (2017). *Geothermal Energy, 5*, 26.
+https://doi.org/10.1186/s40517-017-0085-9 (lisensi CC BY 4.0).
+Data tertanam di dalam `index.html`. Rujukan lengkap tercantum di bagian bawah halaman.
