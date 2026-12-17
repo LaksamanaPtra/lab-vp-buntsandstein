@@ -188,12 +188,76 @@ footer p{margin:0 0 6px;max-width:110ch}
 <div><b id="k4">–</b><span>realisasi Monte Carlo yang mempertahankan ketiga kesimpulan</span></div>
 </div>
 <small>133 sampel Heap dkk. (2017) · koefisien Han dkk. (1986) diregresi ulang dari Lampiran A · Kelompok 3 Fisika Batuan, Teknik Geofisika ITS</small>
-<nav aria-label="Ruang lab"><a href="#model">Uji model</a><a href="#analisis">Analisis kelompok</a><a href="#tekanan">Tekanan setara</a><a href="#pori">Mekanisme pori</a><a href="#sumur">Sumur EPS-1</a><a href="#lab">Lab ultrasonik</a><a href="#mc">Ketidakpastian</a><a href="#glosarium">Glosarium</a><button type="button" id="tourBtn">Mulai tur presentasi</button></nav>
+<nav aria-label="Ruang lab"><a href="#model">Uji model</a><a href="#studio">Lab 3D</a><a href="#analisis">Analisis kelompok</a><a href="#tekanan">Tekanan setara</a><a href="#pori">Mekanisme pori</a><a href="#sumur">Sumur EPS-1</a><a href="#lab">Lab ultrasonik</a><a href="#mc">Ketidakpastian</a><a href="#glosarium">Glosarium</a><button type="button" id="tourBtn">Mulai tur presentasi</button></nav>
 </div></header>
 
 <main>
 <div class="band" style="padding-bottom:0"><div class="wrap"><div class="tour" id="tour" aria-live="polite"> <div><div class="h3" id="tT"></div><p id="tX"></p><div class="pips" id="tPip"></div></div> <div class="row"><button type="button" id="tPrev">Kembali</button><button type="button" class="go" id="tNext">Lanjut</button><button type="button" id="tEnd">Tutup</button></div> </div> </div></div>
 <!-- ============ UJI MODEL ============ -->
+<style>
+#v-studio{background:#07141e;color:#e1edf5;--ice:#66ebd7;--sun:#ffbf76;font:15px/1.5 Overpass,system-ui;padding-top:22px}
+#v-studio *{box-sizing:border-box}
+#v-studio h2,#v-studio h3{color:white;margin:0;letter-spacing:-.03em}
+#v-studio h2{font-size:clamp(25px,3vw,38px)}
+#v-studio h3{font-size:21px}
+#v-studio small,#v-studio label,#v-studio p{color:#b3cad5;font-size:14px;line-height:1.48}
+#v-studio p{margin:8px 0}
+#v-studio b,#v-studio a{color:var(--ice)}
+#v-studio .sx{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#v-studio .sk{font:600 11px/1.6 monospace;letter-spacing:1.8px;color:var(--ice)}
+#v-studio .sg{display:grid;grid-template-columns:1fr 1fr 1.32fr;gap:14px;margin:16px 0}
+#v-studio article,#v-studio details{padding:17px;border:1px solid #284153;border-radius:17px;background:linear-gradient(155deg,#142c3c,#0a1b28);min-width:0}
+#v-studio canvas{display:block;width:100%;height:auto;border-radius:10px;margin:10px 0;background:#091924}
+#v-studio button,#v-studio select{background:#173546;color:white;border:1px solid #426171;border-radius:8px;font:600 14px Overpass,system-ui;padding:8px 11px;max-width:100%;cursor:pointer}
+#v-studio button:hover,#v-studio .launch,#v-studio button[aria-pressed=true]{background:var(--ice);color:#0a1b28}
+#v-studio input[type=range]{width:100%;accent-color:var(--ice);margin:6px 0 12px}
+#v-studio output{float:right;color:white;font:bold 14px monospace}
+#v-studio .num{font:600 24px monospace;color:#fff}
+#v-studio .gold,#v-studio #swarn{color:var(--sun)}
+#v-studio summary{cursor:pointer;color:var(--ice)}
+#v-studio .strip{background:#112938;border-radius:12px;padding:12px 18px;margin-top:12px}
+#v-studio label{display:block}
+#scylinder{touch-action:none;cursor:grab}
+nav a[href="#studio"]{color:#78f5da;border:1px solid #579d99}
+nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
+@media(max-width:970px){#v-studio .sg{grid-template-columns:1fr 1fr}#v-studio article:last-child{grid-column:1/-1}#v-studio canvas{max-width:480px;margin:10px auto}}
+@media(max-width:620px){#v-studio .sg{grid-template-columns:100%}#v-studio .strip>div{width:45%}}
+</style>
+<section class="view band" id="v-studio"><div class="wrap">
+<div class="sx"><div><div class="sk">BUNTSANDSTEIN &nbsp; / &nbsp; EKSPERIMEN TERPADU</div><h2>Dari pori ke waktu tiba</h2></div>
+<div><label for="ssample">Sampel Heap et al. (2017)</label><select id="ssample"></select></div></div>
+<div class="sx strip" id="smetrics"></div>
+<div class="sg">
+<article><div class="sk">01 &nbsp; / &nbsp; DIGITAL ROCK</div><h3>Inti batuan 3D</h3>
+<canvas id="scylinder" width="620" height="610" aria-label="Model inti silinder sintetis yang dapat diputar"></canvas>
+<div class="sx"><button id="sspin">Putar</button><button id="scut" aria-pressed="true">Irisan ¼</button><button id="sreset">Atur ulang</button></div>
+<label style="margin-top:12px">Sudut pandang <input id="sangle" type="range" min="-180" max="180" value="18"></label>
+<small>Seret inti untuk memutar. Bintik gelap menggambarkan pori. Bukaan rekahan diperkecil secara ilustratif saat tekanan naik.</small>
+<p class="gold">Geometri sintetis, tanpa citra micro-CT.</p></article>
+<article><div class="sk">02 &nbsp; / &nbsp; RUANG TRIAKSIAL</div><h3>Pembebanan hidrostatik</h3>
+<p>σ₁ = σ₂ = σ₃ = Pc</p>
+<label>Tekanan pengekang Pc <output id="sco"></output><input id="sconf" type="range" min="1" max="60" value="40"></label>
+<label>Tekanan pori Pp <output id="spo"></output><input id="spore" type="range" min="0" max="20" value="0"></label>
+<div class="sx"><b>Pd = Pc − Pp</b><span class="num" id="spd"></span></div>
+<div class="sx" style="margin-top:10px" id="spres"><button>1</button><button>2</button><button>5</button><button>20</button><button>40</button><small>MPa</small></div>
+<canvas id="sgraph" width="600" height="325" aria-label="Kurva Vp Han dan Eberhart-Phillips terhadap tekanan diferensial"></canvas>
+<small><b>━ Han</b>　<span class="gold">━ Eberhart-Phillips</span>　┄ Heap jenuh</small>
+<p id="swarn"></p><button id="scycle">Jalankan siklus 40 → 1 → 40</button></article>
+<article><div class="sk">03 &nbsp; / &nbsp; AKUSTIK 2D · FDTD</div><h3>Propagasi pulsa</h3>
+<div class="sx" style="margin-top:10px"><select id="svel" aria-label="Sumber Vp"><option>Prediksi Han</option><option>Eberhart-Phillips</option><option>Heap jenuh terukur</option></select><label><input type="checkbox" id="slens"> Zona lambat</label></div>
+<canvas id="sfield" width="800" height="390" aria-label="Medan tekanan akustik sesaat"></canvas>
+<div class="sx"><button class="launch" id="sfire">Kirim pulsa</button><button id="spause" disabled>Jeda</button><b id="stime"></b></div>
+<canvas id="strace" width="800" height="226" aria-label="Rekaman dua penerima berjarak 40 mm"></canvas>
+<div class="sx" id="sresult"></div><p id="snote"></p>
+</article></div>
+<div class="sx"><h3>Apakah tekanan menjelaskan selisih Vp?</h3><a href="#analisis">Lihat analisis kelompok →</a></div>
+<p id="sbias"></p><p>Heap melaporkan tegangan uniaksial sekitar 1 MPa. Tekanan diferensial 1 MPa di sini hanya skenario pembanding. Kecocokan rata-rata tidak menjamin kecocokan tiap sampel.</p>
+<details><summary>Metode, asumsi, dan batas interpretasi</summary>
+<p>Prediksi jenuh memakai φ dan proksi lempung asli sampel tanpa penskalaan. Koefisien Han et al. (1986) hasil regresi ulang diinterpolasi terhadap ln Pd pada 5–40 MPa dan diekstrapolasi di bawah 5 MPa. Relasi Eberhart-Phillips et al. (1989) memakai Pd dalam kbar. Pc dan Pp dibatasi agar Pd tetap 1–40 MPa. Siklus mengikuti kurva yang sama saat turun dan naik, tanpa histeresis. Gaya dan rekahan pada inti hanya skema, tidak masuk ke persamaan.</p>
+<p>Simulasi menyelesaikan ∂²p/∂t² = v²∇²p dengan beda hingga terpusat orde dua, Δx = Δy = 0,25 mm dan v maksimum × Δt/Δx = 0,45. Pulsa bidang berbentuk Ricker merambat ke kanan. Saat pulsa selesai, medan kembali menampilkan cuplikan langkah ke-400. Batas atas dan bawah periodik, tepi kiri dan kanan diperpanjang di luar tampilan. Amplitudo relatif, densitas konstan, tanpa atenuasi atau gelombang S. Zona lambat sintetis berjari-jari 6 mm memiliki Vp 70% dari latar.</p>
+<p>Vp semu = 40 mm / selisih waktu puncak positif R1 dan R2. Penanda menunjukkan puncak, bukan onset. Pembanding homogen memakai t = L/Vp. Simulasi meneruskan Vp masukan sehingga tidak dapat memvalidasi model secara independen. Untuk sinyal pengukuran sintetis dengan derau, buka <a href="#lab">Lab ultrasonik</a>.</p></details>
+</div></section>
+
 <section class="view band" id="v-model"><div class="wrap">
 <div class="lead"><h2>Lima model V<sub>p</sub> terhadap 133 sampel terukur</h2>
 <p>Geser tekanan diferensial (<i>differential pressure</i>) dan amati: <mark>bias Han menyusut seiring tekanan diturunkan</mark> ke kondisi laboratorium Heap.</p>
@@ -914,6 +978,7 @@ const TOUR=[
  ['Turunkan tekanannya','Heap mengukur pada tegangan uniaksial sekitar 1 MPa. Bila koefisien Han dibawa ke tekanan rendah, bias turun ke +3,3% pada 5 MPa dan hampir nol pada 2 MPa.',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:1,ep:0};animP(40,2)}],
  ['Bukti kedua: Eberhart-Phillips','Relasi bertekanan Eberhart-Phillips dkk. (1989), yang dibangun dari batupasir Han dengan suku tekanan efektif, memberi bias hanya +0,8% pada 1 MPa, tanpa ekstrapolasi kami.',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:1,ep:1};st.pick='ep';animP(40,1)}],
  ['Mengapa tekanan begitu penting?','Pada tegangan rendah, rekahan mikro dan kontak antarbutir belum menutup sehingga gelombang P melambat. Geser tekanan di ruang Mekanisme pori dan lihat muka gelombang 1 MPa tertinggal dari 40 MPa.',()=>{go('pori')}],
+ ['Dari tekanan ke waktu tiba','Pilih 40 MPa dan kirim pulsa. Ulangi pada 5 MPa. Ketika Vp prediksi turun, selisih waktu puncak antara R1 dan R2 bertambah. Ini demonstrasi konsekuensi model, bukan pengukuran baru.',()=>{go('studio');$('svel').selectedIndex=0;$('slens').checked=false;$('spore').value=0;$('sconf').min=1;$('sconf').value=40;openStudio()}],
  ['Tekanan setara hasil inversi','Balik persamaannya: tekanan berapa yang membuat prediksi sama dengan Vp terukur? Median 0,7 MPa (Eberhart-Phillips) dan 2,2 MPa (Han), sesuai dengan kondisi laboratorium Heap.',()=>{go('tekanan')}],
  ['Lalu bagaimana dengan lempung?','Regresi bentuk Han langsung pada data Heap memberi koefisien lempung 3,86, sekitar 1,8 kali Han. Lempung pengisi pori tidak terbukti berpengaruh lebih lemah.',()=>{go('model');st.vis={wq:0,wm:0,gd:0,han:1,ep:1};setTimeout(()=>$('regCard').scrollIntoView({behavior:'smooth',block:'center'}),120)}],
  ['Implikasi: Vp di reservoir','Pada tegangan efektif reservoir 14–19 MPa, relasi Eberhart-Phillips memperkirakan Vp in situ sekitar 10% lebih tinggi daripada Vp laboratorium. Ini perlu diingat saat data lab dipakai untuk interpretasi seismik.',()=>{st.insitu=true;$('cIS').checked=true;go('sumur')}]
@@ -1034,10 +1099,159 @@ $('cLP').addEventListener('input',e=>{let p=sl2P(+e.target.value);st.labP=p<10?M
 $('cLP').value=P2sl(1);$('oRho').textContent=fmt(st.rho,2)+' g/cm³';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 let cur='model',mcDone=false;
-function route(){const h=location.hash.slice(1);cur=['model','analisis','tekanan','pori','sumur','lab','mc','glosarium'].includes(h)?h:'model';
+function setupStudio(){
+const el=k=>$('s'+k),ctx=k=>el(k).getContext('2d'),ice='#66ebd7',gold='#ffbf76',white='#dbeaf1',grey='#7997a9',pi=Math.PI;
+function line(c,x,y,X,Y,col,w=2){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function txt(c,s,x,y,col=white,size=21){c.fillStyle=col;c.font='bold '+size+'px monospace';c.fillText(s,x,y)}
+function metric(k,v,col=white){return '<div><small>'+k+'</small><div class="num" style="color:'+col+'">'+v+'</div></div>'}
+const han=(r,p)=>{let [a,b,d]=coefAt(p);return a-b*r.phi-d*r.c},eph=(r,p)=>ep(r.phi,r.c,p);
+let r,p,v,cut=true,spin=false,angle=18,tilt=.39,drag,cycle=0,last=0;
+el('sample').innerHTML=H.map(a=>'<option value="'+a.i+'">'+esc(a.id)+' · '+GN[a.g]+'</option>').join('');
+function core(){
+ const c=ctx('cylinder'),a=angle*pi/180,cs=Math.cos(a),sn=Math.sin(a),ct=Math.cos(tilt),si=Math.sin(tilt);
+ c.clearRect(0,0,620,610);
+ for(let j=0;j<620;j+=40){line(c,j,0,j,610,'#112b39',1);line(c,0,j,610,j,'#112b39',1)}
+ const proj=([x,y,z])=>[310+cs*x-sn*z,305-y*ct+(sn*x+cs*z)*si,y*si+(sn*x+cs*z)*ct];
+ const faces=[],R=155,h=186,pt=(t,y)=>[R*Math.sin(t),y,R*Math.cos(t)];
+ function add(points,light,key,kind){
+ const q=points.map(proj);faces.push({q,light,key,kind,z:q.reduce((s,t)=>s+t[2],0)/q.length})}
+ const start=cut?pi/4:0,end=2*pi-start;
+ for(let i=0;i<96;i++){
+ let t=start+i*(end-start)/96,u=start+(i+1)*(end-start)/96;
+ if(Math.cos((u+t)/2-a)>0)add([pt(t,h),pt(u,h),pt(u,-h),pt(t,-h)],.68+.31*Math.cos(t-a+.6),i+1,0);
+ }
+ if(cut)for(const t of [start,end]){
+ let side=t===start?-1:1;
+ if(side*Math.sin(a-t)>0)add([[0,h,0],pt(t,h),pt(t,-h),[0,-h,0]],t===start?.63:.91,t===start?151:152,1)}
+ // Visible shell occludes cut planes at oblique angles.
+ faces.sort((a,b)=>b.kind-a.kind||a.z-b.z);
+ let cap=[];if(cut)cap.push([0,h,0]);for(let i=0;i<=96;i++)cap.push(pt(start+i*(end-start)/96,h));
+ add(cap,1.1,201,2);
+ for(let {q,light:L,key,kind} of faces){
+ const random=rnd(7919*(r.i+1)+key*971);
+ c.save();c.beginPath();q.forEach(([x,y])=>c.lineTo(x,y));c.closePath();
+ c.fillStyle=c.strokeStyle='rgb('+[209,150,98].map(x=>Math.round(x*L)).join(',')+')';c.fill();c.lineWidth=1.6;c.stroke();c.clip();
+ let at=(u,f)=>q[0].map((x,i)=>x+(q[1][i]-x)*u+(q[3][i]-x)*f);
+ for(let j=0;j<(kind?2200:72);j++){
+ let u=random(),f=random(),[x,y]=kind===2?proj([R*(2*u-1),h,R*(2*f-1)]):at(u,f);
+ let hole=random()<r.phi*1.55;
+ c.fillStyle=hole?'#17252ce3':random()<.5?'#ffe5b44a':'#50261b50';
+ c.beginPath();c.ellipse(x,y,1+random()*4,1+random()*2,random()-.5,0,2*pi);c.fill()}
+ if(kind!==2)for(let j=1;j<8;j++){
+ let f=j/8+.024*Math.sin(key*.14+j),[x,y]=at(0,f),[X,Y]=at(1,f+(kind?.06:.003));
+ line(c,x,y,X,Y,kind?'#352824':'#633d303b',kind?1+7*Math.exp(-p/10):4)}
+ c.restore()}
+ for(let j of [-1,1])for(let i=-1;i<=1;i++){
+ let x=310+j*242,y=305+i*104;
+ line(c,x+j*42,y,x,y,ice,3+p/10);line(c,x,y,x+j*13,y-10,ice,4);line(c,x,y,x+j*13,y+10,ice,4);
+ let Y=305+j*254,X=310+i*62;line(c,X,Y+j*32,X,Y,ice,4);for(let d of [-1,1])line(c,X,Y,X+d*9,Y+j*12,ice,4)}
+ txt(c,'Pc',20,46,ice);txt(c,'φ '+fmt(100*r.phi,1)+'%',485,585,gold)
+}
+function graph(){
+ const c=ctx('graph'),ps=Array.from({length:157},(_,i)=>1+i/4),vs=ps.flatMap(t=>[han(r,t),eph(r,t)]).concat(r.vw);
+ const lo=Math.floor(Math.min(...vs)*5-1)/5,hi=Math.ceil(Math.max(...vs)*5+1)/5,X=t=>68+(t-1)*13,Y=z=>267-219*(z-lo)/(hi-lo);
+ c.clearRect(0,0,600,325);c.fillStyle='#ffbf761c';c.fillRect(68,48,52,219);
+ for(let i=0;i<=4;i++){let z=lo+i*(hi-lo)/4;line(c,68,Y(z),575,Y(z),'#254050');txt(c,fmt(z,2),5,Y(z)+6,grey)}
+ txt(c,'Vp (km/s)',68,28);txt(c,'Pd (MPa)',466,28);
+ for(let t of [1,5,10,20,30,40])txt(c,t,X(t)-10,304);
+ c.setLineDash([8,7]);line(c,68,Y(r.vw),575,Y(r.vw),white);c.setLineDash([]);
+ line(c,X(p),42,X(p),269,white);
+ for(let [fn,col] of [[han,ice],[eph,gold]]){
+ c.beginPath();ps.forEach(t=>c.lineTo(X(t),Y(fn(r,t))));c.strokeStyle=col;c.lineWidth=4;c.stroke();
+ c.beginPath();c.arc(X(p),Y(fn(r,p)),8,0,2*pi);c.fillStyle=col;c.fill()}
+}
+const W=528,N=128,M=W*N,A=225,B=385,mid=N/2*W,steps=620,C=.45;
+let snapshot=new Float32Array(M),old=new Float32Array(M),now=new Float32Array(M),next=new Float32Array(M),k=new Float32Array(M),n,dt,run=false,trace,lens;
+const buf=document.createElement('canvas');buf.width=256;buf.height=N;
+const bc=buf.getContext('2d'),img=bc.createImageData(256,N);
+function init(){
+ run=false;n=0;trace=[[],[]];dt=.25*C/v;lens=el('lens').checked;
+ const pulse=x=>(1-2*x*x)*Math.exp(-x*x);
+ for(let y=0;y<N;y++)for(let x=0;x<W;x++){
+ let i=y*W+x;now[i]=pulse((x-180)/12);old[i]=pulse((x-180+C)/12);
+ k[i]=C*C*(lens&&(x-305)**2+(y-64)**2<=576?.49:1)}
+ el('pause').disabled=true;el('pause').textContent='Jeda';el('result').innerHTML='';
+ el('note').textContent='Jarak R1–R2 40 mm · Δt homogen '+fmt(40/v,2)+' µs · Vp masukan '+fmt(v,2)+' km/s.';
+ field()
+}
+function step(){
+ for(let y=0;y<N;y++){
+ let a=y? -W:M-W,b=y===N-1?W-M:W;
+ for(let i=y*W+1,end=i+W-2;i<end;i++)next[i]=2*now[i]-old[i]+k[i]*(now[i-1]+now[i+1]+now[i+a]+now[i+b]-4*now[i])}
+ let tmp=old;old=now;now=next;next=tmp;n++;
+ if(n===400)snapshot.set(now);trace[0].push(now[mid+A]);trace[1].push(now[mid+B])
+}
+function field(){
+ let c=ctx('field'),d=img.data;
+ for(let y=0,j=0;y<N;y++)for(let x=168;x<424;x++){
+ let z=(n===steps?snapshot:now)[y*W+x],u=Math.min(1,Math.abs(z)**.76);
+ d[j++]=9+u*(z>0?80:246);d[j++]=25+u*(z>0?208:138);d[j++]=37+u*(z>0?181:43);d[j++]=255}
+ bc.putImageData(img,0,0);c.drawImage(buf,0,0,800,390);
+ if(lens){c.strokeStyle=gold;c.lineWidth=3;c.beginPath();c.ellipse(428,195,75,73,0,0,2*pi);c.stroke();txt(c,'0,7 Vp',386,202,gold)}
+ for(let [x,s] of [[178,'R1'],[678,'R2']]){line(c,x,55,x,337,'#dcebf685');txt(c,s,x-16,39);c.fillStyle=white;c.fillRect(x-6,189,12,12)}
+ txt(c,'+ kompresi',23,367,ice);txt(c,'− rarefaksi',620,367,gold);
+ el('time').textContent=(n===steps?'Cuplikan ':'')+fmt((n===steps?400:n)*dt,2)+' µs';
+ c=ctx('trace');c.clearRect(0,0,800,226);
+ let picks=[];
+ for(let i=0;i<2;i++){
+ let y=68+90*i,col=i?gold:ice,t=trace[i];line(c,58,y,775,y,'#385367');txt(c,'R'+(i+1),12,y+6,col);
+ c.beginPath();t.forEach((u,j)=>c.lineTo(58+(j+1)*717/steps,y-u*38));c.strokeStyle=col;c.lineWidth=3;c.stroke();
+ if(n===steps){let j=t.indexOf(Math.max(...t)),x=58+(j+1)*717/steps;picks.push(j);line(c,x,y-44,x,y+30,white);txt(c,fmt((j+1)*dt,2),x+6,y-25,col,18)}}
+ txt(c,'0',55,216,grey);txt(c,'Waktu (µs)',357,216);txt(c,fmt(steps*dt,1),720,216,grey);
+ if(n===steps){run=false;el('pause').disabled=true;
+ let t=(picks[1]-picks[0])*dt;
+ el('result').innerHTML=metric('Δt puncak · µs',fmt(t,2),ice)+metric('Vp semu · km/s',fmt(40/t,2),gold);
+ el('note').textContent=(lens?'Zona lambat membelokkan muka gelombang. ':'Medium homogen. ' )+'Acuan homogen '+fmt(40/v,2)+' µs · selisih '+sgn(t-40/v,2)+' µs.'}
+}
+function update(){
+ r=H[st.sel];el('sample').value=r.i;
+ let pp=+el('pore').value,pc=Math.max(pp+1,Math.min(pp+40,+el('conf').value));
+ el('conf').min=pp+1;el('conf').max=pp+40;el('conf').value=pc;p=pc-pp;
+ el('co').textContent=pc+' MPa';el('po').textContent=pp+' MPa';el('pd').textContent=p+' MPa';
+ el('pres').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===p));
+ let h=han(r,p),e=eph(r,p);
+ v=[h,e,r.vw][el('vel').selectedIndex];
+ el('metrics').innerHTML=metric('Porositas',fmt(r.phi*100,1)+'%')+metric('Proksi lempung',fmt(r.c*100,1)+'%')+metric('Heap jenuh · km/s',fmt(r.vw,2))+metric('Han · km/s',fmt(h,2),ice)+metric('E-P · km/s',fmt(e,2),gold)+metric('Han − Heap · km/s',sgn(h-r.vw,2));
+ el('warn').textContent=p<5?'Ekstrapolasi Han di bawah 5 MPa.':PS.includes(p)?'Titik tekanan kalibrasi Han.':'Interpolasi logaritmik Han.';
+ const bias=t=>sgn(100*H.reduce((s,a)=>s+han(a,t)/a.vw-1,0)/H.length,1)+'%';
+ el('bias').innerHTML=p===40?'Pada 40 MPa, rata-rata galat relatif bertanda Han untuk 133 sampel adalah <b>'+bias(40)+'</b>. Coba 5 MPa untuk menguji pengaruh tekanan.':'Rata-rata galat relatif bertanda Han pada 133 sampel berubah dari <b>'+bias(40)+' pada 40 MPa</b> menjadi <b>'+bias(p)+' pada '+p+' MPa</b>. Untuk sampel ini, galatnya '+sgn(100*(h/r.vw-1),1)+'%.';
+ graph();core();init()
+}
+function stop(){cycle=0;el('cycle').textContent='Jalankan siklus 40 → 1 → 40'}
+function loadP(t){el('conf').max=60;el('conf').min=1;el('conf').value=t+ +el('pore').value;update()}
+el('sample').onchange=()=>{stop();select(+el('sample').value);update()};
+el('conf').oninput=()=>{stop();update()};
+el('pore').oninput=()=>{stop();let pc=+el('conf').value;el('pore').value=Math.max(pc-40,Math.min(pc-1,+el('pore').value));update()};
+el('pres').onclick=e=>{if(e.target.tagName==='BUTTON'){stop();loadP(+e.target.textContent)}};
+el('cycle').onclick=()=>{if(cycle)return stop();cycle=performance.now();el('cycle').textContent='Hentikan siklus';loadP(40)};
+el('vel').onchange=el('lens').onchange=()=>{stop();update()};
+el('fire').onclick=()=>{stop();init();run=true;el('pause').disabled=false};
+el('pause').onclick=()=>{run=!run;el('pause').textContent=run?'Jeda':'Lanjut'};
+function rotate(x){angle=((x+540)%360)-180;el('angle').value=angle;core()}
+function spinning(b){spin=b;el('spin').textContent=b?'Berhenti':'Putar'}
+el('spin').onclick=()=>spinning(!spin);
+el('cut').onclick=()=>{cut=!cut;el('cut').setAttribute('aria-pressed',cut);core()};
+el('angle').oninput=e=>{spinning(false);rotate(+e.target.value)};
+el('reset').onclick=()=>{spinning(false);tilt=.39;cut=true;el('cut').setAttribute('aria-pressed',true);rotate(18)};
+el('cylinder').onpointerdown=e=>{spinning(false);drag=e;el('cylinder').setPointerCapture(e.pointerId)};
+el('cylinder').onpointermove=e=>{if(drag){tilt=Math.max(.08,Math.min(.95,tilt+(e.clientY-drag.clientY)*.006));rotate(angle+(e.clientX-drag.clientX)*.65);drag=e}};
+el('cylinder').onlostpointercapture=()=>drag=null;
+let raf;
+function tick(t){
+ if(cur!=='studio'){stop();run=false;raf=0;return}
+ if(cycle){let u=Math.min(1,(t-cycle)/9000),q=Math.round(1+39*Math.abs(2*u-1));if(q!==p)loadP(q);if(u===1)stop()}
+ if(spin&&t-last>45){last=t;rotate(angle+.95)}
+ if(run){for(let j=0;j<5&&n<steps;j++)step();field()}
+ raf=requestAnimationFrame(tick)
+}
+return ()=>{update();if(!raf)raf=requestAnimationFrame(tick)}
+}
+const openStudio=setupStudio();
+
+function route(){const h=location.hash.slice(1);cur=['studio','model','analisis','tekanan','pori','sumur','lab','mc','glosarium'].includes(h)?h:'model';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+cur));
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur?'page':'false'));
-  requestAnimationFrame(()=>{all();if(cur==='mc'&&!mcDone){mcDone=true;mc()}if(cur==='pori'&&!pore.raf){pore.t0=performance.now();pore.raf=requestAnimationFrame(poreLoop)}})}
+  requestAnimationFrame(()=>{all();if(cur==='studio')openStudio();if(cur==='mc'&&!mcDone){mcDone=true;mc()}if(cur==='pori'&&!pore.raf){pore.t0=performance.now();pore.raf=requestAnimationFrame(poreLoop)}})}
 addEventListener('hashchange',route);
 $('cVf').value=st.vf;
 const ro=new ResizeObserver(()=>{draw1();draw2();if(cur==='sumur')draw3();if(cur==='lab'){drawPlug(null);drawScope(99)}if(cur==='tekanan')drawPe();drawWF()});

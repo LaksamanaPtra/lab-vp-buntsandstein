@@ -18,3 +18,8 @@ Koneksi internet diperlukan untuk memuat MathJax 3.2.2 (jsDelivr) dan fon Overpa
 Data sampel: Heap, M. J., dkk. (2017). *Geothermal Energy, 5*, 26.
 https://doi.org/10.1186/s40517-017-0085-9 (lisensi CC BY 4.0).
 Data tertanam di dalam `index.html`. Rujukan lengkap tercantum di bagian bawah halaman.
+
+## Lab 3D · v8
+Buka [eksperimen terpadu](https://laksamanaptra.github.io/lab-vp-buntsandstein/#studio) atau langkah 8 tur. Pilih 347-1 (tegak), Han, tanpa zona lambat. Kirim pulsa pada 40 lalu 5 MPa. Bandingkan selisih waktu puncak R1 dan R2 dengan bias kelompok.
+
+Inti 3D bersifat ilustratif. Ruang triaksial menggunakan pembebanan hidrostatik dengan Pd = Pc − Pp. Di bawah 5 MPa, Han merupakan ekstrapolasi. Medan akustik 2D menggunakan Vp masukan dan tidak memvalidasi model secara independen. Metode tersedia di bawah eksperimen. Versi HTML mandiri dapat dibuka secara lokal dengan font dan persamaan cadangan.
