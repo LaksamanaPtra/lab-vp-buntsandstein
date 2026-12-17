@@ -3,19 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab Vp Buntsandstein v2.0</title>
+<title>Lab Vp Buntsandstein v2.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: laboratorium fisika batuan virtual untuk dosen; bahasa ilmiah luwes, presisi meja grafis koran
-   IDEA meja lab inti batuan Buntsandstein: lembar uji Vp–porositas, log sumur, alat ultrasonik, uji Monte Carlo, lalu argumen kelompok
-   PICTURE grafik Vp–φ 133 sampel dengan kurva model bergerak; plug inti dan layar osiloskop; batang bukti di ruang analisis
-   COLOUR putih / malam coklat tua, pita merah batupasir, Han oranye, Wyllie abu dan biru batu, Gardner hijau, fosfor osiloskop
-   TYPE Overpass 800 judul dan angka kunci, Overpass 400 teks, Overpass Mono pembacaan alat, persamaan LaTeX lewat MathJax SVG
-   LAYOUT tiga tingkat: pita judul + angka kunci, pembuka tiap ruang (judul 30px + paragraf), kartu isi (judul 19px + keterangan 14px) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1714,#f1e9e4);--mut:light-dark(#655a54,#b5a79f);--line:light-dark(#e4dcd7,#3a2f2a);--pan:light-dark(#faf6f3,#201915);--band:light-dark(#8f2f22,#6e2419);--han:#e8590c;--wq:light-dark(#8d939a,#9ea4ab);--wm:light-dark(#3d5a80,#8fb0d8);--gd:light-dark(#2b7a5f,#5cc39c);--fit:light-dark(#1f6fb2,#6fb2ee);--ep:light-dark(#6a4c93,#b39ddb);--neg:light-dark(#2b7a5f,#5cc39c);--sand:light-dark(#c98b6b,#a86c50);--scr:#0f1a16;--ph:#6fe39b;--fact:light-dark(#2b7a5f,#5cc39c);--idea:#e8590c}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#07141e;--ink:#e6f1f7;--mut:#b3cad5;--line:#304c5d;--pan:#102532;--band:#102b3a;--han:#ffb46a;--wq:#bdc8cc;--wm:#84bdf4;--gd:#8bd791;--fit:#ff9fc8;--ep:#c6a7ff;--neg:#79d4b6;--sand:#c98b6b;--scr:#091924;--ph:#66ebd7;--fact:var(--ph);--idea:var(--han)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
@@ -169,23 +161,48 @@ footer p{margin:0 0 6px;max-width:110ch}
 @media(max-width:820px){.grid,.arg,.ps{grid-template-columns:minmax(0,1fr)}.fig.xl{min-height:820px}.fig{min-height:360px}.fig.lg{min-height:560px}.tour{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mod{font-size:14px}.fig{min-height:320px}th,td{padding:6px 4px}table{font-size:13px}nav a{padding:10px 10px}nav button{margin-left:0}.flow{grid-template-columns:minmax(0,1fr)}.bars .r{grid-template-columns:6.5em minmax(0,1fr) 4.2em}}
 @media(prefers-reduced-motion:no-preference){.trk i{transition:left .25s,width .25s}.stk div{transition:flex-basis .25s}}
+
+header{background:linear-gradient(115deg,#102d3d,#0c202e 82%);border-top:4px solid var(--ph)}
+header .sub,header .ps .k,header small,header .kpi>div>span,nav a{color:var(--mut)}
+header .ps>div,.card,.tour{border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,#142c3c,#0a1b28)}
+header .ps .k,.kpi b,.tour .h3,a{color:var(--ph)}
+header mark{background:#20605e80}
+.kpi>div{border-color:#385767}
+nav{padding-bottom:14px;gap:6px}
+nav a,nav button{border-radius:8px;margin-bottom:0;padding:8px 12px}
+nav a[aria-current=page],nav a[aria-current=page]:hover,nav button,button.go,.tour button.go,button[aria-pressed=true]{background:var(--ph);border-color:var(--ph);color:var(--bg)}
+button,select,.tour button{background:#173546;color:var(--ink);border-color:#426171}
+button:hover,.tour button:hover,nav a:hover{border-color:var(--ph);background:#235365;color:white}
+.tag,.chip.ex,.stk div{color:var(--bg)}
+.tour{color:var(--ink)}
+.pips i{background:var(--line)}
+.pips i.on{background:var(--ph)}
+input[type=range],input[type=checkbox]{accent-color:var(--ph)}
+.view .lead h2,#v-studio h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.03em}
+#v-studio input[type=range]{height:24px}
+#v-studio .sg article{padding:18px}
+#v-studio .sg .han{color:var(--han)}
+#v-studio .sg .ep{color:var(--ep)}
+.loghint{display:none}
+@media(max-width:960px){.loghint{display:block;margin:8px 0}}
+@media(max-width:620px){.m{white-space:normal;overflow-wrap:anywhere}.m mjx-container{max-width:100%;overflow-x:auto;vertical-align:middle}.card{padding:14px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi>div:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Lab Vp Buntsandstein <a href="https://github.com/LaksamanaPtra/lab-vp-buntsandstein/releases" target="_blank" rel="noopener" aria-label="Versi 2.0, lihat riwayat rilis" style="display:inline-block;vertical-align:middle;color:#82f5df;border:1px solid #50988f;border-radius:20px;padding:4px 10px;font:600 14px/1.2 monospace;letter-spacing:0;text-decoration:none">v2.0</a></h1>
+<h1>Lab Vp Buntsandstein <a href="https://github.com/LaksamanaPtra/lab-vp-buntsandstein/releases" target="_blank" rel="noopener" aria-label="Versi 2.1, lihat riwayat rilis" style="display:inline-block;vertical-align:middle;color:#82f5df;border:1px solid #50988f;border-radius:20px;padding:4px 10px;font:600 14px/1.2 monospace;letter-spacing:0;text-decoration:none">v2.1</a></h1>
 <p class="sub">Simulator interaktif Kelompok 3 untuk menguji model kecepatan gelombang P (<i>P-wave velocity</i>, V<sub>p</sub>) pada batupasir reservoir panas bumi Soultz-sous-Forêts, Prancis.</p>
 <div class="ps">
 <div><span class="k">Masalah</span><p>Heap dkk. (2017) mengukur V<sub>p</sub> 133 sampel batupasir Buntsandstein dan mendapati persamaan empiris Han dkk. (1986) <mark>menaksir V<sub>p</sub> terlalu tinggi</mark> (<i>overestimation</i>). Dua penyebab diajukan secara kualitatif, yaitu perbedaan kondisi tegangan (<i>stress condition</i>) dan lempung pengisi pori (<i>pore-filling clay</i>), tetapi besar kontribusi masing-masing belum pernah dihitung.</p></div>
 <div><span class="k">Pendekatan kami</span><p>Kami merekonstruksi data dan regresi kedua paper, menguji lima model V<sub>p</sub>, <mark>memisahkan galat Han menurut tekanan</mark>, membalik persamaan untuk mencari tekanan setara (<i>equivalent pressure</i>), lalu menguji ketahanan hasil dengan simulasi Monte Carlo. Simulator ini adalah alat kerja kelompok untuk menelusuri setiap langkah tersebut.</p></div>
 </div>
-<p class="key">Temuan utama: galat Han hampir seluruhnya merupakan <mark>efek tegangan</mark> (<i>stress effect</i>), bukan efek lempung pengisi pori.</p>
+<p class="key">Temuan utama: penurunan bias Han paling konsisten dengan <mark>perbedaan kondisi tegangan</mark>. Data tidak mendukung dugaan bahwa pengaruh lempung lebih lemah.</p>
 <div class="kpi">
 <div><b id="k1">–</b><span>bias Han pada 40 MPa → setelah koefisien dibawa ke 2 MPa</span></div>
 <div><b id="k5">–</b><span>bias Eberhart-Phillips (1989) pada 1 MPa, tanpa ekstrapolasi</span></div>
 <div><b id="k2">–</b><span>koefisien lempung Buntsandstein dibanding Han</span></div>
 <div><b id="k3">–</b><span>RMSE persamaan lokal (Han 5 MPa: <span id="k3b"></span>)</span></div>
-<div><b id="k4">–</b><span>realisasi Monte Carlo yang mempertahankan ketiga kesimpulan</span></div>
+<div><b id="k4">–</b><span>dari 2.000 realisasi Monte Carlo awal mempertahankan ketiga kesimpulan</span></div>
 </div>
 <small>133 sampel Heap dkk. (2017) · koefisien Han dkk. (1986) diregresi ulang dari Lampiran A · Kelompok 3 Fisika Batuan, Teknik Geofisika ITS</small>
 <nav aria-label="Ruang lab"><a href="#model">Uji model</a><a href="#studio">Lab 3D</a><a href="#analisis">Analisis kelompok</a><a href="#tekanan">Tekanan setara</a><a href="#pori">Mekanisme pori</a><a href="#sumur">Sumur EPS-1</a><a href="#lab">Lab ultrasonik</a><a href="#mc">Ketidakpastian</a><a href="#glosarium">Glosarium</a><button type="button" id="tourBtn">Mulai tur presentasi</button></nav>
@@ -218,8 +235,8 @@ footer p{margin:0 0 6px;max-width:110ch}
 #v-studio .strip{background:#112938;border-radius:12px;padding:12px 18px;margin-top:12px}
 #v-studio label{display:block}
 #scylinder{touch-action:none;cursor:grab}
-nav a[href="#studio"]{color:#78f5da;border:1px solid #579d99}
-nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
+
+
 @media(max-width:970px){#v-studio .sg{grid-template-columns:1fr 1fr}#v-studio article:last-child{grid-column:1/-1}#v-studio canvas{max-width:480px;margin:10px auto}}
 @media(max-width:620px){#v-studio .sg{grid-template-columns:100%}#v-studio .strip>div{width:45%}}
 </style>
@@ -241,7 +258,7 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 <div class="sx"><b>Pd = Pc − Pp</b><span class="num" id="spd"></span></div>
 <div class="sx" style="margin-top:10px" id="spres"><button>1</button><button>2</button><button>5</button><button>20</button><button>40</button><small>MPa</small></div>
 <canvas id="sgraph" width="600" height="325" aria-label="Kurva Vp Han dan Eberhart-Phillips terhadap tekanan diferensial"></canvas>
-<small><b>━ Han</b>　<span class="gold">━ Eberhart-Phillips</span>　┄ Heap jenuh</small>
+<small><b class="han">━ Han</b>　<span class="ep">━ Eberhart-Phillips</span>　┄ Heap jenuh</small>
 <p id="swarn"></p><button id="scycle">Jalankan siklus 40 → 1 → 40</button></article>
 <article><div class="sk">03 &nbsp; / &nbsp; AKUSTIK 2D · FDTD</div><h3>Propagasi pulsa</h3>
 <div class="sx" style="margin-top:10px"><select id="svel" aria-label="Sumber Vp"><option>Prediksi Han</option><option>Eberhart-Phillips</option><option>Heap jenuh terukur</option></select><label><input type="checkbox" id="slens"> Zona lambat</label></div>
@@ -332,7 +349,7 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 
 <!-- ============ ANALISIS KELOMPOK ============ -->
 <section class="view band" id="v-analisis"><div class="wrap">
-<div class="lead"><h2>Analisis kelompok: galat Han adalah efek tegangan</h2>
+<div class="lead"><h2>Analisis kelompok · Pengaruh tekanan terhadap bias Han</h2>
 <p>Setiap argumen dibuka dengan <span class="tag f">fakta</span> hasil hitungan yang dapat diulang di workbook kelompok. Tafsiran kami sendiri diberi label <span class="tag i">pendapat kelompok</span> dan dapat dibuka atau ditutup.</p></div>
 
 <div class="arg">
@@ -357,7 +374,7 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 <div class="arg">
 <div>
 <h3>3. Kalibrasi lokal lebih tepat daripada model universal</h3>
-<p><span class="tag f">fakta</span>Persamaan lokal <span class="m" id="a3eq" data-tex="V_p=5{,}49-9{,}28\phi-3{,}86C">Vp = 5,49 − 9,28φ − 3,86C</span> menghasilkan RMSE <mark id="a3r"></mark>, terkecil di antara semua model yang diuji.</p>
+<p><span class="tag f">fakta</span>Persamaan lokal <span class="m" id="a3eq" data-tex="V_p=5{,}49-9{,}28\phi-3{,}86C">Vp = 5,49 − 9,28φ − 3,86C</span> menghasilkan RMSE <mark id="a3r"></mark>, terkecil pada 133 sampel yang juga dipakai untuk regresi. Galat ini belum mengukur kinerja pada sampel baru.</p>
 <details class="more"><summary>Tafsiran kelompok</summary><p><span class="tag i">pendapat kelompok</span>Untuk interpretasi V<sub>p</sub> reservoir panas bumi Buntsandstein di <i>Upper Rhine Graben</i>, kami menyarankan kalibrasi lokal ini daripada Wyllie, Gardner, atau Han. Rentang berlakunya perlu dinyatakan: φ 0,03–0,26, C 0,01–0,12, dan tegangan sekitar 1 MPa. Di luar rentang itu persamaan belum teruji.</p></details>
 </div>
 <div class="card"><div class="h3">RMSE seluruh sampel (km/s)</div><p class="cap">Diurutkan dari yang paling akurat.</p><div class="bars" id="b3" style="margin-top:10px"></div></div>
@@ -401,8 +418,8 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 <!-- ============ TEKANAN SETARA ============ -->
 <section class="view band" id="v-tekanan"><div class="wrap">
 <div class="lead"><h2>Tekanan setara: inversi V<sub>p</sub> terukur menjadi tekanan</h2>
-<p>Untuk setiap sampel kami mencari tekanan yang membuat prediksi model sama persis dengan V<sub>p</sub> jenuh terukur. <mark>Bila galat Han memang efek tegangan, tekanan setara harus berkumpul di sekitar 1 MPa</mark>, bukan di 40 MPa.</p>
-<details class="more"><summary>Cara inversi dilakukan</summary><p>Eberhart-Phillips: P<sub>e</sub> diselesaikan dari 0,446(P<sub>e</sub> − e<sup>−16,7P<sub>e</sub></sup>) = V<sub>p</sub> − (5,77 − 6,94φ − 1,73√C) dengan metode bagi dua (<i>bisection method</i>), P<sub>e</sub> dalam kbar. Han: tekanan dicari pada tren koefisien A<sub>j</sub>(P) = a<sub>j</sub> + b<sub>j</sub> ln P antara 0,1 dan 40 MPa. Sampel yang lebih lunak daripada prediksi pada tekanan nol diberi nilai P<sub>e</sub> = 0 dan ditampilkan di kolom "lunak".</p></details></div>
+<p>Kami mencari tekanan yang mendekatkan prediksi model ke V<sub>p</sub> jenuh terukur. <mark>Tekanan setara merupakan hasil inversi model.</mark> Tegangan uniaksial sekitar 1 MPa pada pengujian Heap hanya menjadi pembanding.</p>
+<details class="more"><summary>Cara inversi dilakukan</summary><p>Eberhart-Phillips: P<sub>e</sub> diselesaikan dari 0,446(P<sub>e</sub> − e<sup>−16,7P<sub>e</sub></sup>) = V<sub>p</sub> − (5,77 − 6,94φ − 1,73√C) dengan metode bagi dua (<i>bisection method</i>), P<sub>e</sub> dalam kbar. Untuk Han, pencarian mencakup 0,1–40 MPa. Di bawah 5 MPa, koefisien mengikuti ekstrapolasi tren logaritmik. Pada 5–40 MPa, koefisien diinterpolasi terhadap ln P di antara titik kalibrasi. Kedua kurva dapat berbeda di batas 5 MPa. Kolom “lunak” menampung sampel dengan Vp pada atau di bawah prediksi batas bawah model.</p></details></div>
 <div class="grid">
 <div class="card">
 <h3>Sebaran tekanan setara</h3>
@@ -413,7 +430,7 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 <div class="card">
 <h3>Median per kelompok (MPa)</h3>
 <div class="scroll"><table><thead><tr><th>Kelompok</th><th>n</th><th>E-P</th><th>Han</th><th>E-P lunak</th></tr></thead><tbody id="peTab"></tbody></table></div>
-<p class="cap" style="margin-top:10px">Median dihitung dengan sampel lunak bernilai 0 MPa. E-P = Eberhart-Phillips. Simulator memakai metode bagi dua; workbook memakai grid 600 titik (resolusi ≈ 1,5%), sehingga median dapat berbeda sedikit, misalnya Han 2,21 MPa di sini dan 2,19 MPa di workbook.</p>
+<p class="cap" style="margin-top:10px">Untuk 133 sampel, median E-P dan Han di simulator (metode bagi dua) adalah 0,70 dan 2,21 MPa. Paper melaporkan 0,69 dan 2,19 MPa dari workbook dengan grid 600 titik. Untuk median, nilai di bawah batas pencarian dicatat pada batas bawah masing-masing model (E-P 0 MPa, Han 0,1 MPa).</p>
 </div>
 </div>
 <div class="grid sp">
@@ -447,13 +464,13 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 <div class="read">
 <div><span>Vp pada tekanan ini</span><b id="poV">–</b></div>
 <div><span>Vp pada 40 MPa</span><b id="poV40">–</b></div>
-<div><span>Rekahan terbuka</span><b id="poC">–</b></div>
+<div><span>Bukaan relatif (skema)</span><b id="poC">–</b></div>
 <div><span>Keterlambatan per 40 mm</span><b id="poD">–</b></div>
 </div>
 <div class="lbl">Letak lempung</div>
 <div class="row" id="poMode"><button type="button" data-m="lining" aria-pressed="true">Pelapis pori dan kontak</button><button type="button" data-m="fill" aria-pressed="false">Pengisi pori</button></div>
 <p class="cap" id="poTxt" style="margin-top:10px;font-size:15px"><span class="tag i">pendapat kelompok</span>Lempung melapisi butir dan ikut menempati kontak. Hipotesis kami: kontak yang dilapisi lempung lebih lunak (<i>contact softening</i>), terutama saat tegangan rendah, sehingga lempung tetap menurunkan Vp.</p>
-<p class="cap"><span class="tag f">fakta</span>Rekahan "terbuka" mengikuti suku eksponensial e<sup>−16,7P<sub>e</sub></sup> Eberhart-Phillips dkk. (1989), relatif terhadap 1 MPa. Relasi itu tidak membedakan letak lempung, jadi kedua mode memakai Vp yang sama; perbedaan letak lempung adalah tafsiran, belum terukur.</p>
+<p class="cap"><span class="tag i">ilustrasi</span>Dalam skema ini, bukaan rekahan mengikuti suku eksponensial e<sup>−16,7P<sub>e</sub></sup> Eberhart-Phillips dkk. (1989), dengan tekanan dalam kbar, relatif terhadap 1 MPa. Relasi itu tidak membedakan letak lempung, jadi kedua mode memakai Vp yang sama; perbedaan letak lempung adalah tafsiran, belum terukur.</p>
 <div class="row"><button type="button" data-go="model">Kembali ke Uji model</button></div>
 </div>
 </div>
@@ -478,7 +495,7 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 <label for="cRho">Densitas rata-rata batuan penutup: <output id="oRho"></output></label>
 <input type="range" id="cRho" min="2.2" max="2.6" step="0.01" value="2.4">
 <p class="cap" id="isT"></p>
-<details class="more"><summary>Asumsi skenario in situ</summary><p class="cap">Tegangan efektif = tegangan vertikal (<i>overburden stress</i>) dikurangi tekanan pori hidrostatik (<i>hydrostatic pore pressure</i>). V<sub>p</sub> <i>in situ</i> = V<sub>p</sub> laboratorium + 0,446[ΔP<sub>e</sub> − Δe<sup>−16,7P<sub>e</sub></sup>] relatif terhadap 1 MPa. Ini perkiraan orde besaran, bukan pengukuran.</p></details>
+<details class="more"><summary>Asumsi skenario in situ</summary><p class="cap">Tegangan efektif = tegangan vertikal (<i>overburden stress</i>) dikurangi tekanan pori hidrostatik (<i>hydrostatic pore pressure</i>). V<sub>p</sub> <i>in situ</i> = V<sub>p</sub> laboratorium + 0,446[ΔP<sub>e</sub> − Δe<sup>−16,7P<sub>e</sub></sup>] dengan tekanan dalam kbar, relatif terhadap 1 MPa. Ini perkiraan orde besaran, bukan pengukuran.</p></details>
 </div>
 </div>
 <div class="guide">
@@ -487,14 +504,14 @@ nav a[href="#studio"][aria-current=page]{background:#79eedb;color:#102738}
 <div><b>Lajur galat</b>Batang ke kanan = model menaksir terlalu tinggi; ke kiri = terlalu rendah.</div>
 </div>
 <div class="leg" id="wLeg"></div>
-<div class="scroll"><div class="fig xl" style="min-width:820px"><svg id="s3" role="img" aria-label="Log porositas, Vp, galat model, dan permeabilitas terhadap kedalaman sumur EPS-1; arahkan kursor untuk membaca nilai per kedalaman"></svg></div></div>
+<p class="cap loghint">Geser log ke samping untuk melihat semua lajur.</p><div class="scroll" tabindex="0" aria-label="Log EPS-1"><div class="fig xl" style="min-width:820px"><svg id="s3" role="img" aria-label="Log porositas, Vp, galat model, dan permeabilitas terhadap kedalaman sumur EPS-1; arahkan kursor untuk membaca nilai per kedalaman"></svg></div></div>
 </div>
 <div class="card insp sp" id="insp2"></div>
 </div></section>
 
 <!-- ============ LAB ULTRASONIK ============ -->
 <section class="view band" id="v-lab"><div class="wrap">
-<div class="lead"><h2>Mengukur ulang Vp dengan transmisi pulsa</h2>
+<div class="lead"><h2>Simulasi pengukuran Vp dengan transmisi pulsa</h2>
 <p>Kirim pulsa, lalu tentukan waktu tiba pertama (<i>first-arrival picking</i>) di layar osiloskop: <mark>V<sub>p</sub> = panjang sampel / waktu tempuh</mark>.</p>
 <details class="more"><summary>Tentang pengukuran</summary><p>Sampel silinder (<i>core plug</i>) 20 × 40 mm dengan transduser piezoelektrik (<i>piezoelectric transducer</i>) 700 kHz, mengikuti metode transmisi pulsa (<i>pulse transmission</i>) Heap dkk. (2017). Slider tekanan uji adalah skenario Eberhart-Phillips untuk kondisi jenuh.</p></details></div>
 <div class="grid">
@@ -857,7 +874,7 @@ function drawPeH(){
   o+=`<text x="${(x0+W-m.r)/2}" y="${Hh-8}" text-anchor="middle" style="fill:var(--mut)">Tekanan setara (MPa, skala log) · ▲ = median</text><text transform="translate(14 ${(m.t+Hh-m.b)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mut)">Jumlah sampel</text>`;
   s.innerHTML=o}
 function peTip(h){const g=pe.g,pc=c=>fmt(c/g.N*100,0)+'%';
-  if(h<0)return `<b>Lebih lunak daripada prediksi pada tekanan nol</b><br><span style="color:var(--ep)">■</span> E-P: ${g.le} sampel (${pc(g.le)})<br><span style="color:var(--han)">■</span> Han (&lt; 0,1 MPa): ${g.lh} sampel (${pc(g.lh)})`;
+  if(h<0)return `<b>Pada atau di bawah prediksi batas bawah model</b><br><span style="color:var(--ep)">■</span> E-P: ${g.le} sampel (${pc(g.le)})<br><span style="color:var(--han)">■</span> Han (&lt; 0,1 MPa): ${g.lh} sampel (${pc(g.lh)})`;
   const a=g.edge(h),b=g.edge(h+1),f=p=>fmt(p,p<1?2:p<10?1:0);
   return `<b>${f(a)}–${f(b)} MPa</b><br><span style="color:var(--ep)">■</span> E-P: ${g.ce[h]} sampel (${pc(g.ce[h])})<br><span style="color:var(--han)">■</span> Han: ${g.ch[h]} sampel (${pc(g.ch[h])})`}
 function drawPeS(){
@@ -874,7 +891,7 @@ function drawPeS(){
   o+=`<line x1="${X(1)}" x2="${X(1)}" y1="${mm.t}" y2="${Hh-mm.b}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
   dep.forEach((z,i)=>{const rr=W1.filter(q=>q.z===z),yc=Yd(i)+rh/2;
     o+=`<text x="${mm.l-8}" y="${yc+4}" text-anchor="end">${z} m${nr?'':' · '+esc(rr[0].u)}</text>`;
-    const md=med(rr.map(r=>{const q=PEI[r.i][k];return q.flag==='lunak'?0:q.p})),xm=md<0.1?mm.l+gx/2:md>pmax?xr+8+(mm.r-12)/2:X(md);
+    const md=med(rr.map(r=>{const q=PEI[r.i][k];return q.p})),xm=md<0.1?mm.l+gx/2:md>pmax?xr+8+(mm.r-12)/2:X(md);
     o+=`<line x1="${xm}" x2="${xm}" y1="${Yd(i)+rh*0.1}" y2="${Yd(i)+rh*0.9}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
     rr.forEach(r=>{const q=PEI[r.i][k],tg=r.g==='t',y=yc+(tg?-rh*0.22:rh*0.22)+(((r.i*7)%3)-1)*2;let x;
       if(q.flag==='lunak')x=mm.l+7+((r.i*13)%Math.max(1,gx-14));else if(q.p>pmax)x=xr+12+((r.i*11)%Math.max(1,mm.r-20));else x=X(Math.max(0.1,q.p));
@@ -1100,7 +1117,7 @@ $('cLP').value=P2sl(1);$('oRho').textContent=fmt(st.rho,2)+' g/cm³';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 let cur='model',mcDone=false;
 function setupStudio(){
-const el=k=>$('s'+k),ctx=k=>el(k).getContext('2d'),ice='#66ebd7',gold='#ffbf76',white='#dbeaf1',grey='#7997a9',pi=Math.PI;
+const el=k=>$('s'+k),ctx=k=>el(k).getContext('2d'),ice='#66ebd7',gold='#ffbf76',white='#dbeaf1',grey='#a9c4d1',hanColor='#ffb46a',epColor='#c6a7ff',pi=Math.PI;
 function line(c,x,y,X,Y,col,w=2){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
 function txt(c,s,x,y,col=white,size=21){c.fillStyle=col;c.font='bold '+size+'px monospace';c.fillText(s,x,y)}
 function metric(k,v,col=white){return '<div><small>'+k+'</small><div class="num" style="color:'+col+'">'+v+'</div></div>'}
@@ -1156,7 +1173,7 @@ function graph(){
  for(let t of [1,5,10,20,30,40])txt(c,t,X(t)-10,304);
  c.setLineDash([8,7]);line(c,68,Y(r.vw),575,Y(r.vw),white);c.setLineDash([]);
  line(c,X(p),42,X(p),269,white);
- for(let [fn,col] of [[han,ice],[eph,gold]]){
+ for(let [fn,col] of [[han,hanColor],[eph,epColor]]){
  c.beginPath();ps.forEach(t=>c.lineTo(X(t),Y(fn(r,t))));c.strokeStyle=col;c.lineWidth=4;c.stroke();
  c.beginPath();c.arc(X(p),Y(fn(r,p)),8,0,2*pi);c.fillStyle=col;c.fill()}
 }
@@ -1211,7 +1228,7 @@ function update(){
  el('pres').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===p));
  let h=han(r,p),e=eph(r,p);
  v=[h,e,r.vw][el('vel').selectedIndex];
- el('metrics').innerHTML=metric('Porositas',fmt(r.phi*100,1)+'%')+metric('Proksi lempung',fmt(r.c*100,1)+'%')+metric('Heap jenuh · km/s',fmt(r.vw,2))+metric('Han · km/s',fmt(h,2),ice)+metric('E-P · km/s',fmt(e,2),gold)+metric('Han − Heap · km/s',sgn(h-r.vw,2));
+ el('metrics').innerHTML=metric('Porositas',fmt(r.phi*100,1)+'%')+metric('Proksi lempung',fmt(r.c*100,1)+'%')+metric('Heap jenuh · km/s',fmt(r.vw,2))+metric('Han · km/s',fmt(h,2),hanColor)+metric('E-P · km/s',fmt(e,2),epColor)+metric('Han − Heap · km/s',sgn(h-r.vw,2));
  el('warn').textContent=p<5?'Ekstrapolasi Han di bawah 5 MPa.':PS.includes(p)?'Titik tekanan kalibrasi Han.':'Interpolasi logaritmik Han.';
  const bias=t=>sgn(100*H.reduce((s,a)=>s+han(a,t)/a.vw-1,0)/H.length,1)+'%';
  el('bias').innerHTML=p===40?'Pada 40 MPa, rata-rata galat relatif bertanda Han untuk 133 sampel adalah <b>'+bias(40)+'</b>. Coba 5 MPa untuk menguji pengaruh tekanan.':'Rata-rata galat relatif bertanda Han pada 133 sampel berubah dari <b>'+bias(40)+' pada 40 MPa</b> menjadi <b>'+bias(p)+' pada '+p+' MPa</b>. Untuk sampel ini, galatnya '+sgn(100*(h/r.vw-1),1)+'%.';

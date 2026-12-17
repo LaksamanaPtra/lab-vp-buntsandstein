@@ -29,3 +29,6 @@ Inti 3D bersifat ilustratif. Ruang triaksial menggunakan pembebanan hidrostatik 
 - [v1.0](https://github.com/LaksamanaPtra/lab-vp-buntsandstein/releases/tag/v1.0) · Website pertama.
 
 Nomor versi web terpisah dari nomor berkas simulator internal. Setiap pembaruan publik memiliki tag dan catatan rilis. Gunakan v2.0.1 untuk perbaikan kecil, v2.1 untuk fitur tambahan, atau v3.0 untuk perubahan besar.
+
+### [v2.1](https://github.com/LaksamanaPtra/lab-vp-buntsandstein/releases/tag/v2.1) · Tema dan audit ilmiah
+Sembilan ruang memakai tema gelap yang sama. Kurva Han berwarna oranye dan Eberhart-Phillips ungu. Penjelasan membedakan RMSE pada data pelatihan, skema rekahan, batas inversi, serta median paper dan simulator. Log EPS-1 dapat digeser pada layar sempit. Data dan koefisien tidak berubah.
