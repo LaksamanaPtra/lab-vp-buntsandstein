@@ -32,3 +32,6 @@ Nomor versi web terpisah dari nomor berkas simulator internal. Setiap pembaruan 
 
 ### [v2.1](https://github.com/LaksamanaPtra/lab-vp-buntsandstein/releases/tag/v2.1) · Tema dan audit ilmiah
 Sembilan ruang memakai tema gelap yang sama. Kurva Han berwarna oranye dan Eberhart-Phillips ungu. Penjelasan membedakan RMSE pada data pelatihan, skema rekahan, batas inversi, serta median paper dan simulator. Log EPS-1 dapat digeser pada layar sempit. Data dan koefisien tidak berubah.
+
+### [v2.2](https://github.com/LaksamanaPtra/lab-vp-buntsandstein/releases/tag/v2.2) · Workbook v9 dan paper v10
+Data dan koefisien Han diperbarui. Menu Uji model memuat tabel acuan tetap. Inversi menggunakan kisi logaritmik Excel dengan 600 titik dan ekspor CSV. Monte Carlo menampilkan persentil inklusif dan hitungan gabungan. Log EPS-1 memisahkan prediksi artikel dari skenario berbasis pengukuran. Pembacaan G53 sementara 3,96 km/s dengan alternatif 3,98 km/s.
